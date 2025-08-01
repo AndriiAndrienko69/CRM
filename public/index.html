@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Holly MOlly</title>
+    <style>
+        body { font-family: Arial; max-width: 600px; margin: 30px auto; }
+        select, button { display: block; width: 100%; margin-bottom: 12px; }
+    </style>
+</head>
+<body>
+    <h1 style="text-align: center;">Holly Molly</h1>
+    <label for="offer">Оберіть офер:</label>
+    <select id="offer"></select>
+    <button id="copyBtn">it`s a MAGIC</button>
+    <div id="result"></div>
+    <h3>Сайти в папці:</h3>
+    <ul id="sitesList"></ul>
+
+    <script>
+        async function loadOffers() {
+            const res = await fetch('/api/offers');
+            const offers = await res.json();
+            const offerSelect = document.getElementById('offer');
+            offerSelect.innerHTML = '';
+            offers.forEach(offer => {
+                const opt = document.createElement('option');
+                opt.value = offer;
+                opt.innerText = offer.replace('.php','').toUpperCase();
+                offerSelect.appendChild(opt);
+            });
+        }
+
+        async function loadSites() {
+            const res = await fetch('/api/sites');
+            const sites = await res.json();
+            const ul = document.getElementById('sitesList');
+            ul.innerHTML = '';
+            sites.forEach(site => {
+                const li = document.createElement('li');
+                li.innerText = site;
+                ul.appendChild(li);
+            });
+        }
+
+        document.getElementById('copyBtn').onclick = async () => {
+            const offer = document.getElementById('offer').value;
+            const res = await fetch('/api/copy-offer-to-all', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ offer })
+            });
+            const data = await res.json();
+            document.getElementById('result').innerText = data.message || data.error;
+            loadSites();
+        };
+
+        loadOffers();
+        loadSites();
+    </script>
+</body>
+</html>

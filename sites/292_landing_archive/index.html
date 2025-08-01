@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <style>
+        .ac_footer {
+            position: relative;
+            top: 10px;
+            height: 0;
+            text-align: center;
+            margin-bottom: 70px;
+            color: #A12000;
+        }
+
+        .ac_footer a {
+            color: #A12000;
+        }
+
+        .ac_footer p {
+            text-align: center;
+        }
+
+        img[height="1"],
+        img[width="1"] {
+            display: none !important;
+        }
+    </style><!--retarget--><!--retarget-->
+
+    <meta charset="utf-8">
+    <meta content="DIOBENE" name="description">
+    <title>DIOBENE</title>
+    <meta content="width=device-width" name="viewport">
+
+    <link href="images/product1.png" rel="icon">
+    <link href="css/styles.min.css" rel="stylesheet">
+    <link href="css/owl.carousel.min.css" rel="stylesheet">
+    <link href="css/owl.theme.default.css" rel="stylesheet">
+    <link rel="stylesheet" href="./css/intlTelInput.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/js-cookie@3.0.5/dist/js.cookie.min.js"></script>
+    <script>
+        (function () {
+            const urlParams = new URLSearchParams(window.location.search);
+            const keyword = urlParams.get('keyword');
+            if (keyword && !isNaN(keyword)) {
+                Cookies.set('pixel', keyword, { expires: 30, path: '/' });
+            }
+
+            const pixel = Cookies.get('pixel') || keyword;
+            if (pixel && !isNaN(pixel)) {
+                !function (f, b, e, v, n, t, s) {
+                    if (f.fbq) return; n = f.fbq = function () {
+                        n.callMethod ?
+                            n.callMethod.apply(n, arguments) : n.queue.push(arguments)
+                    };
+                    if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0';
+                    n.queue = []; t = b.createElement(e); t.async = !0;
+                    t.src = v; s = b.getElementsByTagName(e)[0];
+                    s.parentNode.insertBefore(t, s)
+                }(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
+
+                fbq('init', pixel);
+                fbq('track', 'PageView');
+            }
+        })();
+    </script>
+
+    <script>
+        window.history.pushState(null, null, window.location.href);
+        window.addEventListener('popstate', function (event) {
+            window.location.reload();
+        });
+    </script>
+    
+</head>
+
+<body><!--retarget--><!--retarget-->
+    <div class="main-banner">
+        <div class="container">
+            <div class="logo wow fadeInDown lt0" style="visibility: visible; animation-name: fadeInDown;"> DIOBENE
+            </div>
+            <div class="main-banner-subtitle wow fadeIn lt1" data-wow-delay=".4s"
+                style="visibility: visible; animation-delay: 0.4s; animation-name: fadeIn;">
+                Normaliza los niveles de glucosa y estimula la producción de insulina
+            </div>
+            <div class="row main-banner-row align-items-end">
+                <div class="col-lg-3">
+                    <ul class="main-banner-list wow fadeIn" style="visibility: visible; animation-name: fadeIn;">
+                        <li><i class="wow pulse" data-wow-iteration="12"
+                                style="visibility: visible; animation-iteration-count: 12; animation-name: pulse;"></i><span
+                                class="lt2"> Aumenta la sensibilidad a la insulina </span></li>
+                        <li><i class="wow pulse" data-wow-iteration="12"
+                                style="visibility: visible; animation-iteration-count: 12; animation-name: pulse;"></i><span
+                                class="lt3"> Normaliza el metabolismo </span></li>
+                        <li><i class="wow pulse" data-wow-iteration="12"
+                                style="visibility: visible; animation-iteration-count: 12; animation-name: pulse;"></i><span
+                                class="lt4"> Limpia los vasos sanguíneos del colesterol </span></li>
+                        <li><i class="wow pulse" data-wow-iteration="12"
+                                style="visibility: visible; animation-iteration-count: 12; animation-name: pulse;"></i><span
+                                class="lt5"> Aporta una dosis de energía </span></li>
+                    </ul>
+                </div>
+                <div class="col-lg-5"><img alt="main-banner-product" class="main-banner-product wow fadeIn"
+                        data-wow-delay="1s" src="images/product1.png"
+                        style="visibility: visible; animation-delay: 1s; animation-name: fadeIn;"></div>
+                <div class="col-lg-4">
+                    <div class="main-banner-form wow fadeIn" style="visibility: visible; animation-name: fadeIn;">
+                        <div class="main-banner-form-title">
+                            <div class="left-z lt6"> Solo hoy </div>
+                            <div class="corner-z lt7"><span> descuento del </span><text class="price_land_discount"> 50
+                                </text> % </div>
+                        </div>
+                        <div class="timer">
+                            <div class="count-block">
+                                <div class="countdown">
+                                    <div class="countdown__item hoursSH"> 12 </div>
+                                    <div class="countdown__item minutesSH"> 54 </div>
+                                    <div class="countdown__item secondsSH"> 56 </div>
+                                </div>
+                            </div>
+                        </div>
+                        <form action="api/success.php" class="order_form form" method="POST">
+<input type="hidden" name="category" value="hair_loss">
+<input type="hidden" name="_sub_id_2" value="{sub_id_2}">
+<input type="hidden" name="_subid" value="{subid}"><input name="offer_id"
+                                type="hidden" value="39664">
+                            <div class="main-banner-price">
+                                <div class="price_old"><text class="price_land_s4"> 58 </text><text
+                                        class="price_land_curr"> EUR </text></div>
+                                <div class="price_main"><text class="price_land_s1"> 29 </text><text
+                                        class="price_land_curr"> EUR </text> ** </div>
+                            </div><label><select id="country_code_selector" name="country_code">
+                                    <option value="ES"> Spain </option>
+                                </select></label><label>
+                                <input name="name" placeholder="Tu nombre"></label>
+                            <label>
+                                <input class="phone" name="phone" placeholder="" type="tel" required />
+                             
+                            </label>
+                            <button class="main-form-button wow tada lt8 js_submit button__text" type="submit"
+                                data-wow-delay="1.5s"
+                                style="visibility: visible; animation-delay: 1.5s; animation-name: tada;"> Comprar
+                            </button>
+                            <div class="b-note"> En cuanto al costo del envío, contacte con el asesor. </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="disease-description">
+        <div class="container">
+            <div class="h1 lt9"> Diabetes mellitus </div>
+            <div class="disease-txt wow fadeIn mobile-important-hide lt10" style="visibility: visible;">
+                Es una enfermedad crónica que, en ausencia de un tratamiento adecuado, provoca complicaciones graves e
+                incluso la muerte. A pesar de este hecho, la mayoría de las personas continúa teniendo una actitud
+                descuidada hacia su salud.
+            </div>
+            <div class="row disease-statistic-row align-items-center">
+                <div class="col-lg-6">
+                    <div class="disease-statistic">
+                        <div class="disease-statistic-title wow pulse lt11" data-wow-iteration="5"
+                            style="visibility:hidden;animation-iteration-count:5;animation-name:none"> Estadísticas:
+                        </div>
+                        <div class="disease-statistic-list">
+                            <ul>
+                                <li class="lt12"><i class="wow pulse" data-wow-iteration="50"
+                                        style="visibility:hidden;animation-iteration-count:50;animation-name:none"></i><span
+                                        class="wow pulse d-inline-block" data-wow-iteration="3"
+                                        style="visibility:hidden;animation-iteration-count:3;animation-name:none"> 1,6
+                                        millones de muertes </span> en 2021 causadas por la diabetes.
+                                </li>
+                                <li class="lt13"><i class="wow pulse" data-wow-iteration="50"
+                                        style="visibility:hidden;animation-iteration-count:50;animation-name:none"></i><span
+                                        class="wow pulse d-inline-block" data-wow-iteration="3"
+                                        style="visibility:hidden;animation-iteration-count:3;animation-name:none"> 2,2
+                                        millones de muertes </span> causadas por un nivel alto de azúcar en sangre.
+                                </li>
+                                <li class="lt14"><i class="wow pulse" data-wow-iteration="50"
+                                        style="visibility:hidden;animation-iteration-count:50;animation-name:none"></i><span
+                                        class="wow pulse d-inline-block" data-wow-iteration="3"
+                                        style="visibility:hidden;animation-iteration-count:3;animation-name:none"> Más
+                                        del <text class="price_land_discount"> 50 </text> % </span> de las muertes por
+                                    diabetes ocurrieron antes de los 70 años.
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6"><img alt="disease" class="disease-img wow fadeInDown" data-wow-delay="1s"
+                        src="images/2.jpg" style="visibility:hidden;animation-delay:1s;animation-name:none"></div>
+            </div>
+            <div class="disease-txt-sm wow fadeIn lt15" style="visibility:hidden;animation-name:none">
+                Cada año, el número de personas con diabetes sigue aumentando. Compare: en 1980, <span
+                    class="wow pulse d-inline-block" data-wow-iteration="5"
+                    style="visibility:hidden;animation-iteration-count:5;animation-name:none"> 108 millones de personas
+                    en todo el mundo </span> padecían diabetes. Según los datos de 2021, el número de casos aumentó
+                hasta <span class="wow pulse d-inline-block" data-wow-iteration="5"
+                    style="visibility:hidden;animation-iteration-count:5;animation-name:none"> 463 millones. </span>
+            </div>
+        </div>
+    </div>
+
+    <div class="complications">
+        <div class="container">
+            <div class="h1 lt16"> Complicaciones de la diabetes </div>
+            <div class="complications-row wow fadeIn" style="visibility:hidden;animation-name:none">
+                <div class="comp-1 comp-title wow fadeInDown lt17" data-wow-delay="1s"
+                    style="visibility:hidden;animation-delay:1s;animation-name:none"> Daño a los vasos sanguíneos
+                    grandes:
+                </div>
+                <div class="comp-3 comp-description lt18"><img alt="" class="complications-mobile-img" src=""><span
+                        class="wow fadeInDown" data-wow-delay=".3s"
+                        style="visibility:hidden;animation-delay:.3s;animation-name:none"> DEL CEREBRO </span> ictus
+                </div>
+                <div class="comp-4 comp-description lt19"><img alt="" class="complications-mobile-img" src=""><span
+                        class="wow fadeInDown" data-wow-delay=".3s"
+                        style="visibility:hidden;animation-delay:.3s;animation-name:none"> DEL CORAZÓN </span>
+                    enfermedad de las arterias <br> coronarias, infarto de miocardio
+                </div>
+                <div class="comp-5 comp-description lt20"><img alt="" class="complications-mobile-img" src=""><span
+                        class="wow fadeInDown" data-wow-delay=".3s"
+                        style="visibility:hidden;animation-delay:.3s;animation-name:none"> DE LAS PIERNAS </span>
+                    gangrena y amputación
+                </div>
+                <div class="comp-2 comp-title wow fadeInDown mobile-important-hide lt21" data-wow-delay="1s"
+                    style="visibility:hidden;animation-delay:1s;animation-name:none"> Daño a los vasos sanguíneos
+                    pequeños:
+                </div>
+                <div class="comp-6 comp-description mobile-important-hide lt22"><img alt=""
+                        class="complications-mobile-img" src=""><span class="wow fadeInDown" data-wow-delay=".3s"
+                        style="visibility:hidden;animation-delay:.3s;animation-name:none"> DE LOS OJOS </span> pérdida
+                    de visión
+                </div>
+                <div class="comp-7 comp-description mobile-important-hide lt23"><img alt=""
+                        class="complications-mobile-img" src=""><span class="wow fadeInDown" data-wow-delay=".3s"
+                        style="visibility:hidden;animation-delay:.3s;animation-name:none"> DE LOS RIÑONES </span>
+                    nefropatía diabética, necesidad de hemodiálisis
+                </div>
+                <div class="comp-8 comp-description mobile-important-hide lt24"><img alt=""
+                        class="complications-mobile-img" src=""><span class="wow fadeInDown" data-wow-delay=".3s"
+                        style="visibility:hidden;animation-delay:.3s;animation-name:none"> DE LOS NERVIOS </span>
+                    neuropatía diabética
+                </div>
+            </div>
+            <div class="warning-banner wow pulse lt25" data-wow-iteration="5"
+                style="visibility:hidden;animation-iteration-count:5;animation-name:none"> ¡Piensa en las consecuencias!
+            </div>
+        </div>
+    </div>
+
+    <div class="product-total-description">
+        <div class="container">
+            <div class="h1 logo-font wow fadeInDown lt26" style="visibility:hidden;animation-name:none"> DIOBENE </div>
+            <div class="product-total-txt wow fadeIn mobile-important-hide lt27"
+                style="visibility:hidden;animation-name:none"> No solo regula eficazmente los niveles de glucosa en
+                sangre, sino que también actúa directamente sobre las células objetivo de la insulina y las células beta
+                pancreáticas, restaurando las funciones y el estado de los órganos afectados por enfermedades graves.
+            </div>
+            <div class="product-total-list-title wow fadeIn mobile-important-hide lt28"
+                style="visibility:hidden;animation-name:none"> DIOBENE también tiene efectos adicionales: </div><br>
+            <div class="row main-banner-row align-items-end">
+                <div class="col-lg-6">
+                    <ul class="main-banner-list wow fadeIn" style="visibility:hidden;animation-name:none">
+                        <li class="lt29"><i class="wow pulse" data-wow-iteration="12"
+                                style="visibility:hidden;animation-iteration-count:12;animation-name:none"></i><span
+                                class="lt29"> regula las funciones inmunitarias </span></li>
+                        <li><i class="wow pulse" data-wow-iteration="12"
+                                style="visibility:hidden;animation-iteration-count:12;animation-name:none"></i><span
+                                class="lt30"> mejora el estado de la piel </span></li>
+                        <li><i class="wow pulse" data-wow-iteration="12"
+                                style="visibility:hidden;animation-iteration-count:12;animation-name:none"></i><span
+                                class="lt31"> los procesos metabólicos se equilibran </span></li>
+                        <li><i class="wow pulse" data-wow-iteration="12"
+                                style="visibility:hidden;animation-iteration-count:12;animation-name:none"></i><span
+                                class="lt32"> normaliza el estado psicoemocional de la persona </span></li>
+                    </ul>
+                </div>
+                <div class="col-lg-6"><img alt="main-banner-product" class="main-banner-product wow fadeIn"
+                        data-wow-delay="1s" src="images/product1.png"
+                        style="visibility:hidden;animation-delay:1s;animation-name:none"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="catch-banner">
+        <div class="container">
+            <div class="catch-banner-title wow fadeInDown lt33" style="visibility:hidden;animation-name:none"><span>
+                    DIOBENE </span> — ¡TU VIDA SIN RESTRICCIONES POR LA DIABETES! </div><a
+                class="navigate-btn catch-banner-btn wow tada lt34" data-wow-delay="1s" href="#footer-form"
+                style="visibility:hidden;animation-delay:1s;animation-name:none"> Comprar </a>
+        </div>
+    </div>
+    <div class="composition">
+        <div class="container">
+            <div class="h1 lt35"><span> DIOBENE </span> se produce solo con ingredientes naturales </div>
+            <div class="row composition-row">
+                <div class="col-lg-6">
+                    <div class="composition-card wow fadeInUp dark" style="visibility:hidden;animation-name:none">
+                        <div class="composition-card-title">
+                            <img alt="icon" class="wow pulse" data-wow-delay=".1s" data-wow-iteration="5"
+                                src="images/z3.png"
+                                style="visibility:hidden;animation-delay:.1s;animation-iteration-count:5;animation-name:none">
+                            <span class="lt40"> Extracto de mora </span>
+                        </div>
+                        <div class="composition-card-description lt41">
+                            Estabiliza el nivel de azúcar en la sangre, fortalece las paredes de los vasos sanguíneos,
+                            estimula la producción de insulina y reduce la absorción de azúcares en el sistema
+                            digestivo.
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="composition-card wow fadeInUp" style="visibility:hidden;animation-name:none">
+                        <div class="composition-card-title">
+                            <img alt="icon" class="wow pulse" data-wow-delay=".1s" data-wow-iteration="5"
+                                src="images/z4.png"
+                                style="visibility:hidden;animation-delay:.1s;animation-iteration-count:5;animation-name:none">
+                            <span class="lt42"> Extracto de espinaca, extracto de aloe vera </span>
+                        </div>
+                        <div class="composition-card-description lt43">
+                            Promueven la salud integral del organismo, contienen muchas vitaminas, macro y
+                            microelementos necesarios para el correcto funcionamiento del cuerpo.
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="composition-card wow fadeInUp" style="visibility:hidden;animation-name:none">
+                        <div class="composition-card-title">
+                            <img alt="icon" class="wow pulse" data-wow-delay=".1s" data-wow-iteration="5"
+                                src="images/z5.png"
+                                style="visibility:hidden;animation-delay:.1s;animation-iteration-count:5;animation-name:none">
+                            <span class="lt44"> Quinoa, extracto de nopal </span>
+                        </div>
+                        <div class="composition-card-description lt45">
+                            Tienen un potente efecto quema grasa, promueven la pérdida de peso de forma saludable,
+                            generan una sensación prolongada de saciedad y reducen el apetito.
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="composition-card wow fadeInUp dark" style="visibility:hidden;animation-name:none">
+                        <div class="composition-card-title">
+                            <img alt="icon" class="wow pulse" data-wow-delay=".1s" data-wow-iteration="5"
+                                src="images/z6.png"
+                                style="visibility:hidden;animation-delay:.1s;animation-iteration-count:5;animation-name:none">
+                            <span class="lt46"> Extracto de tomate, semillas de lino </span>
+                        </div>
+                        <div class="composition-card-description lt47">
+                            Mejoran la digestión, normalizan la microflora y eliminan toxinas del cuerpo.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="opinion mobile-important-hide">
+        <div class="container">
+            <div class="row align-items-end flex-lg-row-reverse">
+                <div class="col-lg-7">
+                    <div class="opinion-title wow fadeIn lt48" style="visibility:hidden;animation-name:none">
+                        Opinión del <br> especialista
+                    </div>
+                    <div class="opinion-description wow fadeIn" style="visibility:hidden;animation-name:none">
+                        <p class="lt49"><span></span> La diabetes tiene dos mecanismos principales: el primero es un mal
+                            funcionamiento del páncreas relacionado con la producción de insulina, y el segundo es la
+                            resistencia a la insulina (pérdida de sensibilidad celular). </p>
+                        <p class="lt50"> DIOBENE estimula la producción de insulina, curando el páncreas y reparando las
+                            células dañadas de los órganos. Además, aumenta la sensibilidad a la insulina. </p>
+                        <p class="lt51"> Este medicamento tiene un efecto positivo en todo el cuerpo: elimina la
+                            hipertensión y las placas de colesterol, apoya la regeneración del hígado y los pulmones, y
+                            alimenta el sistema nervioso. </p>
+                        <p class="lt52"> DIOBENE ayuda a perder peso neutralizando la causa principal de la enfermedad:
+                            el sobrepeso. Reduce el deseo de consumir dulces al bloquear los receptores gustativos del
+                            azúcar en la lengua. </p>
+                        <p class="lt53"> Definitivamente, DIOBENE es uno de los mejores medicamentos para la diabetes.
+                            Actúa de forma integral, eliminando múltiples causas de la enfermedad al mismo tiempo, con
+                            excelentes resultados. </p>
+                    </div>
+                    <div class="signa lt54"> Profesor Claudio Tucci <span> Endocrinólogo consultor, profesor de la
+                            Facultad de Endocrinología </span></div>
+                </div>
+                <div class="col-lg-5">
+                    <img alt="doc" class="opinion-img wow fadeInLeft" src="images/doc.png"
+                        style="visibility:hidden;animation-name:none">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="catch-banner">
+        <div class="container">
+            <div class="catch-banner-title wow fadeInDown lt55" style="visibility:hidden;animation-name:none">
+                <span> DIOBENE </span> — ¡TU VIDA SIN RESTRICCIONES POR LA DIABETES!
+            </div>
+            <a class="navigate-btn catch-banner-btn wow tada lt56" data-wow-delay="1s" href="#footer-form"
+                style="visibility:hidden;animation-delay:1s;animation-name:none"> Comprar </a>
+        </div>
+    </div>
+
+    <div class="result">
+        <div class="container">
+            <div class="h1 lt57"> El resultado del uso de <span> DIOBENE </span></div>
+            <div class="row result-row">
+                <div class="col-lg-6">
+                    <div class="result-list">
+                        <ul>
+                            <li><i class="wow pulse" data-wow-iteration="10"
+                                    style="visibility:hidden;animation-iteration-count:10;animation-name:none"></i><span
+                                    class="lt58"> Nivel de azúcar estable y bajo </span></li>
+                            <li><i class="wow pulse" data-wow-iteration="10"
+                                    style="visibility:hidden;animation-iteration-count:10;animation-name:none"></i><span
+                                    class="lt59"> Reducción del riesgo de complicaciones </span></li>
+                            <li><i class="wow pulse" data-wow-iteration="10"
+                                    style="visibility:hidden;animation-iteration-count:10;animation-name:none"></i><span
+                                    class="lt60"> Mejora de la calidad de vida </span></li>
+                            <li><i class="wow pulse" data-wow-iteration="10"
+                                    style="visibility:hidden;animation-iteration-count:10;animation-name:none"></i><span
+                                    class="lt61"> Retraso en la administración de insulina </span></li>
+                            <li><i class="wow pulse" data-wow-iteration="10"
+                                    style="visibility:hidden;animation-iteration-count:10;animation-name:none"></i><span
+                                    class="lt62"> Reducción del número de pastillas tomadas </span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="feedback">
+        <div class="container">
+            <div class="h1 lt63"> Opiniones de los clientes </div>
+            <div class="feedback-slider owl-carousel owl-theme">
+                <div>
+                    <div class="feedback-slide-card"><img alt="ava" src="images/ava1.png">
+                        <div class="feedback-slide-card-description lt65"> El sobrepeso y la diabetes siempre van de la
+                            mano. De hecho, he sido rellenita toda la vida, pero después de los cuarenta mi peso comenzó
+                            a subir "como la levadura". En ese mismo período me diagnosticaron diabetes. Gracias a
+                            Diobene, logré perder peso de manera gradual pero constante, y estoy acercándome a mi
+                            objetivo. Ya me siento mucho mejor: ya no hay fluctuaciones de glucosa y los síntomas
+                            desagradables que impedían una vida normal han desaparecido. <div class="slider-signa">
+                                Ofelia Ramos, 55 años </div>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <div class="feedback-slide-card"><img alt="ava" src="images/ava2.png">
+                        <div class="feedback-slide-card-description lt66"> Llevo tres semanas tomando Diobene. Cada día
+                            noto una mejora constante en mi estado: el cansancio ha desaparecido, el apetito ha vuelto a
+                            la normalidad. Después de comer, ya no tengo picos ni bajadas de azúcar como antes. Pero lo
+                            más importante es que se terminaron los ataques cardíacos que me habían atormentado en los
+                            últimos años. Finalmente me siento casi saludable. <div class="slider-signa"> Maria Quevedo,
+                                55 años </div>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <div class="feedback-slide-card"><img alt="ava" src="images/ava3.png">
+                        <div class="feedback-slide-card-description lt64"> Cuando descubrí que tenía diabetes, pensé que
+                            mi vida había terminado. Ahora estoy casi discapacitado, obligado a controlar constantemente
+                            el nivel de azúcar y a tomar decenas de pastillas. Después de un ciclo de Diobene, el
+                            cansancio y la somnolencia desaparecieron, y el nivel de azúcar en sangre volvió a la
+                            normalidad. Y lo más importante: dejé de ir al baño constantemente. Además, como dijo el
+                            médico, la inflamación de la próstata se curó. Me siento como una persona sana y normal. ¡Lo
+                            recomiendo a todos! <div class="slider-signa"> Roberto Martínez, 62 años </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="use">
+        <div class="container">
+            <div class="h1 lt71"> Cómo se usa </div>
+            <div class="row">
+                <div class="col-lg-4">
+                    <div class="use-card use-card-1 wow fadeInLeft lt72" data-wow-delay="1s"
+                        style="visibility:hidden;animation-delay:1s;animation-name:none"><span> 1 comprimido <br> por la
+                            mañana </span> Tome el comprimido antes <br> de las comidas </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="use-card use-card-2 wow fadeInLeft lt73" data-wow-delay=".5s"
+                        style="visibility:hidden;animation-delay:.5s;animation-name:none"><span> 1 comprimido <br> por
+                            la noche </span> Tome el comprimido antes <br> de las comidas </div>
+                </div>
+                <div class="col-lg-4 mobile-important-hide">
+                    <div class="use-card use-card-3 wow fadeInLeft" data-wow-delay=".1s"
+                        style="visibility:hidden;animation-delay:.1s;animation-name:none"></div>
+                </div>
+            </div>
+            <div class="use-subtitle lt74"> El resultado de un curso de tratamiento es una remisión duradera por mucho
+                tiempo. </div>
+        </div>
+    </div>
+
+    <div class="main-banner">
+        <div class="container">
+            <div class="logo wow fadeInDown lt75" style="visibility:hidden;animation-name:none"> DIOBENE </div>
+            <div class="main-banner-subtitle wow fadeIn lt76" data-wow-delay=".4s"
+                style="visibility:hidden;animation-delay:.4s;animation-name:none"> Normaliza los niveles de glucosa y
+                estimula la producción de insulina </div>
+            <div class="row main-banner-row align-items-end">
+                <div class="col-lg-3">
+                    <ul class="main-banner-list wow fadeIn" style="visibility:hidden;animation-name:none">
+                        <li><i class="wow pulse" data-wow-iteration="12"
+                                style="visibility:hidden;animation-iteration-count:12;animation-name:none"></i><span
+                                class="lt2"> Aumenta la sensibilidad a la insulina </span></li>
+                        <li><i class="wow pulse" data-wow-iteration="12"
+                                style="visibility:hidden;animation-iteration-count:12;animation-name:none"></i><span
+                                class="lt3"> Normaliza el metabolismo </span></li>
+                        <li><i class="wow pulse" data-wow-iteration="12"
+                                style="visibility:hidden;animation-iteration-count:12;animation-name:none"></i><span
+                                class="lt4"> Limpia los vasos sanguíneos del colesterol </span></li>
+                        <li><i class="wow pulse" data-wow-iteration="12"
+                                style="visibility:hidden;animation-iteration-count:12;animation-name:none"></i><span
+                                class="lt5"> Aporta un impulso de energía </span></li>
+                    </ul>
+                </div>
+                <div class="col-lg-5"><img alt="main-banner-product" class="main-banner-product wow fadeIn"
+                        data-wow-delay="1s" src="images/product1.png"
+                        style="visibility:hidden;animation-delay:1s;animation-name:none"></div>
+                <div class="col-lg-4">
+                    <div class="main-banner-form wow fadeIn" style="visibility:hidden;animation-name:none">
+                        <div class="main-banner-form-title" id="footer-form">
+                            <div class="left-z lt81"> Solo hoy </div>
+                            <div class="corner-z lt82"><span> descuento </span> de <text class="price_land_discount"> 50
+                                </text> % </div>
+                        </div>
+                        <div class="timer">
+                            <div class="count-block">
+                                <div class="countdown">
+                                    <div class="countdown__item hoursSH"> 12 </div>
+                                    <div class="countdown__item minutesSH"> 54 </div>
+                                    <div class="countdown__item secondsSH"> 56 </div>
+                                </div>
+                            </div>
+                        </div>
+                        <form action="api/success.php" class="order_form form" method="POST">
+<input type="hidden" name="category" value="hair_loss">
+<input type="hidden" name="_sub_id_2" value="{sub_id_2}">
+<input type="hidden" name="_subid" value="{subid}"><input name="offer_id" type="hidden"
+                                value="39664">
+                            <div class="main-banner-price">
+                                <div class="price_old"><text class="price_land_s4"> 58 </text><text
+                                        class="price_land_curr"> EUR </text></div>
+                                <div class="price_main"><text class="price_land_s1"> 29 </text><text
+                                        class="price_land_curr"> EUR </text> ** </div>
+                            </div><label><select id="country_code_selector" name="country_code">
+                                    <option value="ES"> Spain </option>
+                                </select></label><label>
+                                <input name="name" placeholder="Tu nombre"></label>
+                            <label>
+                                <input class="phone" name="phone" placeholder="" type="tel" required />
+                                <input type="hidden" name="category" value="diabetes">
+                                <input type="hidden" name="_sub_id_2" value="{sub_id_2}">
+                                <input type="hidden" name="_subid" value="{subid}">
+                            </label>
+                            <button class="main-form-button wow tada lt8 js_submit button__text" type="submit"
+                                data-wow-delay="1.5s"
+                                style="visibility: visible; animation-delay: 1.5s; animation-name: tada;"> Comprar
+                            </button>
+                            <div class="b-note"> Para información sobre el coste del envío, contacte con el asesor.
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="how-work">
+        <div class="container">
+            <div class="h1 lt84"> Cómo trabajamos </div>
+            <div class="row">
+                <div class="col-lg-4">
+                    <div class="how-work-card wow fadeInUp" style="visibility:hidden;animation-name:none"><img alt="e1"
+                            src="images/e1.png">
+                        <div class="how-work-card-description lt85"> Deja una solicitud en nuestro sitio web </div>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="how-work-card wow fadeInUp" style="visibility:hidden;animation-name:none"><img alt="e1"
+                            src="images/e2.png">
+                        <div class="how-work-card-description lt86"> El operador se pondrá en contacto para confirmar el
+                            pedido. </div>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="how-work-card wow fadeInUp" style="visibility:hidden;animation-name:none"><img alt="e1"
+                            src="images/e3.png">
+                        <div class="how-work-card-description lt87"> Pago al recibir el producto </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div style="text-align: center; color: #A12000;">
+        <p>
+            © 2025 Copyright. Todos los derechos reservados.
+        </p>
+        <p>
+            Política de privacidad | Reportar
+        </p>
+    </div>
+
+
+    <script src="js/scripts.min.js">
+    </script>
+    <script src="js/owl.carousel.min.js">
+    </script>
+    <script src="js/slider.js">
+    </script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/inputmask/5.0.8/inputmask.min.js"></script>
+
+    <!-- Потім intl-tel-input -->
+    <script src="./js/intlTelInput.min.js"></script>
+    <script src="./js/utils.js"></script>
+    <!-- цей файл треба переносити в папку з сайтом -->
+    <script src="./js/intlTelInput.js"></script>
+
+
+    <script>
+        $(function () {
+            $(".navigate-btn").click(function () {
+                return $("html, body").animate({
+                    scrollTop: $("#footer-form").offset().top + "px"
+                }), !1
+            })
+        })
+    </script>
+    <script>
+        $(function () {
+            var a = new Date,
+                b = Math.ceil(24 * 60 * 60 - (a.getHours() * 60 * 60 + a.getMinutes() * 60 + a.getSeconds())),
+                c = new Date(a.getTime() + b * 1e3);
+            setInterval(function () {
+                var a = new Date(c.getTime() - Date.now()),
+                    b = a.getHours() > 9 ? a.getHours() : '0' + a.getHours(),
+                    d = a.getMinutes() > 9 ? a.getMinutes() : '0' + a.getMinutes(),
+                    e = a.getSeconds() > 9 ? a.getSeconds() : '0' + a.getSeconds();
+                $('.hoursSH').html(b), $('.minutesSH').html(d), $('.secondsSH').html(e)
+            }, 1e3)
+        })
+    </script>
+    <script>
+        $(document).ready(function () {
+            $('.owl-carousel').owlCarousel()
+        })
+    </script>
+    <script>
+            (new WOW).init()
+    </script>
+    <style>
+        .main-banner-product {
+            max-width: 315px
+        }
+
+        .price_main {
+            font-size: 21px
+        }
+
+        .price_old {
+            margin-right: 10px;
+            font-size: 21px
+        }
+
+        .corner-z {
+            font-size: 23px;
+            padding-top: 15px;
+            padding-left: 30px
+        }
+
+        .product-total-description .main-banner-product {
+            max-width: 200px
+        }
+
+        .composition-card-title img {
+            max-width: 132px
+        }
+
+        .main-banner-form select,
+        .main-banner-form input {
+            color: #000;
+            font-size: 16px
+        }
+
+        @media(max-width:767px) {
+            .main-banner-product {
+                max-width: 150px
+            }
+        }
+    </style>
+
+</body>
+
+</html>
