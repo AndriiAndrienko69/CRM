@@ -1,62 +1,418 @@
 <!DOCTYPE html>
 <html lang="uk">
 <head>
-    <meta charset="UTF-8">
-    <title>Holly MOlly</title>
-    <style>
-        body { font-family: Arial; max-width: 600px; margin: 30px auto; }
-        select, button { display: block; width: 100%; margin-bottom: 12px; }
-    </style>
+  <meta charset="UTF-8" />
+  <title>Nutra CRM</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial; max-width: 920px; margin: 24px auto; padding: 0 16px; }
+    h1 { text-align:center; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .card { border: 1px solid #ddd; border-radius: 8px; padding: 16px; background: #fff; }
+    label { font-weight: 600; margin-top: 8px; display:block; }
+    input, select, textarea { width: 100%; padding: 8px; margin-top: 6px; }
+    button { padding: 10px 14px; cursor: pointer; }
+    .row { display:flex; gap:12px; align-items:center; }
+    .sites { max-height: 260px; overflow:auto; border:1px solid #eee; padding:8px; border-radius:6px; }
+    .muted { color:#666; font-size:12px; }
+    .success { color: #0a7f36; }
+    .error { color: #b00020; }
+    .footer { margin-top: 16px; display:flex; gap: 8px; }
+    .badge { padding:2px 8px; background:#f1f1f1; border-radius:16px; }
+  </style>
 </head>
 <body>
-    <h1 style="text-align: center;">Holly Molly</h1>
-    <label for="offer">Оберіть офер:</label>
-    <select id="offer"></select>
-    <button id="copyBtn">it`s a MAGIC</button>
-    <div id="result"></div>
-    <h3>Сайти в папці:</h3>
-    <ul id="sitesList"></ul>
+  <h1>Nutra CRM</h1>
 
-    <script>
-        async function loadOffers() {
-            const res = await fetch('/api/offers');
-            const offers = await res.json();
-            const offerSelect = document.getElementById('offer');
-            offerSelect.innerHTML = '';
-            offers.forEach(offer => {
-                const opt = document.createElement('option');
-                opt.value = offer;
-                opt.innerText = offer.replace('.php','').toUpperCase();
-                offerSelect.appendChild(opt);
-            });
-        }
+  <div class="grid">
+    <div class="card">
+      <h3>Налаштування</h3>
+      <div>
+        <label>API файл</label>
+        <select id="apiFile"></select>
+      </div>
+      <div class="row">
+      </div>
+      <div class="row">
+        <div>
+          <label><input type="checkbox" id="autoApply" /> Авто-застосування для нових сайтів</label>
+        </div>
+        <div>
+          <label><input type="checkbox" id="enableHiddenInputsUpdate" checked /> Оновлювати приховані інпути</label>
+        </div>
+      </div>
+      <hr />
+      <div id="leadbitSection">
+        <h4>Leadbit параметри</h4>
+        <div class="row">
+          <div style="flex:1">
+            <label>category</label>
+            <select id="lb_category">
+              <option value="potency">potency</option>
+              <option value="prostate">prostate</option>
+              <option value="weight_loss">weight_loss</option>
+              <option value="diabets">diabets</option>
+              <option value="blood_pressure">blood_pressure</option>
+              <option value="joints">joints</option>
+            </select>
+          </div>
+          <div style="flex:1">
+            <label>offer_name</label>
+            <input id="lb_offer_name" placeholder="Herzena" />
+          </div>
+        </div>
+        <div class="row">
+          <div style="flex:1">
+            <label>country_code</label>
+            <input id="lb_country_code" placeholder="HU" />
+          </div>
+          <div style="flex:1">
+            <label>user_country</label>
+            <input id="lb_user_country" placeholder="HU" />
+          </div>
+        </div>
+        <div>
+          <label>flow_hash</label>
+          <input id="lb_flow_hash" placeholder="NwlS" />
+          <div class="muted">Поля для leadbit.php. _sub_id_2 та _subid залишаються незмінними.</div>
+        </div>
+  </div>
+      <hr />
+      <div id="everadSection">
+        <h4>Everad параметри</h4>
+        <div class="row">
+          <div style="flex:1">
+            <label>offer_name</label>
+            <input id="ev_offer_name" placeholder="Viarex" />
+          </div>
+          <div style="flex:1">
+            <label>category</label>
+            <select id="ev_category">
+              <option value="potency">potency</option>
+              <option value="prostate">prostate</option>
+              <option value="weight_loss">weight_loss</option>
+              <option value="diabets">diabets</option>
+              <option value="blood_pressure">blood_pressure</option>
+              <option value="joints">joints</option>
+            </select>
+          </div>
+        </div>
+        <div class="row">
+          <div style="flex:1">
+            <label>campaign_id</label>
+            <input id="ev_campaign_id" placeholder="1233243" />
+          </div>
+        </div>
+        <div class="row">
+          <div style="flex:1">
+            <label>user_country</label>
+            <input id="ev_user_country" placeholder="RO" />
+          </div>
+          <div style="flex:1">
+            <label>country_code</label>
+            <input id="ev_country_code" placeholder="RO" />
+          </div>
+        </div>
+        <div class="muted">Поля для everad_create_update.php. _sub_id_2 та _subid залишаються незмінними.</div>
+  </div>
+      <hr />
+      <div id="rocketprofitSection">
+        <h4>Rocketprofit параметри</h4>
+        <div class="row">
+          <div style="flex:1">
+            <label>offer_name</label>
+            <input id="rp_offer_name" placeholder="Alvarix" />
+          </div>
+          <div style="flex:1">
+            <label>category</label>
+            <select id="rp_category">
+              <option value="potency">potency</option>
+              <option value="prostate">prostate</option>
+              <option value="weight_loss">weight_loss</option>
+              <option value="diabets">diabets</option>
+              <option value="blood_pressure">blood_pressure</option>
+              <option value="joints">joints</option>
+            </select>
+          </div>
+        </div>
+        <div class="row">
+          <div style="flex:1">
+            <label>campaign_id</label>
+            <input id="rp_campaign_id" placeholder="565376" />
+          </div>
+          <div style="flex:1">
+            <label>user_country</label>
+            <input id="rp_user_country" placeholder="PL" />
+          </div>
+        </div>
+        <div class="row">
+          <div style="flex:1">
+            <label>country_code</label>
+            <input id="rp_country_code" placeholder="PL" />
+          </div>
+        </div>
+        <div class="muted">Поля для rocketprofit_create_update.php. sid5 = {subid}, _sub_id_2 та _subid залишаються незмінними.</div>
+      </div>
+      <hr />
+      <div id="lemonadSection">
+        <h4>Lemonad параметри</h4>
+        <div class="row">
+          <div style="flex:1">
+            <label>OFFER_ID</label>
+            <input id="lm_offer_id" placeholder="0d6130cd-306c-4590549d8c" />
+          </div>
+          <div style="flex:1">
+            <label>COST</label>
+            <input id="lm_cost" type="number" placeholder="280" />
+          </div>
+        </div>
+        <div class="row">
+          <div style="flex:1">
+            <label>user_country</label>
+            <input id="lm_user_country" placeholder="HU" />
+          </div>
+          <div style="flex:1">
+            <label>offer_name</label>
+            <input id="lm_offer_name" placeholder="Urosaf" />
+          </div>
+        </div>
+        <div class="row">
+          <div style="flex:1">
+            <label>category</label>
+            <select id="lm_category">
+              <option value="potency">potency</option>
+              <option value="prostate">prostate</option>
+              <option value="weight_loss">weight_loss</option>
+              <option value="diabets">diabets</option>
+              <option value="blood_pressure">blood_pressure</option>
+              <option value="joints">joints</option>
+            </select>
+          </div>
+        </div>
+        <div class="muted">Ці значення замінять константи в скопійованому api.php для lemonad.</div>
+      </div>
+      <div class="footer">
+        <button id="saveConfig">Зберегти конфіг</button>
+        <span id="saveInfo" class="muted"></span>
+      </div>
+    </div>
 
-        async function loadSites() {
-            const res = await fetch('/api/sites');
-            const sites = await res.json();
-            const ul = document.getElementById('sitesList');
-            ul.innerHTML = '';
-            sites.forEach(site => {
-                const li = document.createElement('li');
-                li.innerText = site;
-                ul.appendChild(li);
-            });
-        }
+    <div class="card">
+      <h3>Сайти</h3>
+      <div class="row">
+        <button id="reloadSites">Оновити</button>
+        <span class="muted">Теки в /sites</span>
+      </div>
+      <div id="sites" class="sites"></div>
+      <div class="footer">
+        <button id="apply">Застосувати до вибраних</button>
+        <button id="applyAll">Застосувати до всіх</button>
+      </div>
+      <pre id="result" style="white-space:pre-wrap"></pre>
+    </div>
+  </div>
 
-        document.getElementById('copyBtn').onclick = async () => {
-            const offer = document.getElementById('offer').value;
-            const res = await fetch('/api/copy-offer-to-all', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ offer })
-            });
-            const data = await res.json();
-            document.getElementById('result').innerText = data.message || data.error;
-            loadSites();
+  <script>
+    const els = {
+      apiFile: document.getElementById('apiFile'),
+  // targetName removed (always api.php),
+  // backup control removed
+      autoApply: document.getElementById('autoApply'),
+      enableHiddenInputsUpdate: document.getElementById('enableHiddenInputsUpdate'),
+  // cost input removed
+      sites: document.getElementById('sites'),
+      reloadSites: document.getElementById('reloadSites'),
+      apply: document.getElementById('apply'),
+      applyAll: document.getElementById('applyAll'),
+      saveConfig: document.getElementById('saveConfig'),
+      saveInfo: document.getElementById('saveInfo'),
+      result: document.getElementById('result')
+    };
+
+    function toggleSection(sectionId, show) {
+      const sec = document.getElementById(sectionId);
+      if (!sec) return;
+      sec.style.display = show ? '' : 'none';
+      sec.querySelectorAll('input, select, textarea, button').forEach(el => el.disabled = !show);
+    }
+
+    function updateParamSections() {
+      const api = (els.apiFile.value || '').toLowerCase();
+      toggleSection('leadbitSection', api === 'leadbit.php');
+      toggleSection('everadSection', api === 'everad_create_update.php');
+  toggleSection('rocketprofitSection', api === 'rocketprofit_create_update.php' || api === 'rocketprofit.php');
+  toggleSection('lemonadSection', api === 'lemonad.php');
+    }
+
+    async function loadApis() {
+      const res = await fetch('/api/apis');
+      const apis = await res.json();
+      els.apiFile.innerHTML = '';
+      apis.forEach(a => {
+        const opt = document.createElement('option');
+        opt.value = a; opt.textContent = a;
+        els.apiFile.appendChild(opt);
+      });
+  const cfg = await (await fetch('/api/config')).json();
+      if (cfg.lastApi) els.apiFile.value = cfg.lastApi;
+  // update sections after API list/config applied
+  updateParamSections();
+    }
+
+    async function loadSites() {
+      const res = await fetch('/api/sites');
+      const sites = await res.json();
+      els.sites.innerHTML = '';
+      sites.forEach(name => {
+        const id = 'site-' + name;
+        const row = document.createElement('div');
+        row.className = 'row';
+        row.innerHTML = `<label class="row"><input type="checkbox" id="${id}" data-name="${name}" /> <span class="badge">${name}</span></label>`;
+        els.sites.appendChild(row);
+      });
+    }
+
+    async function loadConfig() {
+      const cfg = await (await fetch('/api/config')).json();
+      els.autoApply.checked = !!cfg.autoApply;
+      els.enableHiddenInputsUpdate.checked = !!cfg.enableHiddenInputsUpdate;
+  // приховані інпути JSON прибрано з UI
+  const lb = (cfg.leadbit || {});
+  document.getElementById('lb_category').value = lb.category || 'blood_pressure';
+  document.getElementById('lb_offer_name').value = lb.offer_name || 'Herzena';
+  document.getElementById('lb_country_code').value = lb.country_code || 'HU';
+  document.getElementById('lb_user_country').value = lb.user_country || 'HU';
+  document.getElementById('lb_flow_hash').value = lb.flow_hash || 'NwlS';
+  const ev = (cfg.everad || {});
+  document.getElementById('ev_offer_name').value = ev.offer_name || 'Viarex';
+  document.getElementById('ev_category').value = ev.category || 'potency';
+  const evCampEl = document.getElementById('ev_campaign_id');
+  if (evCampEl) evCampEl.value = ev.campaign_id || '1233243';
+  document.getElementById('ev_user_country').value = ev.user_country || 'RO';
+  const evCountryEl = document.getElementById('ev_country_code');
+  if (evCountryEl) evCountryEl.value = ev.country_code || ev.user_country || 'RO';
+  const rp = (cfg.rocketprofit || {});
+  document.getElementById('rp_offer_name').value = rp.offer_name || 'Alvarix';
+  document.getElementById('rp_category').value = rp.category || 'blood_pressure';
+  document.getElementById('rp_campaign_id').value = rp.campaign_id || '565376';
+  document.getElementById('rp_user_country').value = rp.user_country || 'PL';
+  document.getElementById('rp_country_code').value = rp.country_code || 'PL';
+  const lm = (cfg.lemonad || {});
+  document.getElementById('lm_offer_id').value = lm.offer_id || '0d6130cd-306c-4590549d8c';
+  document.getElementById('lm_cost').value = lm.cost != null ? lm.cost : 280;
+  document.getElementById('lm_user_country').value = lm.user_country || 'HU';
+  document.getElementById('lm_offer_name').value = lm.offer_name || 'Urosaf';
+  document.getElementById('lm_category').value = lm.category || 'prostate';
+    }
+
+    async function saveConfig() {
+      try {
+        const body = {
+          // targetName fixed as api.php on backend,
+          // backup always disabled in backend
+          autoApply: els.autoApply.checked,
+          enableHiddenInputsUpdate: els.enableHiddenInputsUpdate.checked,
+          leadbit: {
+            category: document.getElementById('lb_category').value || 'blood_pressure',
+            offer_name: document.getElementById('lb_offer_name').value || 'Herzena',
+            country_code: document.getElementById('lb_country_code').value || 'HU',
+            user_country: document.getElementById('lb_user_country').value || 'HU',
+            flow_hash: document.getElementById('lb_flow_hash').value || 'NwlS'
+          },
+          everad: {
+            offer_name: document.getElementById('ev_offer_name').value || 'Urosaf',
+            category: document.getElementById('ev_category').value || 'prostate',
+            campaign_id: (document.getElementById('ev_campaign_id')?.value) || '1233243',
+            country_code: (document.getElementById('ev_country_code')?.value) || 'RO',
+            user_country: document.getElementById('ev_user_country').value || 'RO'
+          },
+          rocketprofit: {
+            offer_name: document.getElementById('rp_offer_name').value || 'Alvarix',
+            category: document.getElementById('rp_category').value || 'blood_pressure',
+            campaign_id: document.getElementById('rp_campaign_id').value || '565376',
+            user_country: document.getElementById('rp_user_country').value || 'PL',
+            country_code: document.getElementById('rp_country_code').value || 'PL'
+          },
+          lemonad: {
+            offer_id: document.getElementById('lm_offer_id').value || '0d6130cd-306c-4590549d8c',
+            cost: parseInt(document.getElementById('lm_cost').value || '280', 10),
+            user_country: document.getElementById('lm_user_country').value || 'HU',
+            offer_name: document.getElementById('lm_offer_name').value || 'Urosaf',
+            category: document.getElementById('lm_category').value || 'prostate'
+          }
         };
+        const res = await fetch('/api/config', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+        const data = await res.json();
+        els.saveInfo.textContent = 'Збережено';
+        setTimeout(() => els.saveInfo.textContent = '', 1500);
+      } catch (e) {
+        els.saveInfo.textContent = 'Помилка збереження';
+      }
+    }
 
-        loadOffers();
-        loadSites();
-    </script>
+    async function apply(toAll) {
+      const selected = Array.from(els.sites.querySelectorAll('input[type="checkbox"]:checked')).map(i => i.dataset.name);
+      const body = {
+        apiFile: els.apiFile.value,
+  // targetName fixed as api.php on backend,
+  // backup flag removed; backend always disables backups
+        enableHiddenInputsUpdate: els.enableHiddenInputsUpdate.checked,
+  // no cost field
+      };
+      // Якщо leadbit.php — додаємо спеціальні параметри
+      if ((els.apiFile.value || '').toLowerCase() === 'leadbit.php') {
+        body.leadbit = {
+          category: document.getElementById('lb_category').value || 'blood_pressure',
+          offer_name: document.getElementById('lb_offer_name').value || 'Herzena',
+          country_code: document.getElementById('lb_country_code').value || 'HU',
+          user_country: document.getElementById('lb_user_country').value || 'HU',
+          flow_hash: document.getElementById('lb_flow_hash').value || 'NwlS'
+        };
+      } else if ((els.apiFile.value || '').toLowerCase() === 'everad_create_update.php') {
+        body.everad = {
+          offer_name: document.getElementById('ev_offer_name').value || 'Viarex',
+          category: document.getElementById('ev_category').value || 'potency',
+          campaign_id: (document.getElementById('ev_campaign_id')?.value) || '1233243',
+          user_country: document.getElementById('ev_user_country').value || 'RO',
+          country_code: (document.getElementById('ev_country_code')?.value) || document.getElementById('ev_user_country').value || 'RO'
+        };
+      } else if ((els.apiFile.value || '').toLowerCase() === 'rocketprofit_create_update.php' || (els.apiFile.value || '').toLowerCase() === 'rocketprofit.php') {
+        body.rocketprofit = {
+          offer_name: document.getElementById('rp_offer_name').value || 'Alvarix',
+          category: document.getElementById('rp_category').value || 'blood_pressure',
+          campaign_id: document.getElementById('rp_campaign_id').value || '565376',
+          user_country: document.getElementById('rp_user_country').value || 'PL',
+          country_code: document.getElementById('rp_country_code').value || 'PL'
+        };
+      } else if ((els.apiFile.value || '').toLowerCase() === 'lemonad.php') {
+        body.lemonad = {
+          offer_id: document.getElementById('lm_offer_id').value || '0d6130cd-306c-4590549d8c',
+          cost: parseInt(document.getElementById('lm_cost').value || '280', 10),
+          user_country: document.getElementById('lm_user_country').value || 'HU',
+          offer_name: document.getElementById('lm_offer_name').value || 'Urosaf',
+          category: document.getElementById('lm_category').value || 'prostate'
+        };
+      }
+      if (!toAll) body.sites = selected;
+      try {
+        const res = await fetch('/api/replace', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+        const data = await res.json();
+        els.result.textContent = data.message || JSON.stringify(data, null, 2);
+      } catch (e) {
+        els.result.textContent = 'Помилка запиту';
+      }
+    }
+
+    els.reloadSites.onclick = loadSites;
+    els.saveConfig.onclick = saveConfig;
+    els.apply.onclick = () => apply(false);
+    els.applyAll.onclick = () => apply(true);
+  els.apiFile.onchange = updateParamSections;
+
+    (async function init(){
+      await Promise.all([loadApis(), loadSites(), loadConfig()]);
+      updateParamSections();
+    })();
+  </script>
 </body>
 </html>

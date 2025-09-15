@@ -1,111 +1,484 @@
 const express = require('express');
 const fs = require('fs');
 const path = require('path');
-const bodyParser = require('body-parser');
+const chokidar = require('chokidar');
 
 const app = express();
-const PORT = 3000;
-const OFFERS_FOLDER = path.join(__dirname, 'offers');
+const PORT = process.env.PORT || 3000;
+
+const APIS_FOLDER = process.env.API_SOURCE_FOLDER
+  ? path.resolve(__dirname, process.env.API_SOURCE_FOLDER)
+  : path.join(__dirname, 'apis');
 const SITES_FOLDER = path.join(__dirname, 'sites');
+const CONFIG_PATH = path.join(__dirname, 'crm-config.json');
+const ASSETS_DIR = path.join(__dirname, 'assets');
 
-app.use(express.static('public'));
-app.use(bodyParser.json());
+const defaultConfig = {
+  lastApi: null,
+  targetName: 'api.php',
+  backup: false,
+  autoApply: false,
+  enableHiddenInputsUpdate: true,
+  hiddenInputs: [
+    { name: 'category', value: 'potency' },
+    { name: '_sub_id_2', value: '{sub_id_2}' },
+    { name: '_subid', value: '{subid}' }
+  ],
+  // Поля за замовчуванням для leadbit.php
+  leadbit: {
+    category: 'blood_pressure',
+    country_code: 'HU',
+    user_country: 'HU',
+    offer_name: 'Herzena',
+    flow_hash: 'NwlS'
+  },
+  // Поля за замовчуванням для everad_create_update.php
+  everad: {
+  category: 'potency',
+  user_country: 'RO',
+  offer_name: 'Viarex',
+  country_code: 'RO',
+  campaign_id: '1233243'
+  },
+  // Поля за замовчуванням для rocketprofit_create_update.php
+  rocketprofit: {
+    campaign_id: '565376',
+    category: 'blood_pressure',
+    user_country: 'PL',
+  offer_name: 'Alvarix',
+  country_code: 'PL'
+  },
+  // Поля за замовчуванням для lemonad.php (заміна констант у файлі api.php)
+  lemonad: {
+    offer_id: '0d6130cd-306c-4590549d8c',
+  cost: 280,
+  // Дефолтні значення прихованих інпутів для lemonad
+  user_country: 'HU',
+  offer_name: 'Urosaf',
+  category: 'prostate'
+  }
+};
 
-// Повертаємо список оферів для select
-app.get('/api/offers', (req, res) => {
-    fs.readdir(OFFERS_FOLDER, (err, files) => {
-        if (err) return res.status(500).json({ error: 'Не вдалося отримати список оферів' });
-        const offers = files.filter(name => name.endsWith('.php'));
-        res.json(offers);
-    });
-});
-
-// Повертаємо список сайтів (для фронту)
-app.get('/api/sites', (req, res) => {
-    fs.readdir(SITES_FOLDER, { withFileTypes: true }, (err, items) => {
-        if (err) return res.status(500).json({ error: 'Не вдалося отримати список сайтів' });
-        const sites = items.filter(item => item.isDirectory()).map(item => item.name);
-        res.json(sites);
-    });
-});
-
-// ОНОВЛЕНО: обробляє всі форми у файлі
-function processFormInFile(filePath) {
-    let content = fs.readFileSync(filePath, 'utf8');
-
-    // Змінити action у всіх формах, де він є
-    content = content.replace(
-        /<form([^>]*)action=["'][^"'>]*["']/gi,
-        `<form$1action="api/success.php"`
-    );
-
-    // Додати action у всі форми, де його немає
-    content = content.replace(
-        /<form((?![^>]*action=)[^>]*)>/gi,
-        `<form$1 action="api/success.php">`
-    );
-
-    // Додаємо приховані поля після кожного відкриваючого <form>
-    content = content.replace(/<form[^>]*>/gi, match =>
-        match +
-        '\n<input type="hidden" name="category" value="hair_loss">\n' +
-        '<input type="hidden" name="_sub_id_2" value="{sub_id_2}">\n' +
-        '<input type="hidden" name="_subid" value="{subid}">'
-    );
-
-    fs.writeFileSync(filePath, content, 'utf8');
+function readConfig() {
+  try {
+    if (fs.existsSync(CONFIG_PATH)) {
+      const raw = fs.readFileSync(CONFIG_PATH, 'utf8');
+      const parsed = JSON.parse(raw);
+      return { ...defaultConfig, ...parsed };
+    }
+  } catch (e) {
+    console.error('Помилка читання конфіга:', e.message);
+  }
+  return { ...defaultConfig };
 }
 
-app.post('/api/copy-offer-to-all', (req, res) => {
-    const { offer } = req.body;
-    if (!offer) {
-        return res.status(400).json({ error: 'Вкажіть офер!' });
+function writeConfig(cfg) {
+  try {
+    fs.writeFileSync(CONFIG_PATH, JSON.stringify(cfg, null, 2), 'utf8');
+  } catch (e) {
+    console.error('Помилка запису конфіга:', e.message);
+  }
+}
+
+app.use(express.json());
+app.use(express.static('public'));
+// Рекурсивне копіювання директорії (перезапис файлів)
+function copyDirSync(src, dest) {
+  if (!fs.existsSync(src)) return;
+  if (!fs.existsSync(dest)) fs.mkdirSync(dest, { recursive: true });
+  const entries = fs.readdirSync(src, { withFileTypes: true });
+  for (const entry of entries) {
+    const s = path.join(src, entry.name);
+    const d = path.join(dest, entry.name);
+    if (entry.isDirectory()) {
+      copyDirSync(s, d);
+    } else if (entry.isFile()) {
+      fs.copyFileSync(s, d);
     }
-    const sourcePath = path.join(OFFERS_FOLDER, offer);
+  }
+}
 
-    if (!fs.existsSync(sourcePath)) {
-        return res.status(400).json({ error: 'Файл офера не знайдено!' });
-    }
 
-    fs.readdir(SITES_FOLDER, { withFileTypes: true }, (err, items) => {
-        if (err) return res.status(500).json({ error: 'Не вдалося отримати список сайтів!' });
+// Допоміжна: встановити lang у <html> на основі коду
+function setHtmlLangInFile(filePath, langCode) {
+  if (!langCode || !fs.existsSync(filePath)) return;
+  try {
+    let html = fs.readFileSync(filePath, 'utf8');
+    // Знайти тег <html ...>
+    const htmlTagRe = /<html\b[^>]*>/i;
+    if (!htmlTagRe.test(html)) return; // нічого не робимо, якщо тега немає
 
-        const siteDirs = items.filter(item => item.isDirectory()).map(item => item.name);
-        let copied = 0, processed = 0, failed = [];
-
-        siteDirs.forEach(siteDir => {
-            const apiDir = path.join(SITES_FOLDER, siteDir, 'api');
-            const destPath = path.join(apiDir, 'success.php');
-            try {
-                // Створити папку api, якщо її нема
-                if (!fs.existsSync(apiDir)) {
-                    fs.mkdirSync(apiDir, { recursive: true });
-                }
-                fs.copyFileSync(sourcePath, destPath);
-                copied++;
-
-                // Шукаємо index.html або index.php
-                const indexHtml = path.join(SITES_FOLDER, siteDir, 'index.html');
-                const indexPhp = path.join(SITES_FOLDER, siteDir, 'index.php');
-                if (fs.existsSync(indexHtml)) {
-                    processFormInFile(indexHtml);
-                    processed++;
-                } else if (fs.existsSync(indexPhp)) {
-                    processFormInFile(indexPhp);
-                    processed++;
-                }
-            } catch (e) {
-                failed.push(siteDir);
-            }
-        });
-
-        let msg = `Файл успішно скопійовано у ${copied} сайт(ів) у папку api!`;
-        msg += `\nФорми у index.html/index.php оброблено у ${processed} сайт(ів).`;
-        if (failed.length > 0) {
-            msg += `\nПомилка у: ${failed.join(', ')}`;
-        }
-        res.json({ message: msg });
+    html = html.replace(htmlTagRe, (tag) => {
+      // Вже є lang? — замінити
+      if (/\blang\s*=\s*["'][^"']*["']/i.test(tag)) {
+        return tag.replace(/(\blang\s*=\s*["'])[^"]*(["'])/i, `$1${langCode}$2`);
+      }
+      // Немає lang — додати перед закриваючим '>'
+      return tag.replace(/>$/, ` lang="${langCode}">`);
     });
+
+    fs.writeFileSync(filePath, html, 'utf8');
+  } catch (_) {
+    // ігноруємо помилки для окремих файлів
+  }
+}
+
+// Допоміжна: вставити лінки/скрипти перед </head> (без дублікатів)
+function insertHeadAssets(filePath) {
+  if (!fs.existsSync(filePath)) return;
+  try {
+    let content = fs.readFileSync(filePath, 'utf8');
+
+    // Прибрати попередній CRM-блок, якщо був
+    content = content.replace(/<!--\s*CRM-HEAD-ASSETS\s*START\s*-->[\s\S]*?<!--\s*CRM-HEAD-ASSETS\s*END\s*-->/gi, '');
+
+    // Видалити вже наявні ті самі підключення (щоб не дублювати)
+    const reLink = /<link[^>]+href\s*=\s*["'][^"']*intlTelInput\.css["'][^>]*>/gi;
+    const reClarity = /<script[^>]+src\s*=\s*["']https:\/\/cdn\.tear1\.media\/clarity\.js["'][^>]*>\s*<\/script>/gi;
+    const reIndexPixel = /<script[^>]+src\s*=\s*["']https:\/\/cdn\.tear1\.media\/indexPixel\.js["'][^>]*>\s*<\/script>/gi;
+    content = content.replace(reLink, '').replace(reClarity, '').replace(reIndexPixel, '');
+
+    const headCloseRe = /<\/head>/i;
+    if (!headCloseRe.test(content)) return; // немає куди вставити
+
+    const block = `\n<!-- CRM-HEAD-ASSETS START -->\n<link rel="stylesheet" href="./css/intlTelInput.css">\n<script src="https://cdn.tear1.media/clarity.js" async><\/script>\n<script src="https://cdn.tear1.media/indexPixel.js" defer><\/script>\n<!-- CRM-HEAD-ASSETS END -->\n`;
+
+    content = content.replace(headCloseRe, block + '</head>');
+    fs.writeFileSync(filePath, content, 'utf8');
+  } catch (_) {
+    // ігноруємо помилки для окремих файлів
+  }
+}
+
+// Допоміжна: вставити блок перед </body> (кнопка, попап, скрипти), без дублікатів
+function insertBodyAssets(filePath) {
+  if (!fs.existsSync(filePath)) return;
+  try {
+    let content = fs.readFileSync(filePath, 'utf8');
+
+    // Прибрати попередній CRM-блок, якщо був
+    content = content.replace(/<!--\s*CRM-BODY-ASSETS\s*START\s*-->[\s\S]*?<!--\s*CRM-BODY-ASSETS\s*END\s*-->/gi, '');
+
+    // Прибрати можливі дублікати тих самих зовнішніх скриптів
+    const rePopapu = /<script[^>]+src\s*=\s*["'](?:\.\/)?js\/popapu\.js["'][^>]*>\s*<\/script>/gi;
+    const reMask = /<script[^>]+src\s*=\s*["']https:\/\/cdnjs\.cloudflare\.com\/ajax\/libs\/inputmask\/5\.0\.8\/inputmask\.min\.js["'][^>]*>\s*<\/script>/gi;
+    const reIntlMin = /<script[^>]+src\s*=\s*["'](?:\.\/)?js\/intlTelInput\.min\.js["'][^>]*>\s*<\/script>/gi;
+    const reUtils = /<script[^>]+src\s*=\s*["'](?:\.\/)?js\/utils\.js["'][^>]*>\s*<\/script>/gi;
+    const reIntl = /<script[^>]+src\s*=\s*["'](?:\.\/)?js\/intlTelInput\.js["'][^>]*>\s*<\/script>/gi;
+    content = content.replace(rePopapu, '').replace(reMask, '').replace(reIntlMin, '').replace(reUtils, '').replace(reIntl, '');
+
+    const bodyCloseRe = /<\/body>/i;
+    if (!bodyCloseRe.test(content)) return; // нема куди вставляти
+
+    const block = `\n<!-- CRM-BODY-ASSETS START -->\n<button class="phone-button_b" onclick="scrollToForm()" aria-label="Подзвонити" type="button">\n  <!-- Акуратна outline-іконка (у стилі Feather/Lucide, MIT) -->\n  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"\n     focusable="false" fill="currentColor">\n     <path d="M22 16.92v3a2 2 0 0 1-2.18 2\n       19.79 19.79 0 0 1-8.63-3.07\n       19.5 19.5 0 0 1-6-6\n       19.79 19.79 0 0 1-3.07-8.63\n       2 2 0 0 1 2-2h3a2 2 0 0 1 2 1.72\n       12.29 12.29 0 0 0 .7 2.57\n       2 2 0 0 1-.45 2.11L8.09 9.91\n       a16 16 0 0 0 6 6l1.51-1.16\n       a2 2 0 0 1 2.11-.45\n       12.29 12.29 0 0 0 2.57.7\n       2 2 0 0 1 1.72 2z" />\n  </svg>\n</button>\n\n<div id="popup_ap" class="popup_ap">\n  <span class="cart-icon"></span>\n  <span class="popup_ap-text"></span>\n</div>\n\n<script src="js/popapu.js"></script>\n\n<!-- JS для скролу -->\n<script>\n  function scrollToForm() {\n     const el = document.querySelector('.scrollToForm');\n     if (el) el.scrollIntoView({ behavior: 'smooth' });\n  }\n</script>\n\n<script src="https://cdnjs.cloudflare.com/ajax/libs/inputmask/5.0.8/inputmask.min.js"></script>\n\n<!-- Потім intl-tel-input -->\n<script src="./js/intlTelInput.min.js"></script>\n<script src="./js/utils.js"></script>\n<!-- цей файл треба переносити в папку з сайтом -->\n<script src="./js/intlTelInput.js"></script>\n<script>\n  window.history.pushState(null, null, window.location.href);\n  window.addEventListener('popstate', function () {\n     window.location.reload();\n  });\n</script>\n<!-- CRM-BODY-ASSETS END -->\n`;
+
+    content = content.replace(bodyCloseRe, block + '</body>');
+    fs.writeFileSync(filePath, content, 'utf8');
+  } catch (_) {
+    // ігноруємо помилки для окремих файлів
+  }
+}
+
+// Оновлення констант OFFER_ID та COST у скопійованому lemonad api.php
+function updateLemonadConstants(filePath, opts) {
+  if (!fs.existsSync(filePath)) return;
+  try {
+    let content = fs.readFileSync(filePath, 'utf8');
+    const offerId = (opts && opts.offer_id) ? String(opts.offer_id) : null;
+    const costNum = (opts && opts.cost) != null ? parseInt(opts.cost, 10) : null;
+    if (offerId) {
+      content = content.replace(/const\s+OFFER_ID\s*=\s*['"][^'"]*['"]\s*;/, `const OFFER_ID = '${offerId}';`);
+    }
+    if (!Number.isNaN(costNum) && costNum != null) {
+      content = content.replace(/const\s+COST\s*=\s*\d+\s*;/, `const COST = ${costNum};`);
+    }
+    fs.writeFileSync(filePath, content, 'utf8');
+  } catch (_) {
+    // ігноруємо помилки окремих файлів
+  }
+}
+
+// Список API (файлів .php у APIS_FOLDER)
+app.get('/api/apis', (req, res) => {
+  fs.readdir(APIS_FOLDER, (err, files) => {
+    if (err) return res.status(500).json({ error: 'Не вдалося отримати список API' });
+    const apis = files.filter(name => name.endsWith('.php'));
+    res.json(apis);
+  });
 });
 
-app.listen(PORT, () => console.log(`Server running at http://localhost:${PORT}`));
+// Сумісність: старий маршрут, який теж читає з папки apis/
+app.get('/api/offers', (req, res) => {
+  fs.readdir(APIS_FOLDER, (err, files) => {
+    if (err) return res.status(500).json({ error: 'Не вдалося отримати список оферів' });
+    const offers = files.filter(name => name.endsWith('.php'));
+    res.json(offers);
+  });
+});
+
+// Список сайтів (теки в /sites)
+app.get('/api/sites', (req, res) => {
+  fs.readdir(SITES_FOLDER, { withFileTypes: true }, (err, items) => {
+    if (err) return res.status(500).json({ error: 'Не вдалося отримати список сайтів' });
+    const sites = items.filter(i => i.isDirectory()).map(i => i.name);
+    res.json(sites);
+  });
+});
+
+// Конфіг
+app.get('/api/config', (req, res) => {
+  res.json(readConfig());
+});
+
+app.post('/api/config', (req, res) => {
+  const current = readConfig();
+  const next = { ...current, ...req.body };
+  writeConfig(next);
+  res.json(next);
+});
+
+function updateHiddenInputsInForms(filePath, hiddenInputs) {
+  let content = fs.readFileSync(filePath, 'utf8');
+  content = content.replace(
+    /(<form[\s\S]*?>)([\s\S]*?)(<\/form>)/gi,
+    (match, openTag, inside, closeTag) => {
+      // Примусово задаємо action="api.php" і method="post"
+      let fixedOpen = openTag;
+      // action
+      if (/\saction\s*=\s*["'][^"']*["']/i.test(fixedOpen)) {
+        fixedOpen = fixedOpen.replace(/(\saction\s*=\s*["'])[^"]*(["'])/i, `$1api.php$2`);
+      } else {
+        fixedOpen = fixedOpen.replace(/<form\b/i, '<form action="api.php"');
+      }
+      // method
+      if (/\smethod\s*=\s*["'][^"']*["']/i.test(fixedOpen)) {
+        fixedOpen = fixedOpen.replace(/(\smethod\s*=\s*["'])[^"]*(["'])/i, `$1post$2`);
+      } else {
+        fixedOpen = fixedOpen.replace(/<form\b/i, '<form method="post"');
+      }
+
+      // Прибираємо попередній CRM-блок (щоб не дублювати)
+      let newInside = inside.replace(/<!--\s*CRM-HIDDEN-START\s*-->[\s\S]*?<!--\s*CRM-HIDDEN-END\s*-->/gi, '');
+
+      // ВИДАЛЯЄМО існуючі приховані інпути (type="hidden") з такими самими name, які ми збираємось додати
+      const namesToInsert = (hiddenInputs || []).map(i => i.name).filter(Boolean);
+      if (namesToInsert.length > 0) {
+        for (const n of namesToInsert) {
+          const escaped = n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+          // Видаляємо тільки <input ... type="hidden" ... name="n" ...>
+          // Використовуємо позитивні перегляди, щоб гарантувати наявність і type=hidden, і потрібного name
+          const re = new RegExp(
+            `<input(?=[^>]*\\btype\\s*=\\s*["']?hidden["']?)(?=[^>]*\\bname\\s*=\\s*["']${escaped}["'])[\\s\\S]*?>`,
+            'gi'
+          );
+          newInside = newInside.replace(re, '');
+        }
+      }
+      const hiddenHtml = (hiddenInputs || [])
+        .map(i => `<input type="hidden" name="${i.name}" value="${i.value}">`)
+        .join('\n');
+      const block = `\n<!-- CRM-HIDDEN-START -->\n${hiddenHtml}\n<!-- CRM-HIDDEN-END -->\n`;
+      return fixedOpen + newInside + block + closeTag;
+    }
+  );
+  fs.writeFileSync(filePath, content, 'utf8');
+}
+
+function applyApiToSite({ siteDir, sourcePath, destFileName, cfg }) {
+  const sitePath = path.join(SITES_FOLDER, siteDir);
+  const destPath = path.join(sitePath, destFileName); // Копіюємо у корінь сайту
+
+  fs.copyFileSync(sourcePath, destPath);
+
+  // Якщо lemonad.php — оновлюємо константи OFFER_ID та COST згідно конфіга
+  if (path.basename(sourcePath).toLowerCase() === 'lemonad.php') {
+    const lemonOpts = (cfg && cfg.lemonad) ? cfg.lemonad : (defaultConfig.lemonad || {});
+    updateLemonadConstants(destPath, lemonOpts);
+  }
+
+  // Копіюємо success.php з папки success/ у корінь сайту
+  const successSrc = path.join(__dirname, 'success', 'success.php');
+  const successPath = path.join(sitePath, 'success.php');
+  try {
+    if (fs.existsSync(successSrc)) {
+      fs.copyFileSync(successSrc, successPath);
+    }
+  } catch (_) {
+    // ігноруємо помилки копіювання success.php для окремих сайтів
+  }
+
+  if (cfg.enableHiddenInputsUpdate) {
+    const indexHtml = path.join(sitePath, 'index.html');
+    const indexPhp = path.join(sitePath, 'index.php');
+    if (fs.existsSync(indexHtml)) {
+      updateHiddenInputsInForms(indexHtml, cfg.hiddenInputs || defaultConfig.hiddenInputs);
+  insertHeadAssets(indexHtml);
+  insertBodyAssets(indexHtml);
+    } else if (fs.existsSync(indexPhp)) {
+      updateHiddenInputsInForms(indexPhp, cfg.hiddenInputs || defaultConfig.hiddenInputs);
+  insertHeadAssets(indexPhp);
+  insertBodyAssets(indexPhp);
+    }
+  }
+
+  // Встановлюємо атрибут lang у <html> для index та success на основі country_code
+  const langFromHidden = Array.isArray(cfg.hiddenInputs)
+    ? (cfg.hiddenInputs.find(i => i && i.name === 'user_country') || {}).value
+    : undefined;
+  if (langFromHidden) {
+    const indexHtml = path.join(sitePath, 'index.html');
+    const indexPhp = path.join(sitePath, 'index.php');
+    if (fs.existsSync(indexHtml)) setHtmlLangInFile(indexHtml, langFromHidden);
+    if (fs.existsSync(indexPhp)) setHtmlLangInFile(indexPhp, langFromHidden);
+    if (fs.existsSync(successPath)) setHtmlLangInFile(successPath, langFromHidden);
+  }
+
+  // Копіюємо project assets/js і assets/css у корінь сайту
+  const projectJs = path.join(ASSETS_DIR, 'js');
+  const projectCss = path.join(ASSETS_DIR, 'css');
+  const siteJs = path.join(sitePath, 'js');
+  const siteCss = path.join(sitePath, 'css');
+  try { if (fs.existsSync(projectJs)) copyDirSync(projectJs, siteJs); } catch (_) {}
+  try { if (fs.existsSync(projectCss)) copyDirSync(projectCss, siteCss); } catch (_) {}
+}
+
+app.post('/api/replace', (req, res) => {
+  const cfg = readConfig();
+  const {
+    apiFile,
+    sites,
+    enableHiddenInputsUpdate,
+    hiddenInputs,
+    // Додаткові параметри для leadbit.php (не обов'язкові для інших API)
+  leadbit,
+  // Додаткові параметри для Everad
+  everad,
+  // Додаткові параметри для Lemonad
+  lemonad
+  } = req.body || {};
+
+  if (!apiFile) return res.status(400).json({ error: 'Вкажіть apiFile!' });
+
+  const sourcePath = path.join(APIS_FOLDER, apiFile);
+  if (!fs.existsSync(sourcePath)) return res.status(400).json({ error: 'Файл API не знайдено!' });
+
+  const effectiveCfg = {
+    ...cfg,
+    targetName: 'api.php',
+  backup: false,
+    enableHiddenInputsUpdate: typeof enableHiddenInputsUpdate === 'boolean'
+      ? enableHiddenInputsUpdate
+      : cfg.enableHiddenInputsUpdate,
+    hiddenInputs: Array.isArray(hiddenInputs) && hiddenInputs.length > 0 ? hiddenInputs : cfg.hiddenInputs
+  };
+
+  const nextCfg = { ...cfg, lastApi: apiFile, ...effectiveCfg };
+  writeConfig(nextCfg);
+
+  let targetSites = sites;
+  if (!Array.isArray(targetSites) || targetSites.length === 0) {
+    try {
+      targetSites = fs.readdirSync(SITES_FOLDER, { withFileTypes: true })
+        .filter(d => d.isDirectory())
+        .map(d => d.name);
+    } catch (e) {
+      return res.status(500).json({ error: 'Не вдалося отримати список сайтів!' });
+    }
+  }
+
+  let copied = 0, processed = 0, failed = [];
+  targetSites.forEach(siteDir => {
+    try {
+      // Спеціальна логіка для leadbit.php: формуємо точний набір hidden inputs
+      let cfgForSite = effectiveCfg;
+      const apiBase = path.basename(apiFile).toLowerCase();
+      if (apiBase === 'leadbit.php') {
+        const lb = { ...(cfg.leadbit || {}), ...(leadbit || {}) };
+        const leadbitHidden = [
+          { name: 'category', value: lb.category || 'blood_pressure' },
+          { name: '_sub_id_2', value: '{sub_id_2}' },
+          { name: '_subid', value: '{subid}' },
+          { name: 'country_code', value: lb.country_code || 'HU' },
+          { name: 'user_country', value: lb.user_country || 'HU' },
+          { name: 'offer_name', value: lb.offer_name || 'Herzena' },
+          { name: 'flow_hash', value: lb.flow_hash || 'NwlS' }
+        ];
+        cfgForSite = { ...effectiveCfg, hiddenInputs: leadbitHidden };
+      } else if (apiBase === 'everad_create_update.php') {
+        // Спеціальна логіка для everad: точний набір hidden inputs з конфіга/тіла
+        const ev = { ...(cfg.everad || {}), ...(everad || {}) };
+        const everadHidden = [
+          { name: 'category', value: ev.category || 'potency' },
+          { name: '_sub_id_2', value: '{sub_id_2}' },
+          { name: '_subid', value: '{subid}' },
+          { name: 'user_country', value: ev.user_country || 'RO' },
+          { name: 'offer_name', value: ev.offer_name || 'Viarex' },
+          { name: 'campaign_id', value: ev.campaign_id || '1233243' },
+          { name: 'country_code', value: ev.country_code || ev.user_country || 'RO' }
+        ];
+        cfgForSite = { ...effectiveCfg, hiddenInputs: everadHidden };
+  } else if (apiBase === 'rocketprofit_create_update.php' || apiBase === 'rocketprofit.php') {
+        // Спеціальна логіка для rocketprofit: точний набір hidden inputs з конфіга/тіла
+        const rp = { ...(cfg.rocketprofit || {}), ...((req.body || {}).rocketprofit || {}) };
+        const rocketHidden = [
+          { name: 'campaign_id', value: rp.campaign_id || '565376' },
+          { name: 'sid5', value: '{subid}' },
+          { name: 'category', value: rp.category || 'blood_pressure' },
+          { name: '_sub_id_2', value: '{sub_id_2}' },
+          { name: '_subid', value: '{subid}' },
+          { name: 'user_country', value: rp.user_country || 'PL' },
+          { name: 'offer_name', value: rp.offer_name || 'Alvarix' },
+          { name: 'country_code', value: rp.country_code || 'PL' }
+        ];
+        cfgForSite = { ...effectiveCfg, hiddenInputs: rocketHidden };
+      } else if (apiBase === 'lemonad.php') {
+        // Перед копіюванням lemonad.php передамо оновлені параметри OFFER_ID та COST
+        const lm = { ...(cfg.lemonad || {}), ...(lemonad || {}) };
+        // Сформуємо також приховані інпути, як просили
+        const lemonHidden = [
+          { name: 'user_country', value: lm.user_country || 'HU' },
+          { name: 'offer_name', value: lm.offer_name || 'Urosaf' },
+          { name: 'category', value: lm.category || 'prostate' },
+          { name: '_sub_id_2', value: '{sub_id_2}' },
+          { name: '_subid', value: '{subid}' }
+        ];
+        cfgForSite = { ...effectiveCfg, lemonad: lm, hiddenInputs: lemonHidden };
+      }
+
+  applyApiToSite({ siteDir, sourcePath, destFileName: 'api.php', cfg: cfgForSite });
+      copied++;
+      if (effectiveCfg.enableHiddenInputsUpdate) processed++;
+    } catch (e) {
+      failed.push(siteDir);
+    }
+  });
+
+  let msg = `Файл успішно скопійовано у ${copied} сайт(ів) у корінь як api.php!`;
+  if (effectiveCfg.enableHiddenInputsUpdate) msg += `\nФорми у index.html/index.php оброблено у ${processed} сайт(ів).`;
+  if (failed.length > 0) msg += `\nПомилка у: ${failed.join(', ')}`;
+
+  res.json({ message: msg, copied, processed, failed, targetName: effectiveCfg.targetName });
+});
+
+function initSitesWatcher() {
+  const cfg = readConfig();
+  if (!cfg.autoApply || !cfg.lastApi) return;
+  const watcher = chokidar.watch(SITES_FOLDER, { ignoreInitial: true, depth: 0 });
+  watcher.on('addDir', (dirPath) => {
+    const siteDir = path.basename(dirPath);
+    if (!siteDir) return;
+    const sourcePath = path.join(APIS_FOLDER, cfg.lastApi);
+    if (!fs.existsSync(sourcePath)) return;
+    try {
+  applyApiToSite({ siteDir, sourcePath, destFileName: 'api.php', cfg });
+      console.log(`Авто-застосовано ${cfg.lastApi} до нового сайту: ${siteDir}`);
+    } catch (e) {
+      console.error(`Не вдалось авто-застосувати до ${siteDir}:`, e.message);
+    }
+  });
+}
+
+app.listen(PORT, () => {
+  console.log(`Server running at http://localhost:${PORT}`);
+  initSitesWatcher();
+});

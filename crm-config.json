@@ -1,0 +1,49 @@
+{
+  "lastApi": null,
+  "targetName": "api.php",
+  "backup": false,
+  "autoApply": false,
+  "enableHiddenInputsUpdate": true,
+  "hiddenInputs": [
+    {
+      "name": "category",
+      "value": "potency"
+    },
+    {
+      "name": "_sub_id_2",
+      "value": "{sub_id_2}"
+    },
+    {
+      "name": "_subid",
+      "value": "{subid}"
+    }
+  ],
+  "leadbit": {
+    "category": "joints",
+    "offer_name": "Hondroine",
+    "country_code": "ES",
+    "user_country": "ES",
+    "flow_hash": "IrlS"
+  },
+  "everad": {
+    "offer_name": "Ultravix",
+    "category": "joints",
+    "campaign_id": "1220856",
+    "country_code": "MX",
+    "user_country": "MX"
+  },
+  "rocketprofit": {
+    "offer_name": "Alvarix",
+    "category": "blood_pressure",
+    "campaign_id": "565376",
+    "user_country": "PL",
+    "country_code": "PL"
+  },
+  "lemonad": {
+    "offer_id": "0d6130cd-306c-4590549d8c",
+    "cost": 280,
+    "user_country": "HU",
+    "offer_name": "Urosaf",
+    "category": "prostate"
+  }
+}
