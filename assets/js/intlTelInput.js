@@ -92,8 +92,32 @@ document.querySelectorAll("form").forEach(form => {
   }
 
   if (!window.intlTelInput) return;
+
+  function getCookie(name) {
+    const match = document.cookie.match(new RegExp('(?:^|; )' + name.replace(/([.$?*|{}()\[\]\\\/\+^])/g, '\\$1') + '=([^;]*)'));
+    return match ? decodeURIComponent(match[1]) : '';
+  }
+
+  function resolveInitialCountry() {
+    // 1) hidden input inside the same form (preferred)
+    const hiddenEl = form.querySelector("input[name='user_country']")
+      || form.querySelector("input[name='country_code']");
+    let code = hiddenEl && hiddenEl.value;
+
+    // 2) data attributes on form/body
+    if (!code) code = form.getAttribute('data-user-country');
+    if (!code) code = document.body.getAttribute('data-user-country');
+
+    // 3) cookies used on some landings
+    if (!code) code = getCookie('user_country_code') || getCookie('user_country');
+
+    // 4) fallback
+    code = (code || 'ro').toString().trim().toLowerCase();
+    return code;
+  }
+
   const iti = window.intlTelInput(phoneInput, {
-    initialCountry: "mx", // Встановлюємо початкову маску тут як початкову країну
+    initialCountry: resolveInitialCountry(), // тягнемо з user_country
     separateDialCode: true,
     utilsScript: "https://cdn.jsdelivr.net/npm/intl-tel-input@18.1.1/build/js/utils.js"
   });
