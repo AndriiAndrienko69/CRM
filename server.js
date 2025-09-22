@@ -56,6 +56,13 @@ const defaultConfig = {
   user_country: 'HU',
   offer_name: 'Urosaf',
   category: 'prostate'
+  },
+  // Поля за замовчуванням для terraleads_create_update.php
+  terraleads: {
+    offer_id: '7731',
+    user_country: 'HU',
+    offer_name: 'Urosaf',
+    category: 'prostate'
   }
 };
 
@@ -199,6 +206,23 @@ function updateLemonadConstants(filePath, opts) {
   }
 }
 
+// Оновлення offer_id у скопійованому terraleads_create_update.php
+function updateTerraleadsOfferId(filePath, opts) {
+  if (!fs.existsSync(filePath)) return;
+  try {
+    let content = fs.readFileSync(filePath, 'utf8');
+    const offerId = (opts && opts.offer_id) ? String(opts.offer_id) : null;
+    if (!offerId) return;
+    // Замінюємо всі місця, де присутній offer_id як значення: у $tl_payload і в $config класу
+    content = content.replace(/('offer_id'\s*=>\s*')[^']*(')/g, `$1${offerId}$2`);
+    // Замінюємо fallback-присвоєння в режимі UPDATE: $tl['offer_id'] = '...';
+    content = content.replace(/(\$tl\['offer_id'\]\s*=\s*')[^']*(')/g, `$1${offerId}$2`);
+    fs.writeFileSync(filePath, content, 'utf8');
+  } catch (_) {
+    // ігноруємо помилки окремих файлів
+  }
+}
+
 // Список API (файлів .php у APIS_FOLDER)
 app.get('/api/apis', (req, res) => {
   fs.readdir(APIS_FOLDER, (err, files) => {
@@ -296,6 +320,11 @@ function applyApiToSite({ siteDir, sourcePath, destFileName, cfg }) {
     const lemonOpts = (cfg && cfg.lemonad) ? cfg.lemonad : (defaultConfig.lemonad || {});
     updateLemonadConstants(destPath, lemonOpts);
   }
+  // Якщо terraleads_create_update.php — оновлюємо offer_id згідно конфіга
+  if (path.basename(sourcePath).toLowerCase() === 'terraleads_create_update.php') {
+    const tlOpts = (cfg && cfg.terraleads) ? cfg.terraleads : (defaultConfig.terraleads || {});
+    updateTerraleadsOfferId(destPath, tlOpts);
+  }
 
   // Копіюємо success.php з папки success/ у корінь сайту
   const successSrc = path.join(__dirname, 'success', 'success.php');
@@ -355,7 +384,9 @@ app.post('/api/replace', (req, res) => {
   // Додаткові параметри для Everad
   everad,
   // Додаткові параметри для Lemonad
-  lemonad
+  lemonad,
+  // Додаткові параметри для Terraleads
+  terraleads
   } = req.body || {};
 
   if (!apiFile) return res.status(400).json({ error: 'Вкажіть apiFile!' });
@@ -444,6 +475,17 @@ app.post('/api/replace', (req, res) => {
           { name: '_subid', value: '{subid}' }
         ];
         cfgForSite = { ...effectiveCfg, lemonad: lm, hiddenInputs: lemonHidden };
+      } else if (apiBase === 'terraleads_create_update.php') {
+        // Спеціальна логіка для Terraleads: приховані інпути та offer_id
+        const tl = { ...(cfg.terraleads || {}), ...(terraleads || {}) };
+        const tlHidden = [
+          { name: 'category', value: tl.category || 'prostate' },
+          { name: '_sub_id_2', value: '{sub_id_2}' },
+          { name: '_subid', value: '{subid}' },
+          { name: 'user_country', value: tl.user_country || 'HU' },
+          { name: 'offer_name', value: tl.offer_name || 'Urosaf' }
+        ];
+        cfgForSite = { ...effectiveCfg, terraleads: tl, hiddenInputs: tlHidden };
       }
 
   applyApiToSite({ siteDir, sourcePath, destFileName: 'api.php', cfg: cfgForSite });
