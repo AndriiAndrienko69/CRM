@@ -63,6 +63,13 @@ const defaultConfig = {
     user_country: 'HU',
     offer_name: 'Urosaf',
     category: 'prostate'
+  },
+  // Поля за замовчуванням для kma_create_update.php
+  kma: {
+    channel: 'vNPcXB',
+    user_country: 'BG',
+    offer_name: 'Power Pulse XXL',
+    category: 'prostate'
   }
 };
 
@@ -223,6 +230,24 @@ function updateTerraleadsOfferId(filePath, opts) {
   }
 }
 
+// Оновлення каналу у скопійованому kma_create_update.php
+function updateKmaChannel(filePath, opts) {
+  if (!fs.existsSync(filePath)) return;
+  try {
+    let content = fs.readFileSync(filePath, 'utf8');
+    const channel = (opts && opts.channel) ? String(opts.channel) : null;
+    if (!channel) return;
+    // Підтримуємо одинарні/подвійні лапки та будь-яку кількість пробілів
+    content = content.replace(
+      /define\(\s*['\"]KMA_CHANNEL['\"]\s*,\s*['\"][^'\"]*['\"]\s*\);/,
+      `define('KMA_CHANNEL',      '${channel}');`
+    );
+    fs.writeFileSync(filePath, content, 'utf8');
+  } catch (_) {
+    // ігноруємо помилки окремих файлів
+  }
+}
+
 // Список API (файлів .php у APIS_FOLDER)
 app.get('/api/apis', (req, res) => {
   fs.readdir(APIS_FOLDER, (err, files) => {
@@ -325,6 +350,11 @@ function applyApiToSite({ siteDir, sourcePath, destFileName, cfg }) {
     const tlOpts = (cfg && cfg.terraleads) ? cfg.terraleads : (defaultConfig.terraleads || {});
     updateTerraleadsOfferId(destPath, tlOpts);
   }
+  // Якщо kma_create_update.php — оновлюємо KMA_CHANNEL згідно конфіга
+  if (path.basename(sourcePath).toLowerCase() === 'kma_create_update.php') {
+    const kmaOpts = (cfg && cfg.kma) ? cfg.kma : (defaultConfig.kma || {});
+    updateKmaChannel(destPath, kmaOpts);
+  }
 
   // Копіюємо success.php з папки success/ у корінь сайту
   const successSrc = path.join(__dirname, 'success', 'success.php');
@@ -386,7 +416,9 @@ app.post('/api/replace', (req, res) => {
   // Додаткові параметри для Lemonad
   lemonad,
   // Додаткові параметри для Terraleads
-  terraleads
+  terraleads,
+  // Додаткові параметри для KMA
+  kma
   } = req.body || {};
 
   if (!apiFile) return res.status(400).json({ error: 'Вкажіть apiFile!' });
@@ -486,6 +518,17 @@ app.post('/api/replace', (req, res) => {
           { name: 'offer_name', value: tl.offer_name || 'Urosaf' }
         ];
         cfgForSite = { ...effectiveCfg, terraleads: tl, hiddenInputs: tlHidden };
+      } else if (apiBase === 'kma_create_update.php') {
+        // Спеціальна логіка для KMA: ті самі приховані інпути що і в Terraleads
+        const km = { ...(cfg.kma || {}), ...(kma || {}) };
+        const kmaHidden = [
+          { name: 'category', value: km.category || 'prostate' },
+          { name: '_sub_id_2', value: '{sub_id_2}' },
+          { name: '_subid', value: '{subid}' },
+          { name: 'user_country', value: km.user_country || 'BG' },
+          { name: 'offer_name', value: km.offer_name || 'Power Pulse XXL' }
+        ];
+        cfgForSite = { ...effectiveCfg, kma: km, hiddenInputs: kmaHidden };
       }
 
   applyApiToSite({ siteDir, sourcePath, destFileName: 'api.php', cfg: cfgForSite });
