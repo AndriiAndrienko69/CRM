@@ -255,6 +255,48 @@
         </div>
         <div class="muted">Поля для kma_create_update.php. У файлі API заміниться константа KMA_CHANNEL а також приховані input.</div>
       </div>
+      <hr />
+      <div id="nutraleadsSection">
+        <h4>Nutraleads параметри</h4>
+        <div class="row">
+          <div style="flex:1">
+            <label>id</label>
+            <input id="nl_id" placeholder="REPLACE_ID" />
+          </div>
+          <div style="flex:1">
+            <label>offer</label>
+            <input id="nl_offer" placeholder="REPLACE_OFFER" />
+          </div>
+        </div>
+        <div class="row">
+          <div style="flex:1">
+            <label>flow</label>
+            <input id="nl_flow" placeholder="REPLACE_FLOW" />
+          </div>
+          <div style="flex:1">
+            <label>user_country</label>
+            <input id="nl_user_country" placeholder="HU" />
+          </div>
+        </div>
+        <div class="row">
+          <div style="flex:1">
+            <label>offer_name</label>
+            <input id="nl_offer_name" placeholder="Urosaf" />
+          </div>
+          <div style="flex:1">
+            <label>category</label>
+            <select id="nl_category">
+              <option value="potency">potency</option>
+              <option value="prostate">prostate</option>
+              <option value="weight_loss">weight_loss</option>
+              <option value="diabets">diabets</option>
+              <option value="blood_pressure">blood_pressure</option>
+              <option value="joints">joints</option>
+            </select>
+          </div>
+        </div>
+        <div class="muted">Поля для nutraleads.php — ID/offer/flow заміняться у файлі, приховані інпути ті самі що у Lemonad.</div>
+      </div>
       <div class="footer">
         <button id="saveConfig">Зберегти конфіг</button>
         <span id="saveInfo" class="muted"></span>
@@ -308,6 +350,7 @@
   toggleSection('lemonadSection', api === 'lemonad.php');
       toggleSection('terraleadsSection', api === 'terraleads_create_update.php');
       toggleSection('kmaSection', api === 'kma_create_update.php');
+      toggleSection('nutraleadsSection', api === 'nutraleads.php');
     }
 
     async function loadApis() {
@@ -387,6 +430,13 @@
       if (kmaON) kmaON.value = kma.offer_name || 'Power Pulse XXL';
       const kmaCat = document.getElementById('kma_category');
       if (kmaCat) kmaCat.value = kma.category || 'prostate';
+      const nl = (cfg.nutraleads || {});
+      const nlId = document.getElementById('nl_id'); if (nlId) nlId.value = nl.id || 'REPLACE_ID';
+      const nlOffer = document.getElementById('nl_offer'); if (nlOffer) nlOffer.value = nl.offer || 'REPLACE_OFFER';
+      const nlFlow = document.getElementById('nl_flow'); if (nlFlow) nlFlow.value = nl.flow || 'REPLACE_FLOW';
+      const nlUC = document.getElementById('nl_user_country'); if (nlUC) nlUC.value = nl.user_country || 'HU';
+      const nlON = document.getElementById('nl_offer_name'); if (nlON) nlON.value = nl.offer_name || 'Urosaf';
+      const nlCat = document.getElementById('nl_category'); if (nlCat) nlCat.value = nl.category || 'prostate';
     }
 
     async function saveConfig() {
@@ -435,6 +485,15 @@
             user_country: (document.getElementById('kma_user_country')?.value) || 'BG',
             offer_name: (document.getElementById('kma_offer_name')?.value) || 'Power Pulse XXL',
             category: (document.getElementById('kma_category')?.value) || 'prostate'
+          }
+          ,
+          nutraleads: {
+            id: (document.getElementById('nl_id')?.value) || 'REPLACE_ID',
+            offer: (document.getElementById('nl_offer')?.value) || 'REPLACE_OFFER',
+            flow: (document.getElementById('nl_flow')?.value) || 'REPLACE_FLOW',
+            user_country: (document.getElementById('nl_user_country')?.value) || 'HU',
+            offer_name: (document.getElementById('nl_offer_name')?.value) || 'Urosaf',
+            category: (document.getElementById('nl_category')?.value) || 'prostate'
           }
         };
         const res = await fetch('/api/config', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
@@ -501,6 +560,15 @@
           user_country: (document.getElementById('kma_user_country')?.value) || 'BG',
           offer_name: (document.getElementById('kma_offer_name')?.value) || 'Power Pulse XXL',
           category: (document.getElementById('kma_category')?.value) || 'prostate'
+        };
+      } else if ((els.apiFile.value || '').toLowerCase() === 'nutraleads.php') {
+        body.nutraleads = {
+          id: (document.getElementById('nl_id')?.value) || 'REPLACE_ID',
+          offer: (document.getElementById('nl_offer')?.value) || 'REPLACE_OFFER',
+          flow: (document.getElementById('nl_flow')?.value) || 'REPLACE_FLOW',
+          user_country: (document.getElementById('nl_user_country')?.value) || 'HU',
+          offer_name: (document.getElementById('nl_offer_name')?.value) || 'Urosaf',
+          category: (document.getElementById('nl_category')?.value) || 'prostate'
         };
       }
       if (!toAll) body.sites = selected;

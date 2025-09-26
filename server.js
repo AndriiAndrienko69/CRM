@@ -34,28 +34,28 @@ const defaultConfig = {
   },
   // Поля за замовчуванням для everad_create_update.php
   everad: {
-  category: 'potency',
-  user_country: 'RO',
-  offer_name: 'Viarex',
-  country_code: 'RO',
-  campaign_id: '1233243'
+    category: 'potency',
+    user_country: 'RO',
+    offer_name: 'Viarex',
+    country_code: 'RO',
+    campaign_id: '1233243'
   },
   // Поля за замовчуванням для rocketprofit_create_update.php
   rocketprofit: {
     campaign_id: '565376',
     category: 'blood_pressure',
     user_country: 'PL',
-  offer_name: 'Alvarix',
-  country_code: 'PL'
+    offer_name: 'Alvarix',
+    country_code: 'PL'
   },
   // Поля за замовчуванням для lemonad.php (заміна констант у файлі api.php)
   lemonad: {
     offer_id: '0d6130cd-306c-4590549d8c',
-  cost: 280,
-  // Дефолтні значення прихованих інпутів для lemonad
-  user_country: 'HU',
-  offer_name: 'Urosaf',
-  category: 'prostate'
+    cost: 280,
+    // Дефолтні значення прихованих інпутів для lemonad
+    user_country: 'HU',
+    offer_name: 'Urosaf',
+    category: 'prostate'
   },
   // Поля за замовчуванням для terraleads_create_update.php
   terraleads: {
@@ -69,6 +69,16 @@ const defaultConfig = {
     channel: 'vNPcXB',
     user_country: 'BG',
     offer_name: 'Power Pulse XXL',
+    category: 'prostate'
+  }
+  ,
+  // Поля за замовчуванням для nutraleads.php
+  nutraleads: {
+    id: 'REPLACE_ID',
+    offer: 'REPLACE_OFFER',
+    flow: 'REPLACE_FLOW',
+    user_country: 'HU',
+    offer_name: 'Urosaf',
     category: 'prostate'
   }
 };
@@ -173,19 +183,19 @@ function insertBodyAssets(filePath) {
     // Прибрати попередній CRM-блок, якщо був
     content = content.replace(/<!--\s*CRM-BODY-ASSETS\s*START\s*-->[\s\S]*?<!--\s*CRM-BODY-ASSETS\s*END\s*-->/gi, '');
 
-  // Прибрати можливі дублікати тих самих зовнішніх скриптів
-  const rePopapu = /<script[^>]+src\s*=\s*["'](?:\.\/)?js\/popapu\.js["'][^>]*>\s*<\/script>/gi;
-  const reSalesWidget = /<script[^>]+src\s*=\s*["']https:\/\/cdn\.jsdelivr\.net\/gh\/AndriiAndrienko69\/corporate-script@main\/cdn\/sales-widget\.js["'][^>]*>\s*<\/script>/gi;
+    // Прибрати можливі дублікати тих самих зовнішніх скриптів
+    const rePopapu = /<script[^>]+src\s*=\s*["'](?:\.\/)?js\/popapu\.js["'][^>]*>\s*<\/script>/gi;
+    const reSalesWidget = /<script[^>]+src\s*=\s*["']https:\/\/cdn\.jsdelivr\.net\/gh\/AndriiAndrienko69\/corporate-script@main\/cdn\/sales-widget\.js["'][^>]*>\s*<\/script>/gi;
     const reMask = /<script[^>]+src\s*=\s*["']https:\/\/cdnjs\.cloudflare\.com\/ajax\/libs\/inputmask\/5\.0\.8\/inputmask\.min\.js["'][^>]*>\s*<\/script>/gi;
     const reIntlMin = /<script[^>]+src\s*=\s*["'](?:\.\/)?js\/intlTelInput\.min\.js["'][^>]*>\s*<\/script>/gi;
     const reUtils = /<script[^>]+src\s*=\s*["'](?:\.\/)?js\/utils\.js["'][^>]*>\s*<\/script>/gi;
     const reIntl = /<script[^>]+src\s*=\s*["'](?:\.\/)?js\/intlTelInput\.js["'][^>]*>\s*<\/script>/gi;
-  content = content.replace(rePopapu, '').replace(reSalesWidget, '').replace(reMask, '').replace(reIntlMin, '').replace(reUtils, '').replace(reIntl, '');
+    content = content.replace(rePopapu, '').replace(reSalesWidget, '').replace(reMask, '').replace(reIntlMin, '').replace(reUtils, '').replace(reIntl, '');
 
     const bodyCloseRe = /<\/body>/i;
     if (!bodyCloseRe.test(content)) return; // нема куди вставляти
 
-  const block = `\n<!-- CRM-BODY-ASSETS START -->\n<button class="phone-button_b" onclick="scrollToForm()" aria-label="Подзвонити" type="button">\n  <!-- Акуратна outline-іконка (у стилі Feather/Lucide, MIT) -->\n  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"\n     focusable="false" fill="currentColor">\n     <path d="M22 16.92v3a2 2 0 0 1-2.18 2\n       19.79 19.79 0 0 1-8.63-3.07\n       19.5 19.5 0 0 1-6-6\n       19.79 19.79 0 0 1-3.07-8.63\n       2 2 0 0 1 2-2h3a2 2 0 0 1 2 1.72\n       12.29 12.29 0 0 0 .7 2.57\n       2 2 0 0 1-.45 2.11L8.09 9.91\n       a16 16 0 0 0 6 6l1.51-1.16\n       a2 2 0 0 1 2.11-.45\n       12.29 12.29 0 0 0 2.57.7\n       2 2 0 0 1 1.72 2z" />\n  </svg>\n</button>\n\n<div id="popup_ap" class="popup_ap">\n  <span class="cart-icon"></span>\n  <span class="popup_ap-text"></span>\n</div>\n\n<script src="https://cdn.jsdelivr.net/gh/AndriiAndrienko69/corporate-script@main/cdn/sales-widget.js"></script>\n\n<!-- JS для скролу -->\n<script>\n  function scrollToForm() {\n     const el = document.querySelector('.scrollToForm');\n     if (el) el.scrollIntoView({ behavior: 'smooth' });\n  }\n</script>\n\n<script src="https://cdnjs.cloudflare.com/ajax/libs/inputmask/5.0.8/inputmask.min.js"></script>\n\n<!-- Потім intl-tel-input -->\n<script src="./js/intlTelInput.min.js"></script>\n<script src="./js/utils.js"></script>\n<!-- цей файл треба переносити в папку з сайтом -->\n<script src="./js/intlTelInput.js"></script>\n<script>\n  window.history.pushState(null, null, window.location.href);\n  window.addEventListener('popstate', function () {\n     window.location.reload();\n  });\n</script>\n<!-- CRM-BODY-ASSETS END -->\n`;
+    const block = `\n<!-- CRM-BODY-ASSETS START -->\n<script src="https://cdn.jsdelivr.net/gh/AndriiAndrienko69/corporate-script@main/cdn/smart-orderbar.js"></script>\n<script src="https://cdn.jsdelivr.net/gh/AndriiAndrienko69/corporate-script@main/cdn/sales-widget.js"></script>\n\n<!-- JS для скролу -->\n<script>\n  function scrollToForm() {\n     const el = document.querySelector('.scrollToForm');\n     if (el) el.scrollIntoView({ behavior: 'smooth' });\n  }\n</script>\n\n<script src="https://cdnjs.cloudflare.com/ajax/libs/inputmask/5.0.8/inputmask.min.js"></script>\n\n<!-- Потім intl-tel-input -->\n<script src="./js/intlTelInput.min.js"></script>\n<script src="./js/utils.js"></script>\n<!-- цей файл треба переносити в папку з сайтом -->\n<script src="./js/intlTelInput.js"></script>\n<script>\n  window.history.pushState(null, null, window.location.href);\n  window.addEventListener('popstate', function () {\n     window.location.reload();\n  });\n</script>\n<!-- CRM-BODY-ASSETS END -->\n`;
 
     content = content.replace(bodyCloseRe, block + '</body>');
     fs.writeFileSync(filePath, content, 'utf8');
@@ -242,6 +252,24 @@ function updateKmaChannel(filePath, opts) {
       /define\(\s*['\"]KMA_CHANNEL['\"]\s*,\s*['\"][^'\"]*['\"]\s*\);/,
       `define('KMA_CHANNEL',      '${channel}');`
     );
+    fs.writeFileSync(filePath, content, 'utf8');
+  } catch (_) {
+    // ігноруємо помилки окремих файлів
+  }
+}
+
+// Оновлення URL-ів у скопійованому nutraleads.php
+function updateNutraleadsUrls(filePath, opts) {
+  if (!fs.existsSync(filePath)) return;
+  try {
+    let content = fs.readFileSync(filePath, 'utf8');
+    const id = (opts && opts.id) ? String(opts.id) : null;
+    const offer = (opts && opts.offer) ? String(opts.offer) : null;
+    const flow = (opts && opts.flow) ? String(opts.flow) : null;
+    // Замінимо шаблонні маркери у файлі
+    if (id) content = content.replace(/REPLACE_ID/g, id);
+    if (offer) content = content.replace(/REPLACE_OFFER/g, offer);
+    if (flow) content = content.replace(/REPLACE_FLOW/g, flow);
     fs.writeFileSync(filePath, content, 'utf8');
   } catch (_) {
     // ігноруємо помилки окремих файлів
@@ -355,6 +383,11 @@ function applyApiToSite({ siteDir, sourcePath, destFileName, cfg }) {
     const kmaOpts = (cfg && cfg.kma) ? cfg.kma : (defaultConfig.kma || {});
     updateKmaChannel(destPath, kmaOpts);
   }
+  // Якщо nutraleads.php — оновимо URL (id/offer/flow)
+  if (path.basename(sourcePath).toLowerCase() === 'nutraleads.php') {
+    const nlOpts = (cfg && cfg.nutraleads) ? cfg.nutraleads : (defaultConfig.nutraleads || {});
+    updateNutraleadsUrls(destPath, nlOpts);
+  }
 
   // Копіюємо success.php з папки success/ у корінь сайту
   const successSrc = path.join(__dirname, 'success', 'success.php');
@@ -372,12 +405,12 @@ function applyApiToSite({ siteDir, sourcePath, destFileName, cfg }) {
     const indexPhp = path.join(sitePath, 'index.php');
     if (fs.existsSync(indexHtml)) {
       updateHiddenInputsInForms(indexHtml, cfg.hiddenInputs || defaultConfig.hiddenInputs);
-  insertHeadAssets(indexHtml);
-  insertBodyAssets(indexHtml);
+      insertHeadAssets(indexHtml);
+      insertBodyAssets(indexHtml);
     } else if (fs.existsSync(indexPhp)) {
       updateHiddenInputsInForms(indexPhp, cfg.hiddenInputs || defaultConfig.hiddenInputs);
-  insertHeadAssets(indexPhp);
-  insertBodyAssets(indexPhp);
+      insertHeadAssets(indexPhp);
+      insertBodyAssets(indexPhp);
     }
   }
 
@@ -398,8 +431,8 @@ function applyApiToSite({ siteDir, sourcePath, destFileName, cfg }) {
   const projectCss = path.join(ASSETS_DIR, 'css');
   const siteJs = path.join(sitePath, 'js');
   const siteCss = path.join(sitePath, 'css');
-  try { if (fs.existsSync(projectJs)) copyDirSync(projectJs, siteJs); } catch (_) {}
-  try { if (fs.existsSync(projectCss)) copyDirSync(projectCss, siteCss); } catch (_) {}
+  try { if (fs.existsSync(projectJs)) copyDirSync(projectJs, siteJs); } catch (_) { }
+  try { if (fs.existsSync(projectCss)) copyDirSync(projectCss, siteCss); } catch (_) { }
 }
 
 app.post('/api/replace', (req, res) => {
@@ -410,15 +443,15 @@ app.post('/api/replace', (req, res) => {
     enableHiddenInputsUpdate,
     hiddenInputs,
     // Додаткові параметри для leadbit.php (не обов'язкові для інших API)
-  leadbit,
-  // Додаткові параметри для Everad
-  everad,
-  // Додаткові параметри для Lemonad
-  lemonad,
-  // Додаткові параметри для Terraleads
-  terraleads,
-  // Додаткові параметри для KMA
-  kma
+    leadbit,
+    // Додаткові параметри для Everad
+    everad,
+    // Додаткові параметри для Lemonad
+    lemonad,
+    // Додаткові параметри для Terraleads
+    terraleads,
+    // Додаткові параметри для KMA
+    kma
   } = req.body || {};
 
   if (!apiFile) return res.status(400).json({ error: 'Вкажіть apiFile!' });
@@ -429,7 +462,7 @@ app.post('/api/replace', (req, res) => {
   const effectiveCfg = {
     ...cfg,
     targetName: 'api.php',
-  backup: false,
+    backup: false,
     enableHiddenInputsUpdate: typeof enableHiddenInputsUpdate === 'boolean'
       ? enableHiddenInputsUpdate
       : cfg.enableHiddenInputsUpdate,
@@ -481,7 +514,7 @@ app.post('/api/replace', (req, res) => {
           { name: 'country_code', value: ev.country_code || ev.user_country || 'RO' }
         ];
         cfgForSite = { ...effectiveCfg, hiddenInputs: everadHidden };
-  } else if (apiBase === 'rocketprofit_create_update.php' || apiBase === 'rocketprofit.php') {
+      } else if (apiBase === 'rocketprofit_create_update.php' || apiBase === 'rocketprofit.php') {
         // Спеціальна логіка для rocketprofit: точний набір hidden inputs з конфіга/тіла
         const rp = { ...(cfg.rocketprofit || {}), ...((req.body || {}).rocketprofit || {}) };
         const rocketHidden = [
@@ -531,7 +564,7 @@ app.post('/api/replace', (req, res) => {
         cfgForSite = { ...effectiveCfg, kma: km, hiddenInputs: kmaHidden };
       }
 
-  applyApiToSite({ siteDir, sourcePath, destFileName: 'api.php', cfg: cfgForSite });
+      applyApiToSite({ siteDir, sourcePath, destFileName: 'api.php', cfg: cfgForSite });
       copied++;
       if (effectiveCfg.enableHiddenInputsUpdate) processed++;
     } catch (e) {
@@ -556,7 +589,7 @@ function initSitesWatcher() {
     const sourcePath = path.join(APIS_FOLDER, cfg.lastApi);
     if (!fs.existsSync(sourcePath)) return;
     try {
-  applyApiToSite({ siteDir, sourcePath, destFileName: 'api.php', cfg });
+      applyApiToSite({ siteDir, sourcePath, destFileName: 'api.php', cfg });
       console.log(`Авто-застосовано ${cfg.lastApi} до нового сайту: ${siteDir}`);
     } catch (e) {
       console.error(`Не вдалось авто-застосувати до ${siteDir}:`, e.message);
