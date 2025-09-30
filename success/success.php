@@ -5,854 +5,120 @@ $name  = htmlspecialchars($lead['receive']['name']  ?? ($_GET['name']  ?? ''), E
 $phone = htmlspecialchars($lead['receive']['phone'] ?? ($_GET['phone'] ?? ''), ENT_QUOTES, 'UTF-8');
 ?>
 <!DOCTYPE html>
-<html lang="hu">
+<html lang="">
 
 <head>
-    <meta charset="UTF-8">
-    <title>Köszönjük</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-     <style>
-        body {
-            margin: 0;
-            font-family: Roboto, sans-serif;
-            font-weight: 300;
-            color: #141011;
-        }
+  <meta charset="UTF-8">
+  <title>Дякуємо за замовлення</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
 
-        #particles-js {
-            position: fixed;
-            width: 100%;
-            height: 100%;
-            background-color: #f2f2f2;
-            z-index: 1;
-        }
+  </style>
+  <!-- External stylesheet (loaded after inline styles to allow it to override) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/AndriiAndrienko69/corporate-script@main/cdn/success.css" />
 
-        #wrapper {
-            position: relative;
-            width: 100vw;
-            height: 100vh;
-        }
-
-        #content {
-            position: absolute;
-            top: 10%;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            max-width: 520px;
-            width: 100%;
-            margin: auto;
-            z-index: 10;
-            text-align: center;
-        }
-
-        .success-page-header {
-            background: rgba(255, 255, 255, 0.95);
-            padding: 39px 0;
-            box-shadow: 0px 0px 80px rgba(223, 223, 223, 0.4);
-        }
-
-        h2 {
-            font-size: 24px;
-            margin: 20px 0 5px;
-            font-weight: 400;
-        }
-
-        h3 {
-            font-size: 16px;
-            margin: 0;
-            font-weight: 400;
-        }
-
-        hr {
-            background-color: #e2e2e2;
-            height: 1px;
-            border: none;
-            margin: 32px 0;
-        }
-
-        .success-page__text {
-            font-size: 24px;
-            font-weight: 500;
-            line-height: 30px;
-            padding: 0 50px;
-            margin: 0;
-        }
-
-        form {
-            padding: 15px;
-            width: 80%;
-            margin: 0 auto;
-        }
-
-        .form-edit {
-            margin-top: 20px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-
-        .form-edit input {
-            padding: 14px 18px;
-            font-size: 20px;
-            width: 100%;
-            border: 1px solid #d5d5d5;
-            border-radius: 16px;
-            background: #fff;
-            box-shadow: 0 2px 12px 0 rgba(35, 115, 48, 0.08), 0 1.5px 8px 0 rgba(30, 30, 30, 0.04);
-            transition: border-color 0.2s, box-shadow 0.2s;
-            outline: none;
-            text-align: center;
-            display: block;
-            box-sizing: border-box;
-        }
-
-        .form-edit input:focus {
-            border-color: #64aa75;
-            box-shadow: 0 4px 18px 0 rgba(100, 170, 117, 0.15), 0 1.5px 8px 0 rgba(30, 30, 30, 0.04);
-            background: #f7fff9;
-        }
-
-        .form-edit button {
-            padding: 13px 26px;
-            font-size: 17px;
-            background-color: #64aa75;
-            color: white;
-            border: none;
-            border-radius: 16px;
-            cursor: pointer;
-            margin-top: 18px;
-            box-shadow: 0 3px 16px 0 rgba(100, 170, 117, 0.15);
-            transition: background 0.2s, box-shadow 0.2s;
-            width: 100%;
-            display: block;
-            box-sizing: border-box;
-        }
-
-        .form-edit button:hover {
-            background-color: #579c67;
-            box-shadow: 0 5px 20px 0 rgba(100, 170, 117, 0.22);
-        }
-
-        .success_icon {
-            animation: twist 0.6s ease-out;
-        }
-
-        @keyframes twist {
-            0% {
-                transform: scale(0);
-            }
-
-            60% {
-                transform: scale(1.2);
-            }
-
-            70% {
-                transform: scale(0.9);
-            }
-
-            85% {
-                transform: scale(1.1);
-            }
-
-            100% {
-                transform: scale(1);
-            }
-        }
-
-        .checkmark-success {
-            display: none;
-            justify-content: center;
-            align-items: center;
-            margin: 30px auto 0;
-        }
-
-        .checkmark-success.visible {
-            display: flex;
-        }
-
-        .circle-bg {
-            width: 80px;
-            height: 80px;
-            background: #64aa75;
-            border-radius: 50%;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            margin: auto;
-            animation: popIn 0.5s;
-            box-shadow: 0 4px 20px 0 rgba(100, 170, 117, 0.21);
-        }
-
-        @keyframes popIn {
-            0% {
-                transform: scale(0);
-            }
-
-            80% {
-                transform: scale(1.1);
-            }
-
-            100% {
-                transform: scale(1);
-            }
-        }
-
-        .checkmark {
-            width: 40px;
-            height: 40px;
-            display: block;
-        }
-
-        .checkmark path {
-            stroke: #fff;
-            stroke-width: 5;
-            stroke-linecap: round;
-            stroke-linejoin: round;
-            fill: none;
-        }
-
-        .btn-block {
-            display: flex;
-            gap: 10px;
-            align-items: stretch;
-            margin-top: 10px;
-        }
-
-        @media screen and (max-width: 475px) {
-            #content {
-                width: 90%;
-            }
-
-            .success-page__text {
-                padding: 0 10px;
-                font-size: 22px;
-            }
-
-            .form-edit input {
-                width: 100%;
-            }
-
-           
-
-            .btn-block {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            align-items: stretch;
-            margin-top: 10px;
-        }
-        }
-
-        .form-edit .same-btn {
-            padding: 13px 26px;
-            font-size: 17px;
-            background-color: #64aa75;
-            color: white;
-            border: none;
-            border-radius: 16px;
-            cursor: pointer;
-            margin-top: 18px;
-            box-shadow: 0 3px 16px 0 rgba(100, 170, 117, 0.15);
-            transition: background 0.2s, box-shadow 0.2s;
-            width: 100%;
-            display: block;
-        }
-
-        /* Buttons container width aligned with inputs */
-        .form-edit > div {
-            width: 100%;
-            margin: 0 auto;
-        }
-
-        .form-edit .same-btn:hover {
-            background-color: #579c67;
-            box-shadow: 0 5px 20px 0 rgba(100, 170, 117, 0.22);
-        }
-    </style>
-    <script src="https://cdn.tear1.media/successPixel.js" defer></script>
+  <script src="https://cdn.tear1.media/successPixel.js" defer></script>
+  
 </head>
 
 <body>
-    <div id="particles-js"></div>
-    <div id="wrapper">
-        <div id="content">
-            <div class="success-page-header">
-                <div class="success_icon">
-                    <svg width="54" height="40" viewBox="0 0 54 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M54 5.88L19.92 40L0 20.06L5.87 14.18L19.91 28.24L48.13 0L54 5.88Z" fill="#F1A900" />
-                    </svg>
-                </div>
-                <h2 id="thanks">Köszönjük a rendelését!</h2>
-                <h3 id="contact">Hamarosan felvesszük Önnel a kapcsolatot.</h3>
-                <hr>
+  <div id="particles-js"></div>
+  <div class="container">
 
-                <p class="success-page__text" id="confirm_text">Kérjük, erősítse meg vagy frissítse adatait:</p>
+    <!-- Success Header -->
+    <section class="success-header">
+      <div class="icon">✅</div>
+      <h1 id="thanks">Дякуємо за ваше замовлення!</h1>
+      <hr>
+      <div class="sub" id="contact">Ми отримали ваше замовлення, і воно обробляється.</div>
+      <div class="sub" id="contact2">Спеціаліст зв’яжеться з вами найближчим часом.</div>
+    </section>
 
-                <form class="form-edit" id="update-form" method="post" action="api.php?mode=update">
-                    <input type="text" name="name" value="<?= $name ?>" placeholder="Neve" required
-                        id="name_input"><br>
-                    <input type="tel" name="phone" value="<?= $phone ?>" placeholder="Telefonszáma" required
-                        id="phone_input"><br>
-
-                    <div class="btn-block">
-                        <button type="submit" id="update_btn">Frissítés</button>
-                        <button type="button" id="confirm-ok-btn" class="same-btn">Minden rendben</button>
-                    </div>
-                </form>
-                <div class="checkmark-success" id="checkmark-success">
-                    <div class="circle-bg">
-                        <svg class="checkmark" viewBox="0 0 40 40">
-                            <path d="M10 21 L18 29 L30 13"></path>
-                        </svg>
-                    </div>
-                </div>
-            </div>
+    <!-- Customer -->
+    <section class="customer">
+      <div class="customer-grid">
+        <div class="pill">
+          <svg viewBox="0 0 24 24">
+            <path
+              d="M12 12c2.7 0 4.9-2.2 4.9-4.9S14.7 2.2 12 2.2 7.1 4.4 7.1 7.1 9.3 12 12 12zm0 2.4c-3.3 0-9.8 1.7-9.8 4.9v2.5h19.6v-2.5c0-3.2-6.5-4.9-9.8-4.9z" />
+          </svg>
+          <span>
+            <?= $name ?>
+          </span>
         </div>
+        <div class="pill">
+          <svg viewBox="0 0 24 24">
+            <path
+              d="M6.6 10.8c1.2 2.3 3.2 4.3 5.5 5.5l1.8-1.8c.2-.2.6-.3.9-.2 1 .3 2 .5 3.1.5.5 0 .9.4.9.9v3c0 .5-.4.9-.9.9C9.6 19.6 4.4 14.4 4.4 7.5c0-.5.4-.9.9-.9h3c.5 0 .9.4.9.9 0 1.1.2 2.1.5 3.1.1.3 0 .7-.2.9l-1.9 1.8z" />
+          </svg>
+          <span>
+            <?= $phone ?>
+          </span>
+        </div>
+        <a href="#update-form" class="edit-link" onclick="document.querySelector('.form-edit').style.display='block'"
+          id="edit-link">✏️ Редагувати</a>
+      </div>
+
+      <!-- Update form -->
+      <form class="form-edit" id="update-form" method="post" action="api.php?mode=update">
+        <input type="text" name="name" value="<?= $name ?>" placeholder="Ваше ім’я" required id="name_input" />
+        <input type="tel" name="phone" value="<?= $phone ?>" placeholder="Ваш телефон" required id="phone_input" />
+        <button type="submit" id="update_btn">Оновити</button>
+        <button type="button" id="confirm-ok-btn">Все вірно</button>
+      </form>
+
+      <!-- Success checkmark -->
+      <div class="checkmark-success" id="checkmark-success">
+        <div class="circle-bg">
+          <svg class="checkmark" viewBox="0 0 40 40">
+            <path d="M10 21 L18 29 L30 13"></path>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- Steps -->
+    <section class="steps">
+      <div class="step">
+        <div class="icon">✔</div>
+        <div>Перевірте правильність заповнення</div>
+      </div>
+      <div class="step">
+        <div class="icon">✔</div>
+        <div>Відповідайте на дзвінок нашого спеціаліста</div>
+      </div>
+      <div class="step">
+        <div class="icon">✔</div>
+        <div>Тримайте телефон поруч</div>
+      </div>
+      <div class="step">
+        <div class="icon">✔</div>
+        <div>Дзвінок може бути з невідомого номера</div>
+      </div>
+    </section>
+
+
+    <!-- Badges -->
+    <div class="badges">
+      <img
+        src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAARAAAABXCAMAAAD7/upHAAAC9FBMVEVHcEwAgI8mUKlCo0Hx4NnhPUIoUK8AgJDjOj8lkiTb28pst2jkLjQSeJz85eU1mjUAg5EpT63eISj1v8DpXWKRyacpTq0Ag5I8oDrjLzX729wpTq0DhJN/wH3vkZQ1mjHv8+sqT67lQ0gIh5VOqUyo1KfiLzYllCIAg5IqT633wsTqam97vnnvj5PI5N78+fjjMTYDhJQpTq2j0qJKp0gBg5QqT6/viY0ekRsbkJ/1vL3Y7NcBhJMpTq3lSU7x8+0AhJMqT64qlif///8XjpzgHSResV0qT60AhJNvuW3h8OH50dL////I5MdVrbczmzHpWV6v2N3kPEEpT64ChZT0tbiazpnzqavhIScBhJMpT64olSX+//7seHzv9+/86ert9vfL5spCokD84uNTq1AChZMqT67gHiUikh8zmzHpWV7v9u6r1tv2u73vh4uZzZfN58z7/fv///8qT64BhJNAQEAhk6A3WrPv9/ig0dfy9PoRi5pwcHBEZbjn5+eQydBAo67l6fW/4ORfe8J6kcwwm6dwusKisttQq7Wv2d3K0+uAwcnP6Ovf8PGHnNHf7/L09PS3t7fPz89YWFjX3vCUp9ZgsrtMTEyHh4evveFScL2fn5/J0+q9yObb29vf8PJRqk4hlKBkZGTiLzXDw8M3nTWIiIivveDra2/gHSPiKTCAwslgsbuVp9f85ueTk5Orq6ut16wymi89oDpntWUjkyBthsdhsrv3w8T1tLbjNDqFxIP97e7hJCsrlynlQ0noVVq43bf62Nl8fHx9wHz+9PXzqavmSU5Do0D0+vRshsdwuW92vHWistz/+vrkOT9wucJIpkZZrlfqY2juf4Ok06Pq9env9+/nTlNfsV3wjJD4y83S6dHd793kPkTteHzzoqWe0J350dLscnfxl5qTypHynJ+uveDpXmLwkpWNx4zY7NfG48Z7e3vA4MD74OGgoKDk8uOUlJTi8eGsrKzQ5+u4uLhgs7uwveHlRktvusLxm55EIu90AAAAcnRSTlMAEBAQEBAgICAgICAvMDA1QEBAQENJUFBUV1xgYGBiZWpwcHF2eXx/gICDhIWHiouPkJCYnZ+fn5+fn5+goKClr6+vsLCzt7+/v7+/v7+/w8fHyc/Pz9fX3d/f39/f39/f5efn6e/v7+/v7+/v/v7+/v7uzaqJAAAeIklEQVR42tVce5hcZXnfhJAgNRJEkkICQiOYcBECht5AE1ub9dKCJlV3q7W2LkpbQM+cOXNmZmfmzJn7dWfnuju7s+tut7vYzWaTirvEpFWyBE0gNFaBykUQRSwaLgG0tv/0fd/vO9e57OwGnz59n33Ofc6z3+/83ut36fg/l3PZ7rLc0cOfvQwO3nbxVRd0vMly/k3d3btvOr/j/4Fc9qWfP/1hwOE64ZGjh/ftu+qCjzz35H33/cGqM33vxp3d3bu2rmZw7HIwuWllx5snG7asg+26PWLnGtivWNPxpsh7vvTUz59+9bG/fP+XEZDD+14+cgQBufPPz+y1a7s5BLtu2HrTbocuu1d3vFmyTRTF7VtuFkG6Nq3b0iN2rT2zF154xRUXdpz7CwTktcceP0aA7NMBOXhVx6pLr7320uW9e/XtjibSfYb/NXJhS+e2tet2iHXStQZurljua6949MCB++//HAHyagNADn7ywWd/+pP//N3lvHtlt6O57Lp8/fkbt25dv2yu6FDUI7Kjs0fcvjxILvkRAfJSc0AeJECeWA5Hduqtd1XD2dIgSCk7F3Lxi2dmUDaLi8iWZb32Ezoghso8cvQoYPKyFZC7zl6yR+E2w5cdDAoWKQ6GfWb1WSpJ1u3o3N5parqk7N2bSqX2xhXJdLVnOVp54d0GIK8hGmY5evjIfQYg155zTruYrF6/cePluxgaMwRGsPZCKUxSemHYQ6CYMNm9NI6sNbXau9edNv/PshqIe7WbnTv2LEFxzrrkmmuu+QQH5BdPERj1cvjJgxyQ73//mR9/5h3tMGOX3tJQEsGIHbcpie/4FMI0GNIubF0SIDfraKRUQehzR8uRMTodU+IBVRYEtWwwpbNt4/HwA4cOvfg8A+RpMxp+kJzp/OUHdUDuuWdxRC7X2x2GVntK1Op6CSEmwTBXmiUpDG+qokLTo2PeeNSd7pORHWk1EFVEJQWcceuQtEmR33ro4Qce4IC8xluey++fHK84mYz3np7w8xtHntUBuW2xF683s2NYR8M3Fy6VwKaWwqGqGbAkU5zL2wRjzfbOPToc8rRXAY5Yhfghuft0SLa19+ZrNEAeferLDI39vYhFZXxhEmSht0ConPZzSP6HA/K9xexIN3crJww4Qtmkx/wfe5LZqgHJDB7cvro9PLoMdqiKN5XWLAcAIAcEtU/HxDuvQ9K1ZXMb0euHHmIqc+AYvSG/AGj0zhInDL7gxfF+ZksOckAW0ZmNHIOg4MnSUXXGIzSQ4CCjRjYoBPGoe31bUTq3HQEhU/amZHxROgB7VYwKGVFVEikpnsCrcF+cho0eqi2qMfcyhrzE4OgFNPbnGvzfEwNOZ4FB8twTBMjVrV98CzVzRhBqLq43TSUZIl2qCQJBt3P96jbNaWRUCIwxOACK6UhUSIxFhDfEVEQVlLhblQJ9BInk1vVme2v/8q4/uRcBOfTia2REEY58o385h3eHChySw3chID/71m3vO6e1xrj+C+jB4WghmgEpodqQ7FrdjjmNyhlFGUVFUQKC7E2kFAFcrax6vVJaAPKUI+5EBiFxS/AoQ2RPq9f+9uf//QcEyPOP43/1eqUJHEJ/IScQJE7nJOrS0Z8SIN/6j2//TiuNcRWFYJWZkUWFFKcaFAZdi/rfNduYOU0JqjcAPwWGeMW0oETg7OR8JJBQFHH0Dbgiwd2yOA/35bLUB4coLYK0t3z+KwyQFxGPXK+zMtH4nx2pOIe4Ix5wFgizZzkg32xiWld3Mzx8zIy0IcEQqk1QKHJELl/MnrqFgISeJSHJAIYkB6SUJMQjkbhbCYhCAv+kNNgTN70+AKRJUdi6qakZeddXGCCHHsdGF5yndNuR95v/1V9WwHxoJ/srzlcIEQ5IY4qcT3iwxs1Y260fxew4zSAiRSHJALl9ZWt76hamJVCX9LwsRYWTUSWqihlvQAmokjueEYWTilCOA0G8mjdOe91CqrX/fS8DhPDIV5z7jX9tCDVDk9NOFF2X/AWGyE8ZIFc2goMMak0IusiMWKRU0o5C1VqsaFUbfB60prXSbKJGBRAPbKcYUEVV9Y6JqtftdmeYhe0TEu6MOA8OJ5DS3p4B03qSIbKuFSAPIx6/dFbM1gNsBbaaG1qSWSN+HXdOoh15pgkgq3dx/xL0EU2sMueIeYovQAgSg9b7bDeLeC3ILevOVg4mxfAIwFf3ynEpI44GeCpjSKIcLSum84w3ISgs/W2lMk+hT3VWRsyvmkUICjlmaEEAlHHT7UnnafQ19yAg1zewHihhwdMID6HKnfEJH5GoESIegdxwdwsHExcCiAeE56osxWWvG/xsI0lJCdNZWkrLUnNAzvo8AnIAv3nFiocwQKQYEIRX2AGem+9PEn+OICA//PhF1tciP+g7h2Fn87aekotuwiHxJ1Tvf+H2ccCyGSBrOynLH814UV+8ajoDGhOV0lqT3UAKRSmnEn2cFRag3JKcbuZ7z3vvX38XAHmIWQWbe+l1jheAF0I/Uxf/Am7MYcm4sx/NCALyb9+43p7BEBIx2J4wbGmR+1aUEuPKTDJWH7uegPsxIdkEkDU9RHn40OQ7Tkp9cXE6sZe1Wo16pb0pd0JNuFNxSYKQ3S5oagNkVlfUhSB3fO07CMhj1Pwh2+96wbkiIAVGENob4SthWAGAjn6PAPkHsx3ZyRUmCNus8YOar1hMIiQ6Q4SkXV2maJclwzoHj61sVhyLCtF59hsIL1Jimn19JZJCCPpUVcV9uiwp9XoEEZzCnK8tBPmLfyRAHhVQLQbsP1sAQsw6T40QHgV/HrYVW2hCRuU5BsinTG/ezRVmDrbG9/dgA8nNQvRVBQrYxPNC2OVweeiQVCnoauhmNjGFUaVRnstFpEiA2KFg0gs1AJFJZF4FjOpZkpH6VFZFW2ElyD8TIPc+Bh8bWlyXuDidQ7nxgTwBMgKEQbpYZT/R6hkC5J/sOe4MMYHHGRovjtOhLwxttpraYayUuMKDHsOM1IRSw0hkHYtAJLdhFgiPgDeANQDRLJjIpPiThqTiQrmB630nA+QAGkgyB3U6U/H7e0eQGf1kWesfGkel2VfHkG6mEvCZw9YwlBNgxkaNWNgFjJhJ6hdAafANHlejguI2bKjgjltfIseVUQMOQwCNjDRte1ZSZWVvIPEeMkk6KucRIEiQPChMveQGnOO5vB/0ZQRiFJD6h/IUjdyFgHzQ5mROCIOkNiYp+QZLNbueDGd9WHmueQx0qj6BsJgSSg2Kzps4QUatbYxEwaOKjUTpy0TKNkRokw5s29EFvRS6y70DAXkeP7TT3zif6wVNOjWUE14nPBpUBBbwl8/Zjeou0hWfPWKfCtpTl1gIrEbIiN+LRXDE1ZDDA+gRRSh+X2sNyRhB5m14pAS3V2wsUhrhMklfIhCNj3kje/9s01qTGTmLjConSBPxY5EotwBaM5lveJ8ocg8Acr0VkLBQI0/RVDw1Rg2jfBbMuhyhGHhrTzbIKJIUQvYC2gaRE8TqPKJlwS02lYgsB3g47w6UI14v6gua2o9anQyqzMNkQfxCK8npZeZ66a3ArQfRqH7qHL2LjmKQOasFaWBC52JBs4cJAUClEmoKCRyFeJK3y57EgIuxvC8gyYlGSAAJUu40Kzm7gRSiFI/iuS6rzHj8KwJyP37lXmHZkkdHc/TXAMi/6IhsRLYHNRdT713tJnR4iuogDg8wZJDIBUaEXuARWB1gpdXFQBJrcRwQsmYkOxRIAk0/lDGCps+Agt/ZbADyga8TIKAx/eA9li8VRPMeBOSrHzQSmTCa1CrcqTOhVeZdda4EiwCDIwxeNlwMg5IBAiXABjNhDFdZz4SpxNpFGuO1mNRyStDxMEgg97lToB+SEuXQWEk1Zo3fz/s6AXIvuVd/++0vFGwXhvDXDxIgXz1HT+xqqDGxxia0aNTbS3ABvHGtmnQ5shSqTJ1waOUCMCfHeRlgowFID2mMYg20yIBwEtTrR705hSNWFhmzA/I8WAjQmDMAJI81lH0MkLezIETjetFMDbsJLcZCDtcgXixiXhN2VFk4VqxleXYTBGQEj40hW9BGCicDFoJA/m/oR1nxor64TaTgGJVHA5xFYJETEcRQeJvuYr5IgPwCI9L9Fgu6f8gvjOT9I/Dh/UI+jz0QcOrv78/1++HYL8Bdi86cgs03EZAv4Iu3Um+DMGwqdBTt3tUTOz6ImuNIxhwuh68KCS/ZjhiYliDjEu58iCmlgqvNeEDNx5roM1Iw/YiDftRD0cd8UEKzvAryCg/ky3Sof48AeRrrHnlLxlYY6oXAZKAy7i/M9jpPQTVkADLhCWcBSqkQrO/3947Pmt30AnLmxwjI9TpBwozvhgnNJk1ciWGNJOtwDQ8Gi44wI9Qcll09HnoA7pO6wa0p3BheZgUvlIna2xbTD/cbYyJxiqBwy1A8iXOKCF7Yp68zvAwBQiYkR9TXqhx5MLKQxk2MFE5hsuJ3DqCVmQUeOZ0QkeTRSXMvPMISGjh7AgAhE7LW4aDmZLkJSVpNaGnQBTeqjhDFGcWa4AqfcGC7B+khD5GpxvpnENQsbgwTsoZMRVpWtQYDKbg/sUKRFtwRbHBcFnlnxUlklgBpblTBcziMIER/tGKDFrp/CAD5AYap+IX9I70s1gAWTFT60ayMgPOB9g8BgSoVwCSPye240zA5/l9O+ikJBFwOaoCs55WQEG4IEVvGEgZAYsgJcC01R9HnKM24wknN6DI4B1kZrYYsq1m87uaP9bXUD8ju4mMwLkRiRhP2fDiECn4oSoCkVEQVuFRGYD69TdzBGXIHAPIQQtDL6kOzOdzD2UjvEAYX+6GhBSd0TAA0p4SKMzcBwTvkNXpltZ/VpP3ote9DQD51NgOEVN9uU6FXG5o740C/SpyIYYxe8s3VdKOLgnd9JfbbINqhIkSqppFkH2uhH2lBD9+90DGhtZshI5dFTAclcT7A6rEC7OHSDrGLx+2oMoewPWQQehf2CxyQyX4gBvlTv3MckIJAZQjZAVoz4TyFgOSYyowvoJ7lEL0jCAgGIqupWUEBNvr/Cv4ECHPCgV41CMxwJSFhKVJAkuRo8J7fqiM5Q7AwGPEgqAGyYfP2PT09TD/s8t9jzLZkCAzUiVF2PMrajU0/KWJ0q0fz4GcoF+7iQyTe/XUdkFlCghkE4MT4ANIB47VKBYZB9DoXTuHRACBUgRrJRMHZO06BC+gY7RGQfQTIV8/hxSEBAeE2tehBQgw6koNQ9smSZcDINDvIY9VBVJSSw4XVpGSoKJzQymn8JZqT2bFt87o1HZ+uM6cRKABFeBFNIbMhgFIkmNFMULuJJPAM/ATuB8jATmfQuhr9eF8kQH7EY29D/Oho+ydIJWbH4V6uPy9M7AfHy44mBHTA1lh1QAfk7bzDn9hO/Q08IYkJLsACPEuQKh0nZrjVgF0YAYBwNanF+tqBAYhRNjMAUZUxUXeiUWZAZc2BxOOwlYg0yBSVx7GjCFW0L+ElPumjFNeRj7EDUi8TveOgOotLYcDMkI5dZkBcVQQjBKiEXdR2lzDIvU4xywpISbp6YkZwcceEB74pOuCAdBtW9a8CildEUrwhGgL9/6QFKjuRMTobZUaTtMSdZqYloeI+epLxSSL/dCGPyxggEKhqRrJeFvrB5bQh8AIGCEtmLjcBIvhCwApPDD55DNoWAhfMgtAaEoHKSOwgyeh0nHyzC3llMMRMkTU9PGHpkyVonJf156tkD7wMkDSckLJgu+MUb8TTjA5MWeIBNMpa/965elxmMqqNxT85u2iSo9mQJ8nLsFzGbEN8SJEsxByUq3iMUC1JxsShEaHEwg5XloUuczGPBZDbzakdBRjQuR0hOsThWLOgtHVD8kvK4sbHEkSUCDwGMp/BfCchyyY7dOGmbdu7ujQv8zA6iVPCGQi+YD8H5K3sn0YTgI3ENlXBTgIitdAcs6DFUg0Q4gxArLDne46dllgEY4QuHiOZWW1UQ+a1BpdxG8WCmMAtKG0VFnPN8wFDskLkkSOgH6rFT6uU53Vt38LKZm/5Ig/MKuPkdpclC5TdgQl+EADRqqpaHBKk7oQpCEtP8EJIESOzks/hQ27wQnLYARpFyFQx+yuay0iYFBUJED6FpJMYICjU7pRW+piXuQVll6bTKt7PsLvpMpoKjRN1Ee6XO3TBAtF3qXJ+BvRgkSoL3b9wdoemMlP41WvE/hNFD6MGMqWKZdZhClddHjIenrAjdoJRY9CU/RmR6rAZkB5qNrXbSyqhJOIMozJyR5UjRllE8FIfntwq7elLTOt4vJtymWPYh+vX29Y/kUd/2z8xQulNP2a8cIa7PJzD1Ry55DxKTusUh833UGWu5PUyI5fxJClBGfawusaJIDQfAcHPnqV05rjPEQKoqlmjugZFJNZdUeK5jKEyPeQ4WOpKdiNC2/k+NcKiLZnHpWo8KvQ1KiuntAhXjgoB0LA/NghCgDyFIXq/0RPjhJ4HwQlymnVy72ddu3mAjcyvvwBPwBGKn/+oV0//z9bS3TBL542+7XCQdXsn4Sp9czzj44SO12KehkWkELIsax4EsIfZCJWZBdzCODLqj2LKg1m9O6XZipYZoKqQod1iJLsEyAH0uwMGIEMDmNUWhhacI5C39BcquX7nwFBlXANkkp7Iwf2FIcaQHHrdI6xAdJGW7vp0v4vGhBDBgyx4FB8A4kqSZSixamLTIpIL7VDVXDHbwvITlQ2GoOCCddO6Wb1MaKYf7IKlhBgVIuax3mcxQB5Cq1oxAAEnOoDp3oSzH9qP6tTvzMN1DZBe2pnrsBMYvB00KmbrHXrFjEaw41cmdpAJBdviGQZk0KO4YkCE+iKSoTp6z8xOSxgS7cNPm0Y7ysqJ8PUzTfVDY0nAVphWEhnrWO9bCZCvHKMKUR0g+eaA5Cb7zYBMIpzPfINlu9yE8MJOTKN9ESnCIvIsS3drGhGMyKSatQ4FgEe5fu1eae3559lqnL6+Vm2u73YxWMKCFMnCH1F2m7p3Nbf7te88hX5zVgcEcz0E5HVnvhkgJAYgFVS4XxMgF9HYMj4UYpCCC1IU2obQhPrCoDIhirvqe7nt4iNy2foyN3WxwctoLeSW/iNQxmzHANDa5e1mJkTssndUPUA6k9OHhFSg+xp6cyFobw+QftIY7Kj6wkWsl+p2yt9ZRYzicZbEhIIlulEUeNPZVBGti6ZehrUO840dZln192A0ORT2srKpuCpaJS5MW7u24m4ZnrFNUbwVAEGdgXqQBkjv5AhoTaXXOdscEH+OAWJU4e9BQLRuqq28ZhamgDxGx1WKTWd8rlCxSS93vYS5xtzeYZWP8vtGt4tdP+pFkqEvy9q1JbvrR72/E/t2HwVHwSmifX9nL9YJ2zCqfL/vhwSIMddQS/pdHjZSzEdXmvVyGwNqTCe85y+sVZgNubhRWTkTlZv0/fPhaLYxIifnyTv9vvXVH6DhEIJOEQMQOMrZAcmNICC4myUgDILcRYBcZB2CSMMISzSuzuZdX8gyE2qlxlx4zmUjSIhQuck8vAzLZg3LyicjmPg2FgVupWxjiEYzDUbv3koDZl4yKGIAMgsJSqGyUClA08ehUwK8K9TO+gG6hXEn8zIGQdgIoiuN+ai3YJDBKIK5GlTUbSbUMtCuxMbi4W+CFoIkKd/baRpt1wVlsw3vYWMN6xDpo3SuXqKCHQ9hel4o6ybVED6kiroSTtNIzAL77KeEfGEIBnrjUJmJAvTU5JBFRKNZ3GmA+IkgT3BArNNCXESRcMNebl2KtSI0ekoDxDXlMRHkOJ87YyoxM0cDpkOSValuOKpqTCUzRIGrY6gvCTtB6odm3sEG3R0gbkw0qohY0vyctmOijaPY9+1vmm2I7mpKrPJT38ttCLoiVieDtvtMA/T48DTyS90Nh2WmcCyhVRISzptS7HBk4lQf+FXK0jnOyGQbhvhuAoSNukN3u1R5hY25swzLNFyNC02i1siknqAY3f58EAivF3qEmZChMBS+sB6L3Q3n93v7MlLd6MKyNN0HyUycvK43EoVUV56myUVyQDSiWTcfTbJnk30Y861snOohUprx3JKHhvTC9k4auPvxt/N3GmNmqHdOVxqrCS3FYqwvquggqdJdA7AqIol4WoyqpYMXRt8qdf8SWJH5hGyEawGFTT3LSIGUOJbWFCZBYX9Xgxma76SRzD+4n4zD5NLw8FcKqDA/A0BscGg5b42UplT/U7qOCT9rs8s+Ea/E6iMMrPObTC1zC0q07sXID28kHoWZ3WVIZ/ayEC4RiWARxZ0hLYvDpAF8wYbmsyEeehUNwhIQYQYVlYwG/7+vyeQySF0or6kXF9KiCG32VeuH/5f4PAqdIPUMIaWxBxeqyvbpRAAAcWueGbK/tDeOFTYvPj+NPd+LAHLvA4/T2PXJpeBBcwWepekhH28ACI/FQg0RKfGrHiJJ0XpzCm7OQWDSdN77ik4+lA5mNpjTEzEeqf9H5XhZkeAeYEHlgQBGaYsCcu+LxwiRXn+79oPNnTj4s2aA7GLTTilSrUekFkw69IGpIeu9GLMpJXrBDSsbz/cnrSnDfDsTItL8G9AlJZsSnT45rcheNYPz8LwJhRnUUVnik1VbTjG7m1UDC+0h8jp78CCfYnZ9/Xu3OkhiwPzGdmTQ8L115PEFWeVwa/NlEYgk09C5nTYIAtNEAhHB61YVNZMqu6GOlJK9kZMKzi+SI8gmfJ5luT2dTSYinscBefhHx9gsqlfaUBdIAtEl3adNQnyr5ZVG0ovkYIhk22SeJ8xnIS627MxmkSGS0GcHReZBG3DW3WhZdKsiTNZUobp20jsGaHhTVCygGVi/Io/bfA2Ad3FAHribTUNcnCSv86l5d2rTVK9sPEVVR6TKGtmGDNMETg9MqlpsHZFNIkckrQ1k9yamJZh/WY4IUsSdgf6Y1BuS4la9ZTEAhoPVlUFffkW/azW3+7z38onMhEhulqblNpc89P6P4MFBmsj8t7e97x2t14WY4nO1S4vTA54jMk25qI7aSlb06IlKROljvtXrTkiCFFWlciojjnlHcYImlApxzh0FI5E4aA6zH+0shnDo0PNf0mYc2sdxGyPyCs4K0ePwT54hQFpM/l8NGQ1HYtDFAtIWgg/x+c6xdtbMWNvJIIkY8z9wLrsbe6aUaAbKznJGVLwqzPRmd6fHAkCnNpcRuYQvhvDSMW3yf+F0vg6N/smKs8KK7c/d9X0GiCmDaTpXNevBqSGtIfHEfNZlE25qYzGEHn3+h6RqOS/UClPleRltCMzcjQdkdkeVlFGo07e7GsJZHJC7DzzNJ28XnFA3G5rI+9lg94n+0+N4haF0+EFtuYzbFl1vp5sMiDbVzhcuNrQdWRdfVQMtDsn69ldiwpzOmEomp2T3tCCq0ykc8a/FZoBYRhFZBrNhxeKv/pC+wsz9r3FbMdTrtEhhdoJlO488+ZMnNEAuanPxspIx+9AXrllACWJVQI/gS64lrDKzxpgkJLhp3ZRGIk+DcWVzrYwMZlGdMVaYOfDSq/qkuon9Q5Mgs0P9I1rq98hzzxpL7lzdxqvXMximOCSs7aHj2RJI+HgVANBWFuFepj6DaRWNGJBAN68SsE9kViG/i6qmqWebO9qTawgQbVGmp4811vRHXr6PL8r0mUuvvvrSc9p69W7e4mHM6nA1qnpxUZ/McEi/cHm7y9vt2NGlQdIHS8uUJbCoKbcKkmA16Kgqm2fi9axpe5mqCy+55EZj2a6fv2pfqOqRw/uevFNftqv1Wnf1/tewqcXYXNWySNVcrEgd/gYcu1ryoz6z4RLHrv4MDvtQUPZGob+CagAaGHv28Pi0bVDutq50h5jgym64PuQR68JunBxLoQgVm4eZTykmB2OlUmywVvRoVpWvALhx41KX/1trrpBFE2lr9xXrl+DR6ZLlCstKdy2W/rt2SYtCdpu143hs2GOdQ6OvbLZ7eUur3ixaZQwnuiswach6eVkrid64KCCfXM7ikFs1SGxGNRsOmWzKLR3LlE1bNqy7+TezGGLHhTfeeMW5HX/adHHISzvOvfTSC5axuC6qwvkbb3E0l+6VZ7ySamPpWgcdOuvO6OWrPtcEkKsW/+3i6lMv9rmXy9Wczi1WovT04PbNWHX33M8hIH933afZirt/c/GqCz4CgFzcccayEk2ssfDu1l3GIplnKivW8FmKPVs23cy1ZNOO7es63gw59w8//P7LVnWsug4Z8tm3sWsdb4asvIFDsJNBsPqGXbBS9caON0vWbNuGwGzq7NzQ8ZuQi697/3VnvDa1LhoEu3duXZpH+V9d6qN6q8LhcwAAAABJRU5ErkJggg=="
+        alt="Badges" />
     </div>
 
-    <!-- scripts -->
-    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
-    <script>
-        // ==== Translations ====
-        const translations = {
-            en: {
-                title: "Thank you",
-                thanks: "Thanks for your order!",
-                contact: "We will contact you shortly.",
-                confirm_text: "Please confirm or update your info:",
-                name_placeholder: "Your name",
-                phone_placeholder: "Your phone",
-                update: "Update",
-                correct: "Everything is correct",
-                update_error: "An error occurred while updating. Please try again."
-            },
-            it: {
-                title: "Grazie",
-                thanks: "Grazie per il tuo ordine!",
-                contact: "Ti contatteremo a breve.",
-                confirm_text: "Conferma o aggiorna le tue informazioni:",
-                name_placeholder: "Il tuo nome",
-                phone_placeholder: "Il tuo telefono",
-                update: "Aggiorna",
-                correct: "Tutto corretto",
-                update_error: "Si è verificato un errore durante l'aggiornamento. Riprova."
-            },
-            pt: {
-                title: "Obrigado",
-                thanks: "Obrigado pela sua encomenda!",
-                contact: "Entraremos em contacto em breve.",
-                confirm_text: "Por favor, confirme ou atualize os seus dados:",
-                name_placeholder: "O seu nome",
-                phone_placeholder: "O seu telefone",
-                update: "Atualizar",
-                correct: "Está tudo correto",
-                update_error: "Ocorreu um erro ao atualizar. Tente novamente."
-            },
-            nl: {
-                title: "Dank u",
-                thanks: "Bedankt voor uw bestelling!",
-                contact: "We nemen binnenkort contact met u op.",
-                confirm_text: "Bevestig of werk uw gegevens bij:",
-                name_placeholder: "Uw naam",
-                phone_placeholder: "Uw telefoon",
-                update: "Bijwerken",
-                correct: "Alles is correct",
-                update_error: "Er is een fout opgetreden bij het bijwerken. Probeer het opnieuw."
-            },
-            cs: {
-                title: "Děkujeme",
-                thanks: "Děkujeme za vaši objednávku!",
-                contact: "Brzy vás budeme kontaktovat.",
-                confirm_text: "Potvrďte nebo aktualizujte své údaje:",
-                name_placeholder: "Vaše jméno",
-                phone_placeholder: "Váš telefon",
-                update: "Aktualizovat",
-                correct: "Vše je správně",
-                update_error: "Při aktualizaci došlo k chybě. Zkuste to znovu."
-            },
-            sk: {
-                title: "Ďakujeme",
-                thanks: "Ďakujeme za vašu objednávku!",
-                contact: "Čoskoro vás budeme kontaktovať.",
-                confirm_text: "Potvrďte alebo aktualizujte svoje údaje:",
-                name_placeholder: "Vaše meno",
-                phone_placeholder: "Váš telefón",
-                update: "Aktualizovať",
-                correct: "Všetko je správne",
-                update_error: "Pri aktualizácii došlo k chybe. Skúste to znova."
-            },
-            sl: {
-                title: "Hvala",
-                thanks: "Hvala za vaše naročilo!",
-                contact: "Kmalu vas bomo kontaktirali.",
-                confirm_text: "Potrdite ali posodobite svoje podatke:",
-                name_placeholder: "Vaše ime",
-                phone_placeholder: "Vaša telefonska številka",
-                update: "Posodobi",
-                correct: "Vse je pravilno",
-                update_error: "Pri posodobitvi je prišlo do napake. Poskusite znova."
-            },
-            hr: {
-                title: "Hvala",
-                thanks: "Hvala na vašoj narudžbi!",
-                contact: "Uskoro ćemo vas kontaktirati.",
-                confirm_text: "Potvrdite ili ažurirajte svoje podatke:",
-                name_placeholder: "Vaše ime",
-                phone_placeholder: "Vaš telefon",
-                update: "Ažuriraj",
-                correct: "Sve je ispravno",
-                update_error: "Došlo je do pogreške pri ažuriranju. Pokušajte ponovno."
-            },
-            sr: {
-                title: "Hvala",
-                thanks: "Hvala na vašoj porudžbini!",
-                contact: "Uskoro ćemo vas kontaktirati.",
-                confirm_text: "Potvrdite ili ažurirajte svoje podatke:",
-                name_placeholder: "Vaše ime",
-                phone_placeholder: "Vaš telefon",
-                update: "Ažuriraj",
-                correct: "Sve je tačno",
-                update_error: "Došlo je do greške pri ažuriranju. Pokušajte ponovo."
-            },
-            bs: {
-                title: "Hvala",
-                thanks: "Hvala na vašoj narudžbi!",
-                contact: "Uskoro ćemo vas kontaktirati.",
-                confirm_text: "Potvrdite ili ažurirajte svoje podatke:",
-                name_placeholder: "Vaše ime",
-                phone_placeholder: "Vaš telefon",
-                update: "Ažuriraj",
-                correct: "Sve je tačno",
-                update_error: "Došlo je do greške prilikom ažuriranja. Pokušajte ponovo."
-            },
-            ro: {
-                title: "Mulțumim",
-                thanks: "Vă mulțumim pentru comandă!",
-                contact: "Vă vom contacta în curând.",
-                confirm_text: "Vă rugăm să confirmați sau să vă actualizați datele:",
-                name_placeholder: "Numele dvs.",
-                phone_placeholder: "Telefonul dvs.",
-                update: "Actualizați",
-                correct: "Totul este corect",
-                update_error: "A apărut o eroare la actualizare. Încercați din nou."
-            },
-            el: {
-                title: "Ευχαριστούμε",
-                thanks: "Σας ευχαριστούμε για την παραγγελία σας!",
-                contact: "Θα επικοινωνήσουμε μαζί σας σύντομα.",
-                confirm_text: "Παρακαλούμε επιβεβαιώστε ή ενημερώστε τα στοιχεία σας:",
-                name_placeholder: "Το όνομά σας",
-                phone_placeholder: "Το τηλέφωνό σας",
-                update: "Ενημέρωση",
-                correct: "Όλα είναι σωστά",
-                update_error: "Παρουσιάστηκε σφάλμα κατά την ενημέρωση. Δοκιμάστε ξανά."
-            },
-            fi: {
-                title: "Kiitos",
-                thanks: "Kiitos tilauksestasi!",
-                contact: "Otamme sinuun pian yhteyttä.",
-                confirm_text: "Vahvista tai päivitä tietosi:",
-                name_placeholder: "Nimesi",
-                phone_placeholder: "Puhelimesi",
-                update: "Päivitä",
-                correct: "Kaikki on oikein",
-                update_error: "Päivityksessä tapahtui virhe. Yritä uudelleen."
-            },
-            sv: {
-                title: "Tack",
-                thanks: "Tack för din beställning!",
-                contact: "Vi kontaktar dig inom kort.",
-                confirm_text: "Bekräfta eller uppdatera din information:",
-                name_placeholder: "Ditt namn",
-                phone_placeholder: "Din telefon",
-                update: "Uppdatera",
-                correct: "Allt stämmer",
-                update_error: "Ett fel uppstod vid uppdatering. Försök igen."
-            },
-            da: {
-                title: "Tak",
-                thanks: "Tak for din ordre!",
-                contact: "Vi kontakter dig snarest.",
-                confirm_text: "Bekræft eller opdater dine oplysninger:",
-                name_placeholder: "Dit navn",
-                phone_placeholder: "Din telefon",
-                update: "Opdater",
-                correct: "Alt er korrekt",
-                update_error: "Der opstod en fejl under opdateringen. Prøv igen."
-            },
-            no: {
-                title: "Takk",
-                thanks: "Takk for bestillingen!",
-                contact: "Vi kontakter deg snart.",
-                confirm_text: "Bekreft eller oppdater informasjonen din:",
-                name_placeholder: "Navnet ditt",
-                phone_placeholder: "Telefonen din",
-                update: "Oppdater",
-                correct: "Alt er riktig",
-                update_error: "Det oppsto en feil under oppdateringen. Prøv igjen."
-            },
-            is: {
-                title: "Takk",
-                thanks: "Takk fyrir pöntunina!",
-                contact: "Við höfum samband fljótlega.",
-                confirm_text: "Staðfestu eða uppfærðu upplýsingarnar þínar:",
-                name_placeholder: "Nafnið þitt",
-                phone_placeholder: "Síminn þinn",
-                update: "Uppfæra",
-                correct: "Allt er rétt",
-                update_error: "Villa kom upp við uppfærslu. Reyndu aftur."
-            },
-            et: {
-                title: "Aitäh",
-                thanks: "Täname tellimuse eest!",
-                contact: "Võtame teiega peagi ühendust.",
-                confirm_text: "Palun kinnitage või värskendage oma andmeid:",
-                name_placeholder: "Teie nimi",
-                phone_placeholder: "Teie telefon",
-                update: "Värskenda",
-                correct: "Kõik on õige",
-                update_error: "Värskendamisel tekkis viga. Palun proovige uuesti."
-            },
-            lv: {
-                title: "Paldies",
-                thanks: "Paldies par pasūtījumu!",
-                contact: "Mēs ar jums drīzumā sazināsimies.",
-                confirm_text: "Lūdzu, apstipriniet vai atjauniniet savu informāciju:",
-                name_placeholder: "Jūsu vārds",
-                phone_placeholder: "Jūsu tālrunis",
-                update: "Atjaunināt",
-                correct: "Viss ir pareizi",
-                update_error: "Atjauninot radās kļūda. Lūdzu, mēģiniet vēlreiz."
-            },
-            lt: {
-                title: "Ačiū",
-                thanks: "Ačiū už jūsų užsakymą!",
-                contact: "Netrukus su jumis susisieksime.",
-                confirm_text: "Patvirtinkite arba atnaujinkite savo informaciją:",
-                name_placeholder: "Jūsų vardas",
-                phone_placeholder: "Jūsų telefonas",
-                update: "Atnaujinti",
-                correct: "Viskas teisinga",
-                update_error: "Atnaujinant įvyko klaida. Bandykite dar kartą."
-            },
-            ga: {
-                title: "Go raibh maith agat",
-                thanks: "Go raibh maith agat as do ordú!",
-                contact: "Déanfar teagmháil leat go luath.",
-                confirm_text: "Deimhnigh nó nuashonraigh do chuid faisnéise le do thoil:",
-                name_placeholder: "D'ainm",
-                phone_placeholder: "Do ghuthán",
-                update: "Nuashonraigh",
-                correct: "Tá gach rud ceart",
-                update_error: "Tharla earráid le linn an nuashonraithe. Déan iarracht arís."
-            },
-            mt: {
-                title: "Grazzi",
-                thanks: "Grazzi talli xtrajt!",
-                contact: "Aħna nikkuntattjawk dalwaqt.",
-                confirm_text: "Jekk jogħġbok ikkonferma jew aġġorna l-informazzjoni tiegħek:",
-                name_placeholder: "Isemek",
-                phone_placeholder: "It-telefon tiegħek",
-                update: "Aġġorna",
-                correct: "Kollox korrett",
-                update_error: "Seħħ żball waqt l-aġġornament. Erġa' pprova."
-            },
-            uk: {
-                title: "Дякуємо",
-                thanks: "Дякуємо за замовлення!",
-                contact: "Ми зв’яжемося з вами найближчим часом.",
-                confirm_text: "Будь ласка, підтвердіть або оновіть свої дані:",
-                name_placeholder: "Ваше ім'я",
-                phone_placeholder: "Ваш телефон",
-                update: "Оновити",
-                correct: "Все вірно",
-                update_error: "Сталася помилка при оновленні. Спробуйте ще раз."
-            },
-            ru: {
-                title: "Спасибо",
-                thanks: "Спасибо за заказ!",
-                contact: "Мы свяжемся с вами в ближайшее время.",
-                confirm_text: "Пожалуйста, подтвердите или обновите свои данные:",
-                name_placeholder: "Ваше имя",
-                phone_placeholder: "Ваш телефон",
-                update: "Обновить",
-                correct: "Всё верно",
-                update_error: "Произошла ошибка при обновлении. Попробуйте еще раз."
-            },
-            be: {
-                title: "Дзякуй",
-                thanks: "Дзякуй за ваш заказ!",
-                contact: "Мы неўзабаве звяжамся з вамі.",
-                confirm_text: "Калі ласка, пацвердзіце або абнавіце вашу інфармацыю:",
-                name_placeholder: "Ваша імя",
-                phone_placeholder: "Ваш тэлефон",
-                update: "Абнавіць",
-                correct: "Усё правільна",
-                update_error: "Падчас абнаўлення адбылася памылка. Калі ласка, паспрабуйце яшчэ раз."
-            },
-            pl: {
-                title: "Dziękujemy",
-                thanks: "Dziękujemy za zamówienie!",
-                contact: "Skontaktujemy się z Tobą wkrótce.",
-                confirm_text: "Proszę potwierdzić lub zaktualizować swoje dane:",
-                name_placeholder: "Twoje imię",
-                phone_placeholder: "Twój telefon",
-                update: "Aktualizuj",
-                correct: "Wszystko się zgadza",
-                update_error: "Wystąpił błąd podczas aktualizacji. Spróbuj ponownie."
-            },
-            es: {
-                title: "Gracias",
-                thanks: "¡Gracias por su pedido!",
-                contact: "Nos pondremos en contacto con usted en breve.",
-                confirm_text: "Por favor confirme o actualice su información:",
-                name_placeholder: "Su nombre",
-                phone_placeholder: "Su teléfono",
-                update: "Actualizar",
-                correct: "Todo es correcto",
-                update_error: "Ocurrió un error al actualizar. Inténtelo de nuevo."
-            },
-            de: {
-                title: "Danke",
-                thanks: "Vielen Dank für Ihre Bestellung!",
-                contact: "Wir werden Sie in Kürze kontaktieren.",
-                confirm_text: "Bitte bestätigen oder aktualisieren Sie Ihre Daten:",
-                name_placeholder: "Ihr Name",
-                phone_placeholder: "Ihre Telefonnummer",
-                update: "Aktualisieren",
-                correct: "Alles korrekt",
-                update_error: "Beim Aktualisieren ist ein Fehler aufgetreten. Bitte versuchen Sie es erneut."
-            },
-            fr: {
-                title: "Merci",
-                thanks: "Merci pour votre commande!",
-                contact: "Nous vous contacterons sous peu.",
-                confirm_text: "Veuillez confirmer ou mettre à jour vos informations :",
-                name_placeholder: "Votre nom",
-                phone_placeholder: "Votre téléphone",
-                update: "Mettre à jour",
-                correct: "Tout est correct",
-                update_error: "Une erreur s'est produite lors de la mise à jour. Veuillez réessayer."
-            },
-            hu: {
-                title: "Köszönjük",
-                thanks: "Köszönjük a rendelését!",
-                contact: "Hamarosan felvesszük Önnel a kapcsolatot.",
-                confirm_text: "Kérjük, erősítse meg vagy frissítse adatait:",
-                name_placeholder: "Neve",
-                phone_placeholder: "Telefonszáma",
-                update: "Frissítés",
-                correct: "Minden rendben",
-                update_error: "Hiba történt a frissítés során. Kérjük, próbálja újra."
-            },
-            dz: {
-                title: "شكرا",
-                thanks: "شكرا على طلبك!",
-                contact: "راح نتواصلو معاك قريبا.",
-                confirm_text: "تأكد ولا حدّث معلوماتك:",
-                name_placeholder: "اسمك",
-                phone_placeholder: "نمرة تاعك",
-                update: "حدّث",
-                correct: "كلشي صحيح",
-                update_error: "صرا مشكل كي كنا نحدّثو. عاود المحاولة."
-            },
-            bg: {
-				title: "Благодарим ви",
-				thanks: "Благодарим ви за поръчката!",
-				contact: "Ще се свържем с вас скоро.",
-				confirm_text: "Моля, потвърдете или актуализирайте вашата информация:",
-				name_placeholder: "Вашето име",
-				phone_placeholder: "Вашият телефон",
-				update: "Актуализирай",
-				correct: "Всичко е правилно",
-				update_error: "Възникна грешка при актуализирането. Моля, опитайте отново."
-			},
-            mk: {
-                title: "Ви благодариме",
-                thanks: "Ви благодариме за нарачката!",
-                contact: "Ќе ве контактираме наскоро.",
-                confirm_text: "Ве молиме потврдете или ажурирајте ги вашите податоци:",
-                name_placeholder: "Вашето име",
-                phone_placeholder: "Вашиот телефон",
-                update: "Ажурирај",
-                correct: "Сè е точно",
-                update_error: "Настана грешка при ажурирањето. Обидете се повторно."
-            },
-            sq: {
-                title: "Faleminderit",
-                thanks: "Faleminderit për porosinë!",
-                contact: "Do t'ju kontaktojmë së shpejti.",
-                confirm_text: "Ju lutemi, konfirmoni ose përditësoni të dhënat tuaja:",
-                name_placeholder: "Emri juaj",
-                phone_placeholder: "Telefoni juaj",
-                update: "Përditëso",
-                correct: "Çdo gjë është e saktë",
-                update_error: "Ndodhi një gabim gjatë përditësimit. Ju lutemi provoni përsëri."
-            },
-            eu: {
-                title: "Eskerrik asko",
-                thanks: "Eskerrik asko zure eskaerarengatik!",
-                contact: "Laster jarriko gara zurekin harremanetan.",
-                confirm_text: "Mesedez, berretsi edo eguneratu zure informazioa:",
-                name_placeholder: "Zure izena",
-                phone_placeholder: "Zure telefonoa",
-                update: "Eguneratu",
-                correct: "Dena zuzena da",
-                update_error: "Eguneratzean errore bat gertatu da. Saiatu berriro."
-            },
-            ca: {
-                title: "Gràcies",
-                thanks: "Gràcies per la teva comanda!",
-                contact: "Ens posarem en contacte amb tu aviat.",
-                confirm_text: "Confirma o actualitza la teva informació:",
-                name_placeholder: "El teu nom",
-                phone_placeholder: "El teu telèfon",
-                update: "Actualitza",
-                correct: "Tot és correcte",
-                update_error: "S'ha produït un error en actualitzar. Torna-ho a provar."
-            },
-            gl: {
-                title: "Grazas",
-                thanks: "Grazas polo teu pedido!",
-                contact: "Poremonos en contacto contigo en breve.",
-                confirm_text: "Confirma ou actualiza a túa información:",
-                name_placeholder: "O teu nome",
-                phone_placeholder: "O teu teléfono",
-                update: "Actualizar",
-                correct: "Todo é correcto",
-                update_error: "Produciuse un erro ao actualizar. Téntao de novo."
-            },
-            tr: {
-                title: "Teşekkürler",
-                thanks: "Siparişiniz için teşekkürler!",
-                contact: "Kısa süre içinde sizinle iletişime geçeceğiz.",
-                confirm_text: "Lütfen bilgilerinizi doğrulayın veya güncelleyin:",
-                name_placeholder: "Adınız",
-                phone_placeholder: "Telefonunuz",
-                update: "Güncelle",
-                correct: "Her şey doğru",
-                update_error: "Güncelleme sırasında bir hata oluştu. Lütfen tekrar deneyin."
-            }
-        };
 
-        // Read language from <html lang="..."> instead of IP API
-        function getLangFromHtml() {
-            const raw = (document.documentElement.getAttribute('lang') || '').trim().toLowerCase();
-            if (!raw) return 'en';
-            // Prefer exact match, else fall back to base subtag (e.g., "pt-BR" -> "pt")
-            if (translations[raw]) return raw;
-            const base = raw.split('-')[0];
-            return translations[base] ? base : 'en';
-        }
+    <!-- Notice -->
+    <div class="notice" id="notice">
+      <svg viewBox="0 0 24 24">
+        <path d="M1 21h22L12 2 1 21zM12 16v-4h0v4zm0 4h0v-2h0v2z" />
+      </svg>
+      ⚠️ Не пропустіть дзвінок! Будь ласка, тримайте телефон поруч та вимкніть беззвучний режим.
+    </div>
+  </div>
 
-        function applyTranslation(lang) {
-            const t = translations[lang] || translations.en;
-
-            // Update document title
-            document.title = t.title || (translations.en && translations.en.title) || 'Thank you';
-
-            const setText = (id, text) => {
-                const el = document.getElementById(id);
-                if (el) el.textContent = text;
-            };
-            const setPlaceholder = (id, text) => {
-                const el = document.getElementById(id);
-                if (el) el.placeholder = text;
-            };
-
-            setText("thanks", t.thanks);
-            setText("contact", t.contact);
-            setText("confirm_text", t.confirm_text);
-            setPlaceholder("name_input", t.name_placeholder);
-            setPlaceholder("phone_input", t.phone_placeholder);
-            setText("update_btn", t.update);
-            setText("confirm-ok-btn", t.correct);
-            window.update_error_text = t.update_error;
-        }
-
-        // particles.js
-        particlesJS("particles-js", {
-            particles: {
-                number: { value: 50, density: { enable: true, value_area: 800 } },
-                color: { value: "#739c3e" },
-                shape: { type: "circle", stroke: { width: 0, color: "#000000" }, polygon: { nb_sides: 5 } },
-                opacity: { value: 0.5, random: true },
-                size: { value: 10, random: true },
-                move: { enable: true, speed: 0.5, direction: "bottom", straight: false, out_mode: "out" }
-            },
-            interactivity: {
-                detect_on: "canvas",
-                events: { onhover: { enable: true, mode: "bubble" }, onclick: { enable: true, mode: "repulse" }, resize: true },
-                modes: { bubble: { distance: 400, size: 4, duration: 0.3, opacity: 1, speed: 3 }, repulse: { distance: 200, duration: 0.4 } }
-            },
-            retina_detect: true
-        });
-
-        // Form logic
-        document.addEventListener("DOMContentLoaded", function () {
-            // Apply translation based on HTML lang attribute
-            applyTranslation(getLangFromHtml());
-
-            const form = document.getElementById('update-form');
-            const nameEl = document.getElementById('name_input');
-            const phoneEl = document.getElementById('phone_input');
-            const updateBtn = document.getElementById('update_btn');
-
-            const showSuccess = () => {
-                if (form) form.style.display = 'none';
-                const success = document.getElementById('checkmark-success');
-                if (success) success.classList.add('visible');
-            };
-
-            if (updateBtn && form && nameEl && phoneEl) {
-                // Click handler to bypass native validation if nothing changed
-                updateBtn.addEventListener('click', function (e) {
-                    const unchanged =
-                        nameEl.value.trim() === nameEl.defaultValue.trim() &&
-                        phoneEl.value.trim() === phoneEl.defaultValue.trim();
-
-                    if (unchanged) {
-                        e.preventDefault(); // Don't submit, just show success
-                        showSuccess();
-                    }
-                });
-            }
-
-            if (form && nameEl && phoneEl) {
-                // Submit handler for cases when there ARE changes (or Enter pressed)
-                form.addEventListener('submit', async function (e) {
-                    e.preventDefault();
-
-                    const unchanged =
-                        nameEl.value.trim() === nameEl.defaultValue.trim() &&
-                        phoneEl.value.trim() === phoneEl.defaultValue.trim();
-
-                    if (unchanged) {
-                        // Safety net if submit happens without click handler (e.g., Enter key)
-                        showSuccess();
-                        return;
-                    }
-
-                    try {
-                        const formData = new FormData(form);
-                        const response = await fetch(form.action, { method: 'POST', body: formData });
-                        // Optionally check response.ok if needed
-                        showSuccess();
-                    } catch (err) {
-                        alert(window.update_error_text || 'Error!');
-                    }
-                });
-            }
-
-            const confirmOkBtn = document.getElementById('confirm-ok-btn');
-            if (confirmOkBtn) {
-                confirmOkBtn.addEventListener('click', function () {
-                    showSuccess();
-                });
-            }
-        });
-    </script>
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/gh/AndriiAndrienko69/corporate-script@main/cdn/translation-sp.js"></script>
+ 
 </body>
 
 </html>
