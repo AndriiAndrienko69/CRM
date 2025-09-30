@@ -1,0 +1,1 @@
+(function () { window.countryList = { bg: { name: "Romania", code: "ro", price: 99, oldPrice: 318, labelPrice: " RON", phoneHelper: "De exemplu, +359 123456789", nameHelper: "Jivko Djurovic", nameError: "Numele este obligatoriu", phoneError: "Numărul de telefon este obligatoriu", countryError: "Țara este obligatorie", isDefault: true } } })();

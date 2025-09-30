@@ -45,5 +45,25 @@
     "user_country": "HU",
     "offer_name": "Urosaf",
     "category": "prostate"
+  },
+  "terraleads": {
+    "offer_id": "7731",
+    "user_country": "HU",
+    "offer_name": "Urosaf",
+    "category": "prostate"
+  },
+  "kma": {
+    "channel": "abSbJw",
+    "user_country": "RO",
+    "offer_name": "Tensital",
+    "category": "blood_pressure"
+  },
+  "nutraleads": {
+    "id": "REPLACE_ID",
+    "offer": "REPLACE_OFFER",
+    "flow": "REPLACE_FLOW",
+    "user_country": "HU",
+    "offer_name": "Urosaf",
+    "category": "prostate"
   }
 }
