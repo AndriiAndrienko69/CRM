@@ -74,9 +74,6 @@ const defaultConfig = {
   // Поля за замовчуванням для nutraleads.php
   nutraleads: {
     url: '',          // якщо вказано — використовуємо повне посилання для $urls
-    id: '',           // приклад: 'XXX'
-    offer: '14',      // приклад з коментаря у файлі nutraleads.php
-    flow: '2650',     // приклад з коментаря у файлі nutraleads.php
     // значення для прихованих інпутів
     user_country: 'HU',
     offer_name: 'Urosaf',
@@ -224,23 +221,6 @@ function updateLemonadConstants(filePath, opts) {
   }
 }
 
-// Оновлення offer_id у скопійованому terraleads_create_update.php
-function updateTerraleadsOfferId(filePath, opts) {
-  if (!fs.existsSync(filePath)) return;
-  try {
-    let content = fs.readFileSync(filePath, 'utf8');
-    const offerId = (opts && opts.offer_id) ? String(opts.offer_id) : null;
-    if (!offerId) return;
-    // Замінюємо всі місця, де присутній offer_id як значення: у $tl_payload і в $config класу
-    content = content.replace(/('offer_id'\s*=>\s*')[^']*(')/g, `$1${offerId}$2`);
-    // Замінюємо fallback-присвоєння в режимі UPDATE: $tl['offer_id'] = '...';
-    content = content.replace(/(\$tl\['offer_id'\]\s*=\s*')[^']*(')/g, `$1${offerId}$2`);
-    fs.writeFileSync(filePath, content, 'utf8');
-  } catch (_) {
-    // ігноруємо помилки окремих файлів
-  }
-}
-
 // Оновлення каналу у скопійованому kma_create_update.php
 function updateKmaChannel(filePath, opts) {
   if (!fs.existsSync(filePath)) return;
@@ -278,21 +258,6 @@ function updateNutraleadsUrls(filePath, opts) {
         // Якщо блок не знайдено, спробуємо підставити REPLACE_* як запасний варіант не змінюючи структуру
         content = content.replace(/REPLACE_ID/g, '').replace(/REPLACE_OFFER/g, '').replace(/REPLACE_FLOW/g, '');
       }
-    } else if (id && offer && flow) {
-      const url = `https://nutraleads.com/api/wm/push.json?id=${encodeURIComponent(id)}&offer=${encodeURIComponent(offer)}&flow=${encodeURIComponent(flow)}`;
-      // Знайдемо та замінимо блок $urls = [ ... ]; повністю
-      const urlsBlockRe = /\$urls\s*=\s*\[[\s\S]*?\];/m;
-      if (urlsBlockRe.test(content)) {
-        content = content.replace(urlsBlockRe, `$urls = [\n    "${url}",\n];`);
-      } else {
-        // Фолбек: якщо блок не знайдено, замінимо REPLACE_* маркери, якщо вони є
-        content = content.replace(/REPLACE_ID/g, id).replace(/REPLACE_OFFER/g, offer).replace(/REPLACE_FLOW/g, flow);
-      }
-    } else {
-      // Якщо не всі параметри задані — не будемо ламати структуру, лише підставимо наявні маркери
-      if (id) content = content.replace(/REPLACE_ID/g, id);
-      if (offer) content = content.replace(/REPLACE_OFFER/g, offer);
-      if (flow) content = content.replace(/REPLACE_FLOW/g, flow);
     }
 
     fs.writeFileSync(filePath, content, 'utf8');
