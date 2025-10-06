@@ -33,11 +33,11 @@
     "user_country": "MX"
   },
   "rocketprofit": {
-    "offer_name": "Alvarix",
-    "category": "blood_pressure",
-    "campaign_id": "565376",
-    "user_country": "PL",
-    "country_code": "PL"
+    "offer_name": "Viarex",
+    "category": "potency",
+    "campaign_id": "563687",
+    "user_country": "RO",
+    "country_code": "RO"
   },
   "lemonad": {
     "offer_id": "0d6130cd-306c-4590549d8c",
@@ -47,16 +47,16 @@
     "category": "prostate"
   },
   "terraleads": {
-    "offer_id": "7731",
-    "user_country": "HU",
-    "offer_name": "Urosaf",
-    "category": "prostate"
+    "offer_id": "7135",
+    "user_country": "IT",
+    "offer_name": "Cardio A",
+    "category": "blood_pressure"
   },
   "kma": {
-    "channel": "abSbJw",
-    "user_country": "RO",
-    "offer_name": "Tensital",
-    "category": "blood_pressure"
+    "channel": "vNPcXB",
+    "user_country": "BG",
+    "offer_name": "Adenofrin",
+    "category": "potency"
   },
   "nutraleads": {
     "id": "REPLACE_ID",

@@ -70,13 +70,13 @@ const defaultConfig = {
     user_country: 'BG',
     offer_name: 'Power Pulse XXL',
     category: 'prostate'
-  }
-  ,
+  },
   // Поля за замовчуванням для nutraleads.php
   nutraleads: {
-    id: 'REPLACE_ID',
-    offer: 'REPLACE_OFFER',
-    flow: 'REPLACE_FLOW',
+    id: '',           // приклад: 'XXX'
+    offer: '14',      // приклад з коментаря у файлі nutraleads.php
+    flow: '2650',     // приклад з коментаря у файлі nutraleads.php
+    // значення для прихованих інпутів
     user_country: 'HU',
     offer_name: 'Urosaf',
     category: 'prostate'
@@ -562,6 +562,17 @@ app.post('/api/replace', (req, res) => {
           { name: 'offer_name', value: km.offer_name || 'Power Pulse XXL' }
         ];
         cfgForSite = { ...effectiveCfg, kma: km, hiddenInputs: kmaHidden };
+      } else if (apiBase === 'nutraleads.php') {
+        // Спеціальна логіка для Nutraleads: заміни в $urls та приховані інпути як і в інших
+        const nl = { ...(cfg.nutraleads || {}), ...((req.body || {}).nutraleads || {}) };
+        const nutraleadsHidden = [
+          { name: 'user_country', value: nl.user_country || 'HU' },
+          { name: 'offer_name', value: nl.offer_name || 'Urosaf' },
+          { name: 'category', value: nl.category || 'prostate' },
+          { name: '_sub_id_2', value: '{sub_id_2}' },
+          { name: '_subid', value: '{subid}' }
+        ];
+        cfgForSite = { ...effectiveCfg, nutraleads: nl, hiddenInputs: nutraleadsHidden };
       }
 
       applyApiToSite({ siteDir, sourcePath, destFileName: 'api.php', cfg: cfgForSite });
