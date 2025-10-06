@@ -260,6 +260,12 @@
           <h4>Nutraleads параметри</h4>
           <div class="row">
             <div style="flex:1">
+              <label>Повне посилання (опціонально)</label>
+              <input id="nl_url" placeholder="https://nutraleads.com/api/wm/push.json?id=XXX&offer=14&flow=2650" />
+            </div>
+          </div>
+          <div class="row">
+            <div style="flex:1">
               <label>id</label>
               <input id="nl_id" placeholder="XXX" />
             </div>
@@ -432,6 +438,7 @@
       const kmaCat = document.getElementById('kma_category');
       if (kmaCat) kmaCat.value = kma.category || 'prostate';
   const nl = (cfg.nutraleads || {});
+  const nlUrl = document.getElementById('nl_url'); if (nlUrl) nlUrl.value = nl.url || '';
   const nlId = document.getElementById('nl_id'); if (nlId) nlId.value = nl.id || '';
   const nlOffer = document.getElementById('nl_offer'); if (nlOffer) nlOffer.value = nl.offer || '14';
   const nlFlow = document.getElementById('nl_flow'); if (nlFlow) nlFlow.value = nl.flow || '2650';
@@ -488,6 +495,7 @@
             category: (document.getElementById('kma_category')?.value) || 'prostate'
           },
           nutraleads: {
+            url: (document.getElementById('nl_url')?.value) || '',
             id: (document.getElementById('nl_id')?.value) || '',
             offer: (document.getElementById('nl_offer')?.value) || '14',
             flow: (document.getElementById('nl_flow')?.value) || '2650',
@@ -563,6 +571,7 @@
         };
       } else if ((els.apiFile.value || '').toLowerCase() === 'nutraleads.php') {
         body.nutraleads = {
+          url: (document.getElementById('nl_url')?.value) || '',
           id: (document.getElementById('nl_id')?.value) || '',
           offer: (document.getElementById('nl_offer')?.value) || '14',
           flow: (document.getElementById('nl_flow')?.value) || '2650',

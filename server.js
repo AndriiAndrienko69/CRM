@@ -73,6 +73,7 @@ const defaultConfig = {
   },
   // Поля за замовчуванням для nutraleads.php
   nutraleads: {
+    url: '',          // якщо вказано — використовуємо повне посилання для $urls
     id: '',           // приклад: 'XXX'
     offer: '14',      // приклад з коментаря у файлі nutraleads.php
     flow: '2650',     // приклад з коментаря у файлі nutraleads.php
@@ -263,11 +264,21 @@ function updateNutraleadsUrls(filePath, opts) {
   if (!fs.existsSync(filePath)) return;
   try {
     let content = fs.readFileSync(filePath, 'utf8');
+    const fullUrl = (opts && typeof opts.url === 'string' && opts.url.trim().length) ? opts.url.trim() : null;
     const id = (opts && opts.id != null && String(opts.id).length) ? String(opts.id) : null;
     const offer = (opts && opts.offer != null && String(opts.offer).length) ? String(opts.offer) : null;
     const flow = (opts && opts.flow != null && String(opts.flow).length) ? String(opts.flow) : null;
 
-    if (id && offer && flow) {
+    if (fullUrl) {
+      const safeUrl = fullUrl.replace(/"/g, '\\"');
+      const urlsBlockRe = /\$urls\s*=\s*\[[\s\S]*?\];/m;
+      if (urlsBlockRe.test(content)) {
+        content = content.replace(urlsBlockRe, `$urls = [\n    "${safeUrl}",\n];`);
+      } else {
+        // Якщо блок не знайдено, спробуємо підставити REPLACE_* як запасний варіант не змінюючи структуру
+        content = content.replace(/REPLACE_ID/g, '').replace(/REPLACE_OFFER/g, '').replace(/REPLACE_FLOW/g, '');
+      }
+    } else if (id && offer && flow) {
       const url = `https://nutraleads.com/api/wm/push.json?id=${encodeURIComponent(id)}&offer=${encodeURIComponent(offer)}&flow=${encodeURIComponent(flow)}`;
       // Знайдемо та замінимо блок $urls = [ ... ]; повністю
       const urlsBlockRe = /\$urls\s*=\s*\[[\s\S]*?\];/m;
