@@ -13,6 +13,7 @@ document.querySelectorAll("form").forEach(form => {
     es: "Por favor, introduzca un número de teléfono válido.",
     "es-mx": "Por favor, ingresa un número de teléfono válido.",
     fr: "Veuillez entrer un numéro de téléphone valide.",
+    ci: "Veuillez entrer un numéro de téléphone valide.",
     de: "Bitte geben Sie eine gültige Telefonnummer ein.",
     it: "Si prega di inserire un numero di telefono valido.",
     pt: "Por favor, insira um número de telefone válido.", // PT-BR friendly

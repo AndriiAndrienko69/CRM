@@ -40,11 +40,11 @@
     "country_code": "RO"
   },
   "lemonad": {
-    "offer_id": "0d6130cd-306c-4590549d8c",
-    "cost": 280,
-    "user_country": "HU",
-    "offer_name": "Urosaf",
-    "category": "prostate"
+    "offer_id": "137cd99f-7d73-4a33-9b50-dd1aa4d38bba",
+    "cost": 24900,
+    "user_country": "CI",
+    "offer_name": "ReliefMax",
+    "category": "potency"
   },
   "terraleads": {
     "offer_id": "7135",
@@ -59,9 +59,7 @@
     "category": "potency"
   },
   "nutraleads": {
-    "id": "REPLACE_ID",
-    "offer": "REPLACE_OFFER",
-    "flow": "REPLACE_FLOW",
+    "url": "",
     "user_country": "HU",
     "offer_name": "Urosaf",
     "category": "prostate"
