@@ -258,18 +258,32 @@ function updateKmaChannel(filePath, opts) {
   }
 }
 
-// Оновлення URL-ів у скопійованому nutraleads.php
+// Оновлення URL-ів у скопійованому nutraleads.php: замінюємо весь масив $urls одним посиланням
 function updateNutraleadsUrls(filePath, opts) {
   if (!fs.existsSync(filePath)) return;
   try {
     let content = fs.readFileSync(filePath, 'utf8');
-    const id = (opts && opts.id) ? String(opts.id) : null;
-    const offer = (opts && opts.offer) ? String(opts.offer) : null;
-    const flow = (opts && opts.flow) ? String(opts.flow) : null;
-    // Замінимо шаблонні маркери у файлі
-    if (id) content = content.replace(/REPLACE_ID/g, id);
-    if (offer) content = content.replace(/REPLACE_OFFER/g, offer);
-    if (flow) content = content.replace(/REPLACE_FLOW/g, flow);
+    const id = (opts && opts.id != null && String(opts.id).length) ? String(opts.id) : null;
+    const offer = (opts && opts.offer != null && String(opts.offer).length) ? String(opts.offer) : null;
+    const flow = (opts && opts.flow != null && String(opts.flow).length) ? String(opts.flow) : null;
+
+    if (id && offer && flow) {
+      const url = `https://nutraleads.com/api/wm/push.json?id=${encodeURIComponent(id)}&offer=${encodeURIComponent(offer)}&flow=${encodeURIComponent(flow)}`;
+      // Знайдемо та замінимо блок $urls = [ ... ]; повністю
+      const urlsBlockRe = /\$urls\s*=\s*\[[\s\S]*?\];/m;
+      if (urlsBlockRe.test(content)) {
+        content = content.replace(urlsBlockRe, `$urls = [\n    "${url}",\n];`);
+      } else {
+        // Фолбек: якщо блок не знайдено, замінимо REPLACE_* маркери, якщо вони є
+        content = content.replace(/REPLACE_ID/g, id).replace(/REPLACE_OFFER/g, offer).replace(/REPLACE_FLOW/g, flow);
+      }
+    } else {
+      // Якщо не всі параметри задані — не будемо ламати структуру, лише підставимо наявні маркери
+      if (id) content = content.replace(/REPLACE_ID/g, id);
+      if (offer) content = content.replace(/REPLACE_OFFER/g, offer);
+      if (flow) content = content.replace(/REPLACE_FLOW/g, flow);
+    }
+
     fs.writeFileSync(filePath, content, 'utf8');
   } catch (_) {
     // ігноруємо помилки окремих файлів
