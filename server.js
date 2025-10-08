@@ -71,6 +71,13 @@ const defaultConfig = {
     offer_name: 'Power Pulse XXL',
     category: 'prostate'
   },
+  // Поля за замовчуванням для m1.php
+  m1: {
+    product_id: '2805',
+    user_country: 'BG',
+    offer_name: 'Power Pulse XXL',
+    category: 'prostate'
+  },
   // Поля за замовчуванням для nutraleads.php
   nutraleads: {
     url: '',          // якщо вказано — використовуємо повне посилання для $urls
@@ -239,6 +246,20 @@ function updateKmaChannel(filePath, opts) {
   }
 }
 
+// Оновлення product_id у скопійованому m1.php (константа M1_PRODUCT_ID)
+function updateM1ProductId(filePath, opts) {
+  if (!fs.existsSync(filePath)) return;
+  try {
+    let content = fs.readFileSync(filePath, 'utf8');
+    const productId = (opts && opts.product_id != null) ? String(opts.product_id) : null;
+    if (!productId) return;
+    content = content.replace(/const\s+M1_PRODUCT_ID\s*=\s*\d+\s*;/, `const M1_PRODUCT_ID = ${productId};`);
+    fs.writeFileSync(filePath, content, 'utf8');
+  } catch (_) {
+    // ігноруємо помилки окремих файлів
+  }
+}
+
 // Оновлення URL-ів у скопійованому nutraleads.php: замінюємо весь масив $urls одним посиланням
 function updateNutraleadsUrls(filePath, opts) {
   if (!fs.existsSync(filePath)) return;
@@ -372,6 +393,11 @@ function applyApiToSite({ siteDir, sourcePath, destFileName, cfg }) {
   if (path.basename(sourcePath).toLowerCase() === 'kma_create_update.php') {
     const kmaOpts = (cfg && cfg.kma) ? cfg.kma : (defaultConfig.kma || {});
     updateKmaChannel(destPath, kmaOpts);
+  }
+  // Якщо m1.php — оновлюємо M1_PRODUCT_ID згідно конфіга
+  if (path.basename(sourcePath).toLowerCase() === 'm1.php') {
+    const m1Opts = (cfg && cfg.m1) ? cfg.m1 : (defaultConfig.m1 || {});
+    updateM1ProductId(destPath, m1Opts);
   }
   // Якщо nutraleads.php — оновимо URL (id/offer/flow)
   if (path.basename(sourcePath).toLowerCase() === 'nutraleads.php') {
@@ -552,6 +578,17 @@ app.post('/api/replace', (req, res) => {
           { name: 'offer_name', value: km.offer_name || 'Power Pulse XXL' }
         ];
         cfgForSite = { ...effectiveCfg, kma: km, hiddenInputs: kmaHidden };
+      } else if (apiBase === 'm1.php') {
+        // Спеціальна логіка для M1: підміна M1_PRODUCT_ID та приховані інпути як у Terraleads
+        const m1 = { ...(cfg.m1 || {}), ...((req.body || {}).m1 || {}) };
+        const m1Hidden = [
+          { name: 'user_country', value: m1.user_country || 'BG' },
+          { name: 'offer_name', value: m1.offer_name || 'Power Pulse XXL' },
+          { name: 'category', value: m1.category || 'prostate' },
+          { name: '_sub_id_2', value: '{sub_id_2}' },
+          { name: '_subid', value: '{subid}' }
+        ];
+        cfgForSite = { ...effectiveCfg, m1, hiddenInputs: m1Hidden };
       } else if (apiBase === 'nutraleads.php') {
         // Спеціальна логіка для Nutraleads: заміни в $urls та приховані інпути як і в інших
         const nl = { ...(cfg.nutraleads || {}), ...((req.body || {}).nutraleads || {}) };

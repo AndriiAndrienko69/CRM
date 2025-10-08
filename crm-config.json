@@ -26,11 +26,11 @@
     "flow_hash": "IrlS"
   },
   "everad": {
-    "offer_name": "Ultravix",
-    "category": "joints",
-    "campaign_id": "1220856",
-    "country_code": "MX",
-    "user_country": "MX"
+    "offer_name": "Urosaf",
+    "category": "potency",
+    "campaign_id": "1319509",
+    "country_code": "ES",
+    "user_country": "ES"
   },
   "rocketprofit": {
     "offer_name": "Viarex",
@@ -53,15 +53,21 @@
     "category": "blood_pressure"
   },
   "kma": {
-    "channel": "vNPcXB",
-    "user_country": "BG",
+    "channel": "j1rFno",
+    "user_country": "IT",
     "offer_name": "Adenofrin",
     "category": "potency"
   },
-  "nutraleads": {
-    "url": "",
-    "user_country": "HU",
-    "offer_name": "Urosaf",
+  "m1": {
+    "product_id": "2805",
+    "user_country": "BG",
+    "offer_name": "Power Pulse XXL",
     "category": "prostate"
+  },
+  "nutraleads": {
+    "url": "https://nutraleads.com/api/wm/push.json?id=380-e1e6d576bd35b192d076aff4c0515357&offer=14&flow=2650",
+    "user_country": "ES",
+    "offer_name": "Cardiotens Plus",
+    "category": "blood_pressure"
   }
 }
