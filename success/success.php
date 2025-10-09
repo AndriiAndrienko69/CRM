@@ -5,7 +5,7 @@ $name  = htmlspecialchars($lead['receive']['name']  ?? ($_GET['name']  ?? ''), E
 $phone = htmlspecialchars($lead['receive']['phone'] ?? ($_GET['phone'] ?? ''), ENT_QUOTES, 'UTF-8');
 ?>
 <!DOCTYPE html>
-<html lang="">
+<html lang="ci">
 
 <head>
   <meta charset="UTF-8">

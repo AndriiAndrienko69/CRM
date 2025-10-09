@@ -40,11 +40,11 @@
     "country_code": "RO"
   },
   "lemonad": {
-    "offer_id": "137cd99f-7d73-4a33-9b50-dd1aa4d38bba",
+    "offer_id": "8deae987-37c7-423a-b2ef-6caae462645e",
     "cost": 24900,
     "user_country": "CI",
-    "offer_name": "ReliefMax",
-    "category": "potency"
+    "offer_name": "CardioBox",
+    "category": "blood_pressure"
   },
   "terraleads": {
     "offer_id": "7135",
@@ -53,10 +53,10 @@
     "category": "blood_pressure"
   },
   "kma": {
-    "channel": "j1rFno",
-    "user_country": "IT",
-    "offer_name": "Adenofrin",
-    "category": "potency"
+    "channel": "lCtXMp",
+    "user_country": "CI",
+    "offer_name": "CardioFlow",
+    "category": "blood_pressure"
   },
   "m1": {
     "product_id": "2805",
@@ -65,9 +65,9 @@
     "category": "prostate"
   },
   "nutraleads": {
-    "url": "https://nutraleads.com/api/wm/push.json?id=380-e1e6d576bd35b192d076aff4c0515357&offer=14&flow=2650",
+    "url": "https://r.nutraleads.com/prostalis-full/at/buy/?flow=2669",
     "user_country": "ES",
-    "offer_name": "Cardiotens Plus",
-    "category": "blood_pressure"
+    "offer_name": "Prostalis",
+    "category": "prostate"
   }
 }

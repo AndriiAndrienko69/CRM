@@ -87,7 +87,16 @@ if ($mode === 'update') {
     $httpCode2 = curl_getinfo($ch2, CURLINFO_HTTP_CODE);
     curl_close($ch2);
 
-    $ok_receive = ($httpCode2 === 200 && ($j = json_decode($result2, true)) && !empty($j['ok']));
+    $j = json_decode($result2, true);
+
+    if ($httpCode2 === 403 && is_array($j) && ($j['error'] ?? '') === 'blacklisted') {
+        http_response_code(403);
+        echo json_encode(['ok' => 0, 'error' => 'blacklisted']);
+        exit;
+    }
+
+    $ok_receive = ($httpCode2 === 200 && is_array($j) && !empty($j['ok']));
+
 
     // Якщо дубль/не ОК — у LemonAD не шлемо, але оновимо сесію і повернемо ok=1
     if (!$ok_receive) {
@@ -199,6 +208,22 @@ if ($result2 === false) {
 curl_close($ch2);
 
 $ok = ($httpCode2 === 200 && ($j = json_decode($result2, true)) && !empty($j['ok']));
+
+if ($httpCode2 === 403 && isset($j['error']) && $j['error'] === 'blacklisted') {
+    // Відповідь одразу користувачу без редіректу
+    header('Content-Type: text/html; charset=UTF-8');
+    echo '<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Thank You</title>
+</head>
+<body>
+  <h1>THANK YOU!</h1>
+</body>
+</html>';
+    exit;
+}
 
 // 2) якщо OK — підготуємо JSON для LemonAD
 $args = [
