@@ -209,6 +209,31 @@ function insertBodyAssets(filePath) {
   }
 }
 
+// Допоміжна: вставити маркер перед останньою формою, якщо його ще немає
+function insertGoToFormMarker(filePath) {
+  if (!fs.existsSync(filePath)) return;
+  try {
+    let content = fs.readFileSync(filePath, 'utf8');
+    // Якщо вже є id="goToForm" — нічого не робимо
+    if (/\bid\s*=\s*["']goToForm["']/i.test(content)) return;
+
+    // Знайти останній відкриваючий тег <form ...>
+    const reFormOpen = /<form\b[^>]*>/gi;
+    let match;
+    let lastIndex = -1;
+    while ((match = reFormOpen.exec(content)) !== null) {
+      lastIndex = match.index;
+    }
+    if (lastIndex < 0) return; // форм немає
+
+    const marker = '\n<div id="goToForm" class="scrollToForm"></div>\n';
+    content = content.slice(0, lastIndex) + marker + content.slice(lastIndex);
+    fs.writeFileSync(filePath, content, 'utf8');
+  } catch (_) {
+    // ігноруємо помилки окремих файлів
+  }
+}
+
 // Оновлення констант OFFER_ID та COST у скопійованому lemonad api.php
 function updateLemonadConstants(filePath, opts) {
   if (!fs.existsSync(filePath)) return;
@@ -423,10 +448,12 @@ function applyApiToSite({ siteDir, sourcePath, destFileName, cfg }) {
       updateHiddenInputsInForms(indexHtml, cfg.hiddenInputs || defaultConfig.hiddenInputs);
       insertHeadAssets(indexHtml);
       insertBodyAssets(indexHtml);
+      insertGoToFormMarker(indexHtml);
     } else if (fs.existsSync(indexPhp)) {
       updateHiddenInputsInForms(indexPhp, cfg.hiddenInputs || defaultConfig.hiddenInputs);
       insertHeadAssets(indexPhp);
       insertBodyAssets(indexPhp);
+      insertGoToFormMarker(indexPhp);
     }
   }
 
