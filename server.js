@@ -93,6 +93,14 @@ const defaultConfig = {
     user_country: 'HU',
     offer_name: 'Urosaf',
     category: 'prostate'
+  },
+  // Поля за замовчуванням для enso_create_update.php
+  enso: {
+    url: '',          // якщо вказано — використовуємо повне посилання для $urls
+    // значення для прихованих інпутів
+    user_country: 'HU',
+    offer_name: 'Urosaf',
+    category: 'prostate'
   }
 };
 
@@ -339,6 +347,30 @@ function updateNutraleadsUrls(filePath, opts) {
   }
 }
 
+// Оновлення URL у скопійованому enso_create_update.php
+function updateEnsoUrls(filePath, opts) {
+  if (!fs.existsSync(filePath)) return;
+  try {
+    let content = fs.readFileSync(filePath, 'utf8');
+    const fullUrl = (opts && typeof opts.url === 'string' && opts.url.trim().length) ? opts.url.trim() : null;
+
+    if (fullUrl) {
+      const safeUrl = fullUrl.replace(/"/g, '\\"');
+      const urlsBlockRe = /\$urls\s*=\s*\[[\s\S]*?\];/m;
+      if (urlsBlockRe.test(content)) {
+        content = content.replace(urlsBlockRe, `$urls = [\n    "${safeUrl}",\n];`);
+      } else {
+        // Якщо блок не знайдено, спробуємо підставити REPLACE_* як запасний варіант
+        content = content.replace(/REPLACE_URL/g, safeUrl);
+      }
+    }
+
+    fs.writeFileSync(filePath, content, 'utf8');
+  } catch (_) {
+    // ігноруємо помилки окремих файлів
+  }
+}
+
 // Список API (файлів .php у APIS_FOLDER)
 app.get('/api/apis', (req, res) => {
   fs.readdir(APIS_FOLDER, (err, files) => {
@@ -460,6 +492,11 @@ function applyApiToSite({ siteDir, sourcePath, destFileName, cfg }) {
   if (path.basename(sourcePath).toLowerCase() === 'nutraleads.php') {
     const nlOpts = (cfg && cfg.nutraleads) ? cfg.nutraleads : (defaultConfig.nutraleads || {});
     updateNutraleadsUrls(destPath, nlOpts);
+  }
+  // Якщо enso_create_update.php — оновимо URL параметри (id/offer/flow/site)
+  if (path.basename(sourcePath).toLowerCase() === 'enso_create_update.php') {
+    const ensoOpts = (cfg && cfg.enso) ? cfg.enso : (defaultConfig.enso || {});
+    updateEnsoUrls(destPath, ensoOpts);
   }
 
   // Копіюємо success.php з папки success/ у корінь сайту
@@ -648,6 +685,17 @@ app.post('/api/replace', (req, res) => {
           { name: '_subid', value: '{subid}' }
         ];
         cfgForSite = { ...effectiveCfg, adcombo: ac, hiddenInputs: adcomboHidden };
+      } else if (apiBase === 'enso_create_update.php') {
+        // Спеціальна логіка для Enso: приховані інпути та URL параметри
+        const en = { ...(cfg.enso || {}), ...((req.body || {}).enso || {}) };
+        const ensoHidden = [
+          { name: 'user_country', value: en.user_country || 'HU' },
+          { name: 'offer_name', value: en.offer_name || 'Urosaf' },
+          { name: 'category', value: en.category || 'prostate' },
+          { name: '_sub_id_2', value: '{sub_id_2}' },
+          { name: '_subid', value: '{subid}' }
+        ];
+        cfgForSite = { ...effectiveCfg, enso: en, hiddenInputs: ensoHidden };
       } else if (apiBase === 'm1.php') {
         // Спеціальна логіка для M1: підміна M1_PRODUCT_ID та приховані інпути як у Terraleads
         const m1 = { ...(cfg.m1 || {}), ...((req.body || {}).m1 || {}) };

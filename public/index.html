@@ -294,6 +294,40 @@
         <div class="muted">Поля для adcombo.php. У файлі API заміняться константи OFFER_ID, FLOW_ID та приховані input.</div>
       </div>
       <hr />
+      <div id="ensoSection">
+        <h4>Enso параметри</h4>
+        <div class="row">
+          <div style="flex:1">
+            <label>Повне посилання (опціонально)</label>
+            <input id="enso_url" placeholder="https://ensotraffic.tech/api/wm/push.json?id=XXX&offer=YYY&flow=ZZZ&site=SSS" />
+          </div>
+        </div>
+        <div class="row">
+          <div style="flex:1">
+            <label>user_country</label>
+            <input id="enso_user_country" placeholder="HU" />
+          </div>
+          <div style="flex:1">
+            <label>offer_name</label>
+            <input id="enso_offer_name" placeholder="Urosaf" />
+          </div>
+        </div>
+        <div class="row">
+          <div style="flex:1">
+            <label>category</label>
+            <select id="enso_category">
+              <option value="potency">potency</option>
+              <option value="prostate">prostate</option>
+              <option value="weight_loss">weight_loss</option>
+              <option value="diabets">diabets</option>
+              <option value="blood_pressure">blood_pressure</option>
+              <option value="joints">joints</option>
+            </select>
+          </div>
+        </div>
+        <div class="muted">Поля для enso_create_update.php. Якщо вказано повне посилання — заміниться весь блок $urls, інакше використовуються дефолтні URL з файлу.</div>
+      </div>
+      <hr />
       <div id="m1Section">
           <h4>M1 параметри</h4>
           <div class="row">
@@ -414,6 +448,7 @@
       toggleSection('terraleadsSection', api === 'terraleads_create_update.php');
       toggleSection('kmaSection', api === 'kma_create_update.php');
       toggleSection('adcomboSection', api === 'adcombo.php');
+      toggleSection('ensoSection', api === 'enso_create_update.php');
       toggleSection('m1Section', api === 'm1.php');
       toggleSection('nutraleadsSection', api === 'nutraleads.php');
     }
@@ -501,6 +536,11 @@
       const acUC = document.getElementById('adcombo_user_country'); if (acUC) acUC.value = ac.user_country || 'HU';
       const acON = document.getElementById('adcombo_offer_name'); if (acON) acON.value = ac.offer_name || 'Urosaf';
       const acCat = document.getElementById('adcombo_category'); if (acCat) acCat.value = ac.category || 'prostate';
+      const en = (cfg.enso || {});
+      const enUrl = document.getElementById('enso_url'); if (enUrl) enUrl.value = en.url || '';
+      const enUC = document.getElementById('enso_user_country'); if (enUC) enUC.value = en.user_country || 'HU';
+      const enON = document.getElementById('enso_offer_name'); if (enON) enON.value = en.offer_name || 'Urosaf';
+      const enCat = document.getElementById('enso_category'); if (enCat) enCat.value = en.category || 'prostate';
       const m1 = (cfg.m1 || {});
       const m1Pid = document.getElementById('m1_product_id'); if (m1Pid) m1Pid.value = m1.product_id || '2805';
       const m1UC = document.getElementById('m1_user_country'); if (m1UC) m1UC.value = m1.user_country || 'BG';
@@ -567,6 +607,12 @@
             user_country: (document.getElementById('adcombo_user_country')?.value) || 'HU',
             offer_name: (document.getElementById('adcombo_offer_name')?.value) || 'Urosaf',
             category: (document.getElementById('adcombo_category')?.value) || 'prostate'
+          },
+          enso: {
+            url: (document.getElementById('enso_url')?.value) || '',
+            user_country: (document.getElementById('enso_user_country')?.value) || 'HU',
+            offer_name: (document.getElementById('enso_offer_name')?.value) || 'Urosaf',
+            category: (document.getElementById('enso_category')?.value) || 'prostate'
           },
           m1: {
             product_id: (document.getElementById('m1_product_id')?.value) || '2805',
@@ -653,6 +699,13 @@
           user_country: (document.getElementById('adcombo_user_country')?.value) || 'HU',
           offer_name: (document.getElementById('adcombo_offer_name')?.value) || 'Urosaf',
           category: (document.getElementById('adcombo_category')?.value) || 'prostate'
+        };
+      } else if ((els.apiFile.value || '').toLowerCase() === 'enso_create_update.php') {
+        body.enso = {
+          url: (document.getElementById('enso_url')?.value) || '',
+          user_country: (document.getElementById('enso_user_country')?.value) || 'HU',
+          offer_name: (document.getElementById('enso_offer_name')?.value) || 'Urosaf',
+          category: (document.getElementById('enso_category')?.value) || 'prostate'
         };
       } else if ((els.apiFile.value || '').toLowerCase() === 'm1.php') {
         body.m1 = {
