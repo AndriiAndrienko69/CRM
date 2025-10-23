@@ -226,7 +226,7 @@ function insertGoToFormMarker(filePath) {
     }
     if (lastIndex < 0) return; // форм немає
 
-    const marker = '\n<div id="goToForm" class="scrollToForm"></div>\n';
+    const marker = '\n<div class="scrollToForm" id="scrollToForm" style="height: 1px;"></div>\n';
     content = content.slice(0, lastIndex) + marker + content.slice(lastIndex);
     fs.writeFileSync(filePath, content, 'utf8');
   } catch (_) {

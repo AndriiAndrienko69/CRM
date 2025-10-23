@@ -47,10 +47,10 @@
     "category": "blood_pressure"
   },
   "terraleads": {
-    "offer_id": "7135",
+    "offer_id": "7730",
     "user_country": "IT",
-    "offer_name": "Cardio A",
-    "category": "blood_pressure"
+    "offer_name": "Eroboost",
+    "category": "potency"
   },
   "kma": {
     "channel": "L7HAg3",
@@ -65,9 +65,9 @@
     "category": "prostate"
   },
   "nutraleads": {
-    "url": "https://r.nutraleads.com/prostalis-full/at/buy/?flow=2669",
-    "user_country": "ES",
-    "offer_name": "Prostalis",
-    "category": "prostate"
+    "url": "https://nutraleads.com/api/wm/push.json?id=380-e1e6d576bd35b192d076aff4c0515357&offer=95&flow=3195",
+    "user_country": "CR",
+    "offer_name": "Fitforma",
+    "category": "weight_loss"
   }
 }
