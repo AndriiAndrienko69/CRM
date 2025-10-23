@@ -255,8 +255,46 @@
         </div>
         <div class="muted">Поля для kma_create_update.php. У файлі API заміниться константа KMA_CHANNEL а також приховані input.</div>
       </div>
-        <hr />
-        <div id="m1Section">
+      <hr />
+      <div id="adcomboSection">
+        <h4>Adcombo параметри</h4>
+        <div class="row">
+          <div style="flex:1">
+            <label>offer_id</label>
+            <input id="adcombo_offer_id" placeholder="39968" />
+          </div>
+          <div style="flex:1">
+            <label>flow_id</label>
+            <input id="adcombo_flow_id" placeholder="411628" />
+          </div>
+        </div>
+        <div class="row">
+          <div style="flex:1">
+            <label>user_country</label>
+            <input id="adcombo_user_country" placeholder="HU" />
+          </div>
+          <div style="flex:1">
+            <label>offer_name</label>
+            <input id="adcombo_offer_name" placeholder="Urosaf" />
+          </div>
+        </div>
+        <div class="row">
+          <div style="flex:1">
+            <label>category</label>
+            <select id="adcombo_category">
+              <option value="potency">potency</option>
+              <option value="prostate">prostate</option>
+              <option value="weight_loss">weight_loss</option>
+              <option value="diabets">diabets</option>
+              <option value="blood_pressure">blood_pressure</option>
+              <option value="joints">joints</option>
+            </select>
+          </div>
+        </div>
+        <div class="muted">Поля для adcombo.php. У файлі API заміняться константи OFFER_ID, FLOW_ID та приховані input.</div>
+      </div>
+      <hr />
+      <div id="m1Section">
           <h4>M1 параметри</h4>
           <div class="row">
             <div style="flex:1">
@@ -375,6 +413,7 @@
   toggleSection('lemonadSection', api === 'lemonad.php');
       toggleSection('terraleadsSection', api === 'terraleads_create_update.php');
       toggleSection('kmaSection', api === 'kma_create_update.php');
+      toggleSection('adcomboSection', api === 'adcombo.php');
       toggleSection('m1Section', api === 'm1.php');
       toggleSection('nutraleadsSection', api === 'nutraleads.php');
     }
@@ -456,6 +495,12 @@
       if (kmaON) kmaON.value = kma.offer_name || 'Power Pulse XXL';
       const kmaCat = document.getElementById('kma_category');
       if (kmaCat) kmaCat.value = kma.category || 'prostate';
+      const ac = (cfg.adcombo || {});
+      const acOfferId = document.getElementById('adcombo_offer_id'); if (acOfferId) acOfferId.value = ac.offer_id || '39968';
+      const acFlowId = document.getElementById('adcombo_flow_id'); if (acFlowId) acFlowId.value = ac.flow_id || '411628';
+      const acUC = document.getElementById('adcombo_user_country'); if (acUC) acUC.value = ac.user_country || 'HU';
+      const acON = document.getElementById('adcombo_offer_name'); if (acON) acON.value = ac.offer_name || 'Urosaf';
+      const acCat = document.getElementById('adcombo_category'); if (acCat) acCat.value = ac.category || 'prostate';
       const m1 = (cfg.m1 || {});
       const m1Pid = document.getElementById('m1_product_id'); if (m1Pid) m1Pid.value = m1.product_id || '2805';
       const m1UC = document.getElementById('m1_user_country'); if (m1UC) m1UC.value = m1.user_country || 'BG';
@@ -515,6 +560,13 @@
             user_country: (document.getElementById('kma_user_country')?.value) || 'BG',
             offer_name: (document.getElementById('kma_offer_name')?.value) || 'Power Pulse XXL',
             category: (document.getElementById('kma_category')?.value) || 'prostate'
+          },
+          adcombo: {
+            offer_id: (document.getElementById('adcombo_offer_id')?.value) || '39968',
+            flow_id: (document.getElementById('adcombo_flow_id')?.value) || '411628',
+            user_country: (document.getElementById('adcombo_user_country')?.value) || 'HU',
+            offer_name: (document.getElementById('adcombo_offer_name')?.value) || 'Urosaf',
+            category: (document.getElementById('adcombo_category')?.value) || 'prostate'
           },
           m1: {
             product_id: (document.getElementById('m1_product_id')?.value) || '2805',
@@ -593,6 +645,14 @@
           user_country: (document.getElementById('kma_user_country')?.value) || 'BG',
           offer_name: (document.getElementById('kma_offer_name')?.value) || 'Power Pulse XXL',
           category: (document.getElementById('kma_category')?.value) || 'prostate'
+        };
+      } else if ((els.apiFile.value || '').toLowerCase() === 'adcombo.php') {
+        body.adcombo = {
+          offer_id: (document.getElementById('adcombo_offer_id')?.value) || '39968',
+          flow_id: (document.getElementById('adcombo_flow_id')?.value) || '411628',
+          user_country: (document.getElementById('adcombo_user_country')?.value) || 'HU',
+          offer_name: (document.getElementById('adcombo_offer_name')?.value) || 'Urosaf',
+          category: (document.getElementById('adcombo_category')?.value) || 'prostate'
         };
       } else if ((els.apiFile.value || '').toLowerCase() === 'm1.php') {
         body.m1 = {

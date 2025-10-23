@@ -64,6 +64,10 @@ Hidden inputs: `campaign_id`, `sid5` (ставиться `{subid}`), `category`,
 - Підміняється `KMA_CHANNEL` у коді API.
 - Hidden inputs як у Terraleads.
 
+### Adcombo (нове)
+- У файлі API підміняються константи `OFFER_ID`, `FLOW_ID` згідно конфіга (API_KEY залишається незмінним).
+- Hidden inputs: `user_country`, `offer_name`, `category`, `_sub_id_2`, `_subid`.
+
 ### M1 (нове)
 - У файлі API підміняється константа `M1_PRODUCT_ID` на значення з UI/конфіга.
 - Приховані інпути додаються автоматично: `user_country`, `offer_name`, `category`, `_sub_id_2`, `_subid`.

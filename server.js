@@ -71,6 +71,14 @@ const defaultConfig = {
     offer_name: 'Power Pulse XXL',
     category: 'prostate'
   },
+  // Поля за замовчуванням для adcombo.php
+  adcombo: {
+    offer_id: '39968',
+    flow_id: '411628',
+    user_country: 'HU',
+    offer_name: 'Urosaf',
+    category: 'prostate'
+  },
   // Поля за замовчуванням для m1.php
   m1: {
     product_id: '2805',
@@ -271,6 +279,25 @@ function updateKmaChannel(filePath, opts) {
   }
 }
 
+// Оновлення констант у скопійованому adcombo.php
+function updateAdcomboConstants(filePath, opts) {
+  if (!fs.existsSync(filePath)) return;
+  try {
+    let content = fs.readFileSync(filePath, 'utf8');
+    const offerId = (opts && opts.offer_id) ? String(opts.offer_id) : null;
+    const flowId = (opts && opts.flow_id) ? String(opts.flow_id) : null;
+    if (offerId) {
+      content = content.replace(/const\s+OFFER_ID\s*=\s*\d+\s*;/, `const OFFER_ID = ${offerId};`);
+    }
+    if (flowId) {
+      content = content.replace(/const\s+FLOW_ID\s*=\s*\d+\s*;/, `const FLOW_ID = ${flowId};`);
+    }
+    fs.writeFileSync(filePath, content, 'utf8');
+  } catch (_) {
+    // ігноруємо помилки окремих файлів
+  }
+}
+
 // Оновлення product_id у скопійованому m1.php (константа M1_PRODUCT_ID)
 function updateM1ProductId(filePath, opts) {
   if (!fs.existsSync(filePath)) return;
@@ -418,6 +445,11 @@ function applyApiToSite({ siteDir, sourcePath, destFileName, cfg }) {
   if (path.basename(sourcePath).toLowerCase() === 'kma_create_update.php') {
     const kmaOpts = (cfg && cfg.kma) ? cfg.kma : (defaultConfig.kma || {});
     updateKmaChannel(destPath, kmaOpts);
+  }
+  // Якщо adcombo.php — оновлюємо константи API_KEY, OFFER_ID, FLOW_ID згідно конфіга
+  if (path.basename(sourcePath).toLowerCase() === 'adcombo.php') {
+    const adcomboOpts = (cfg && cfg.adcombo) ? cfg.adcombo : (defaultConfig.adcombo || {});
+    updateAdcomboConstants(destPath, adcomboOpts);
   }
   // Якщо m1.php — оновлюємо M1_PRODUCT_ID згідно конфіга
   if (path.basename(sourcePath).toLowerCase() === 'm1.php') {
@@ -605,6 +637,17 @@ app.post('/api/replace', (req, res) => {
           { name: 'offer_name', value: km.offer_name || 'Power Pulse XXL' }
         ];
         cfgForSite = { ...effectiveCfg, kma: km, hiddenInputs: kmaHidden };
+      } else if (apiBase === 'adcombo.php') {
+        // Спеціальна логіка для Adcombo: приховані інпути та конфіг
+        const ac = { ...(cfg.adcombo || {}), ...((req.body || {}).adcombo || {}) };
+        const adcomboHidden = [
+          { name: 'user_country', value: ac.user_country || 'HU' },
+          { name: 'offer_name', value: ac.offer_name || 'Urosaf' },
+          { name: 'category', value: ac.category || 'prostate' },
+          { name: '_sub_id_2', value: '{sub_id_2}' },
+          { name: '_subid', value: '{subid}' }
+        ];
+        cfgForSite = { ...effectiveCfg, adcombo: ac, hiddenInputs: adcomboHidden };
       } else if (apiBase === 'm1.php') {
         // Спеціальна логіка для M1: підміна M1_PRODUCT_ID та приховані інпути як у Terraleads
         const m1 = { ...(cfg.m1 || {}), ...((req.body || {}).m1 || {}) };
