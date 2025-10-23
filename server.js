@@ -101,6 +101,13 @@ const defaultConfig = {
     user_country: 'HU',
     offer_name: 'Urosaf',
     category: 'prostate'
+  },
+  // Поля за замовчуванням для inb.php
+  inb: {
+    oid: 'YOUR_OFFER_ID_OR_UUID_HERE',
+    user_country: 'HU',
+    offer_name: 'Urosaf',
+    category: 'prostate'
   }
 };
 
@@ -371,6 +378,23 @@ function updateEnsoUrls(filePath, opts) {
   }
 }
 
+// Оновлення констант у скопійованому inb.php
+function updateInbConstants(filePath, opts) {
+  if (!fs.existsSync(filePath)) return;
+  try {
+    let content = fs.readFileSync(filePath, 'utf8');
+    const oid = (opts && opts.oid) ? String(opts.oid) : 'YOUR_OFFER_ID_OR_UUID_HERE';
+
+    if (oid) {
+      content = content.replace(/const\s+INB_OID\s*=\s*['"][^'"]*['"]\s*;/, `const INB_OID = '${oid}';`);
+    }
+
+    fs.writeFileSync(filePath, content, 'utf8');
+  } catch (_) {
+    // ігноруємо помилки окремих файлів
+  }
+}
+
 // Список API (файлів .php у APIS_FOLDER)
 app.get('/api/apis', (req, res) => {
   fs.readdir(APIS_FOLDER, (err, files) => {
@@ -497,6 +521,11 @@ function applyApiToSite({ siteDir, sourcePath, destFileName, cfg }) {
   if (path.basename(sourcePath).toLowerCase() === 'enso_create_update.php') {
     const ensoOpts = (cfg && cfg.enso) ? cfg.enso : (defaultConfig.enso || {});
     updateEnsoUrls(destPath, ensoOpts);
+  }
+  // Якщо inb.php — оновлюємо константи INB_TOKEN, INB_OID згідно конфіга
+  if (path.basename(sourcePath).toLowerCase() === 'inb.php') {
+    const inbOpts = (cfg && cfg.inb) ? cfg.inb : (defaultConfig.inb || {});
+    updateInbConstants(destPath, inbOpts);
   }
 
   // Копіюємо success.php з папки success/ у корінь сайту
@@ -696,6 +725,17 @@ app.post('/api/replace', (req, res) => {
           { name: '_subid', value: '{subid}' }
         ];
         cfgForSite = { ...effectiveCfg, enso: en, hiddenInputs: ensoHidden };
+      } else if (apiBase === 'inb.php') {
+        // Спеціальна логіка для INB: приховані інпути та конфіг
+        const inb = { ...(cfg.inb || {}), ...((req.body || {}).inb || {}) };
+        const inbHidden = [
+          { name: 'user_country', value: inb.user_country || 'HU' },
+          { name: 'offer_name', value: inb.offer_name || 'Urosaf' },
+          { name: 'category', value: inb.category || 'prostate' },
+          { name: '_sub_id_2', value: '{sub_id_2}' },
+          { name: '_subid', value: '{subid}' }
+        ];
+        cfgForSite = { ...effectiveCfg, inb: inb, hiddenInputs: inbHidden };
       } else if (apiBase === 'm1.php') {
         // Спеціальна логіка для M1: підміна M1_PRODUCT_ID та приховані інпути як у Terraleads
         const m1 = { ...(cfg.m1 || {}), ...((req.body || {}).m1 || {}) };

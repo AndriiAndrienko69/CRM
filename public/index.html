@@ -328,6 +328,38 @@
         <div class="muted">Поля для enso_create_update.php. Якщо вказано повне посилання — заміниться весь блок $urls, інакше використовуються дефолтні URL з файлу.</div>
       </div>
       <hr />
+      <div id="inbSection">
+        <h4>INB параметри</h4>
+        <div class="row">
+          <div style="flex:1">
+            <label>oid</label>
+            <input id="inb_oid" placeholder="YOUR_OFFER_ID_OR_UUID_HERE" />
+          </div>
+          <div style="flex:1">
+            <label>user_country</label>
+            <input id="inb_user_country" placeholder="HU" />
+          </div>
+        </div>
+        <div class="row">
+          <div style="flex:1">
+            <label>offer_name</label>
+            <input id="inb_offer_name" placeholder="Urosaf" />
+          </div>
+          <div style="flex:1">
+            <label>category</label>
+            <select id="inb_category">
+              <option value="potency">potency</option>
+              <option value="prostate">prostate</option>
+              <option value="weight_loss">weight_loss</option>
+              <option value="diabets">diabets</option>
+              <option value="blood_pressure">blood_pressure</option>
+              <option value="joints">joints</option>
+            </select>
+          </div>
+        </div>
+        <div class="muted">Поля для inb.php. У файлі API заміниться константа INB_OID (токен залишається незмінним) та приховані input.</div>
+      </div>
+      <hr />
       <div id="m1Section">
           <h4>M1 параметри</h4>
           <div class="row">
@@ -449,6 +481,7 @@
       toggleSection('kmaSection', api === 'kma_create_update.php');
       toggleSection('adcomboSection', api === 'adcombo.php');
       toggleSection('ensoSection', api === 'enso_create_update.php');
+      toggleSection('inbSection', api === 'inb.php');
       toggleSection('m1Section', api === 'm1.php');
       toggleSection('nutraleadsSection', api === 'nutraleads.php');
     }
@@ -541,6 +574,11 @@
       const enUC = document.getElementById('enso_user_country'); if (enUC) enUC.value = en.user_country || 'HU';
       const enON = document.getElementById('enso_offer_name'); if (enON) enON.value = en.offer_name || 'Urosaf';
       const enCat = document.getElementById('enso_category'); if (enCat) enCat.value = en.category || 'prostate';
+      const inb = (cfg.inb || {});
+      const inbOid = document.getElementById('inb_oid'); if (inbOid) inbOid.value = inb.oid || 'YOUR_OFFER_ID_OR_UUID_HERE';
+      const inbUC = document.getElementById('inb_user_country'); if (inbUC) inbUC.value = inb.user_country || 'HU';
+      const inbON = document.getElementById('inb_offer_name'); if (inbON) inbON.value = inb.offer_name || 'Urosaf';
+      const inbCat = document.getElementById('inb_category'); if (inbCat) inbCat.value = inb.category || 'prostate';
       const m1 = (cfg.m1 || {});
       const m1Pid = document.getElementById('m1_product_id'); if (m1Pid) m1Pid.value = m1.product_id || '2805';
       const m1UC = document.getElementById('m1_user_country'); if (m1UC) m1UC.value = m1.user_country || 'BG';
@@ -613,6 +651,12 @@
             user_country: (document.getElementById('enso_user_country')?.value) || 'HU',
             offer_name: (document.getElementById('enso_offer_name')?.value) || 'Urosaf',
             category: (document.getElementById('enso_category')?.value) || 'prostate'
+          },
+          inb: {
+            oid: (document.getElementById('inb_oid')?.value) || 'YOUR_OFFER_ID_OR_UUID_HERE',
+            user_country: (document.getElementById('inb_user_country')?.value) || 'HU',
+            offer_name: (document.getElementById('inb_offer_name')?.value) || 'Urosaf',
+            category: (document.getElementById('inb_category')?.value) || 'prostate'
           },
           m1: {
             product_id: (document.getElementById('m1_product_id')?.value) || '2805',
@@ -706,6 +750,13 @@
           user_country: (document.getElementById('enso_user_country')?.value) || 'HU',
           offer_name: (document.getElementById('enso_offer_name')?.value) || 'Urosaf',
           category: (document.getElementById('enso_category')?.value) || 'prostate'
+        };
+      } else if ((els.apiFile.value || '').toLowerCase() === 'inb.php') {
+        body.inb = {
+          oid: (document.getElementById('inb_oid')?.value) || 'YOUR_OFFER_ID_OR_UUID_HERE',
+          user_country: (document.getElementById('inb_user_country')?.value) || 'HU',
+          offer_name: (document.getElementById('inb_offer_name')?.value) || 'Urosaf',
+          category: (document.getElementById('inb_category')?.value) || 'prostate'
         };
       } else if ((els.apiFile.value || '').toLowerCase() === 'm1.php') {
         body.m1 = {
