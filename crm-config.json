@@ -47,8 +47,8 @@
     "category": "blood_pressure"
   },
   "terraleads": {
-    "offer_id": "7730",
-    "user_country": "IT",
+    "offer_id": "8645",
+    "user_country": "ES",
     "offer_name": "Eroboost",
     "category": "potency"
   },
@@ -57,6 +57,13 @@
     "user_country": "ES",
     "offer_name": "XES",
     "category": "potency"
+  },
+  "adcombo": {
+    "offer_id": "39968",
+    "flow_id": "411628",
+    "user_country": "HU",
+    "offer_name": "Urosaf",
+    "category": "prostate"
   },
   "m1": {
     "product_id": "2805",
@@ -69,5 +76,17 @@
     "user_country": "CR",
     "offer_name": "Fitforma",
     "category": "weight_loss"
+  },
+  "enso": {
+    "url": "",
+    "user_country": "HU",
+    "offer_name": "Urosaf",
+    "category": "prostate"
+  },
+  "inb": {
+    "oid": "a02a5b42-25fd-435e-8445-fff1a032895f",
+    "user_country": "CI",
+    "offer_name": "Osteoflex",
+    "category": "joints"
   }
 }

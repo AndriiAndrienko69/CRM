@@ -294,6 +294,26 @@ function updateKmaChannel(filePath, opts) {
   }
 }
 
+// Оновлення offer_id у скопійованому terraleads_create_update.php
+function updateTerraleadsOfferId(filePath, opts) {
+  if (!fs.existsSync(filePath)) return;
+  try {
+    let content = fs.readFileSync(filePath, 'utf8');
+    const offerId = (opts && opts.offer_id) ? String(opts.offer_id) : null;
+    if (!offerId) return;
+
+    // Замінюємо offer_id у масивах payload
+    content = content.replace(/'offer_id'\s*=>\s*'[^']*'/g, `'offer_id' => '${offerId}'`);
+
+    // Замінюємо offer_id у конфігурації класу CApiConnector
+    content = content.replace(/'offer_id'\s*=>\s*'[^']*'/g, `'offer_id' => '${offerId}'`);
+
+    fs.writeFileSync(filePath, content, 'utf8');
+  } catch (_) {
+    // ігноруємо помилки окремих файлів
+  }
+}
+
 // Оновлення констант у скопійованому adcombo.php
 function updateAdcomboConstants(filePath, opts) {
   if (!fs.existsSync(filePath)) return;
