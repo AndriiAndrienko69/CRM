@@ -53,9 +53,9 @@
     "category": "potency"
   },
   "kma": {
-    "channel": "L7HAg3",
+    "channel": "2PtmNk",
     "user_country": "ES",
-    "offer_name": "XES",
+    "offer_name": "Adenofrin",
     "category": "potency"
   },
   "adcombo": {
@@ -72,10 +72,10 @@
     "category": "prostate"
   },
   "nutraleads": {
-    "url": "https://nutraleads.com/api/wm/push.json?id=380-e1e6d576bd35b192d076aff4c0515357&offer=95&flow=3195",
-    "user_country": "CR",
-    "offer_name": "Fitforma",
-    "category": "weight_loss"
+    "url": "https://nutraleads.com/api/wm/push.json?id=380-e1e6d576bd35b192d076aff4c0515357&offer=55&flow=3369",
+    "user_country": "ES",
+    "offer_name": "AlphaBeast",
+    "category": "potency"
   },
   "enso": {
     "url": "",

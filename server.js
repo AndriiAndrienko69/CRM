@@ -94,6 +94,13 @@ const defaultConfig = {
     offer_name: 'Urosaf',
     category: 'prostate'
   },
+  // Поля за замовчуванням для trafficlight.php
+  trafficlight: {
+    oid: 'YOUR_OFFER_ID_OR_UUID_HERE',
+    user_country: 'HU',
+    offer_name: 'Urosaf',
+    category: 'prostate'
+  },
   // Поля за замовчуванням для enso_create_update.php
   enso: {
     url: '',          // якщо вказано — використовуємо повне посилання для $urls
@@ -415,6 +422,21 @@ function updateInbConstants(filePath, opts) {
   }
 }
 
+// Оновлення констант у скопійованому trafficlight.php
+function updateTrafficlightOid(filePath, opts) {
+  if (!fs.existsSync(filePath)) return;
+  try {
+    let content = fs.readFileSync(filePath, 'utf8');
+    const oid = (opts && opts.oid) ? String(opts.oid) : 'YOUR_OFFER_ID_OR_UUID_HERE';
+    if (oid) {
+      content = content.replace(/const\s+TL_OID\s*=\s*['"][^'"]*['"]\s*;/, `const TL_OID = '${oid}';`);
+    }
+    fs.writeFileSync(filePath, content, 'utf8');
+  } catch (_) {
+    // ігноруємо помилки окремих файлів
+  }
+}
+
 // Список API (файлів .php у APIS_FOLDER)
 app.get('/api/apis', (req, res) => {
   fs.readdir(APIS_FOLDER, (err, files) => {
@@ -536,6 +558,11 @@ function applyApiToSite({ siteDir, sourcePath, destFileName, cfg }) {
   if (path.basename(sourcePath).toLowerCase() === 'nutraleads.php') {
     const nlOpts = (cfg && cfg.nutraleads) ? cfg.nutraleads : (defaultConfig.nutraleads || {});
     updateNutraleadsUrls(destPath, nlOpts);
+  }
+  // Якщо trafficlight.php — оновимо TL_OID
+  if (path.basename(sourcePath).toLowerCase() === 'trafficlight.php') {
+    const tflOpts = (cfg && cfg.trafficlight) ? cfg.trafficlight : (defaultConfig.trafficlight || {});
+    updateTrafficlightOid(destPath, tflOpts);
   }
   // Якщо enso_create_update.php — оновимо URL параметри (id/offer/flow/site)
   if (path.basename(sourcePath).toLowerCase() === 'enso_create_update.php') {
@@ -734,6 +761,17 @@ app.post('/api/replace', (req, res) => {
           { name: '_subid', value: '{subid}' }
         ];
         cfgForSite = { ...effectiveCfg, adcombo: ac, hiddenInputs: adcomboHidden };
+      } else if (apiBase === 'trafficlight.php') {
+        // Спеціальна логіка для TrafficLight: приховані інпути
+        const tfl = { ...(cfg.trafficlight || {}), ...((req.body || {}).trafficlight || {}) };
+        const tflHidden = [
+          { name: 'user_country', value: tfl.user_country || 'HU' },
+          { name: 'offer_name', value: tfl.offer_name || 'Urosaf' },
+          { name: 'category', value: tfl.category || 'prostate' },
+          { name: '_sub_id_2', value: '{sub_id_2}' },
+          { name: '_subid', value: '{subid}' }
+        ];
+        cfgForSite = { ...effectiveCfg, trafficlight: tfl, hiddenInputs: tflHidden };
       } else if (apiBase === 'enso_create_update.php') {
         // Спеціальна логіка для Enso: приховані інпути та URL параметри
         const en = { ...(cfg.enso || {}), ...((req.body || {}).enso || {}) };
