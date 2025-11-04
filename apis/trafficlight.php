@@ -14,7 +14,7 @@ error_reporting(0);
 // ================= CONFIG =================
 const TL_API_URL  = 'http://api.cpa.tl/api/lead/send';
 const TL_TOKEN    = 'JDgUEeiwLse2on8FFfu7LoKzYLnBvpNoliUwjkDAc9vvwhhk3hZI5vaQB3Sr'; 
-const TL_OID      = 'YOUR_OFFER_ID_OR_UUID_HERE'; // <-- встав Offer ID
+const offer_id = 17181; // <-- встав Offer ID
 
 const SUCCESS_PAGE = 'success.php';
 
@@ -94,7 +94,7 @@ if ($mode === 'update') {
     // 2) оновлення в TL (JSON) — додаємо обов'язкові поля
     $args = $lead['data'];
     $args['key']   = TL_TOKEN;
-    $args['oid']   = TL_OID;
+    $args['offer_id']   = offer_id;
     $args['name']  = $new_name;
     $args['phone'] = $new_phone;
 
@@ -176,7 +176,7 @@ $ok_receive = ($httpCode2 === 200 && is_array($j) && !empty($j['ok']));
 
 $args = [
     'key'    => TL_TOKEN,
-    'oid'    => TL_OID,
+    'offer_id'    => offer_id,
     'id'     => (string) round(microtime(true) * 1000), // унікальний ID
     'phone'  => $phone,
     'name'   => $name !== '' ? $name : null,
