@@ -91,6 +91,13 @@ Hidden inputs: `campaign_id`, `sid5` (ставиться `{subid}`), `category`,
 - Під час застосування бекенд перезаписує весь блок `$urls = [ ... ];` одним рядком із цим посиланням.
 - Hidden inputs: `user_country`, `offer_name`, `category`, `_sub_id_2`, `_subid`.
 
+### CashFactories (нове)
+- Працює ідентично до Nutraleads/Enso: використовується повний URL для `$urls`.
+- У UI є поле “Повне посилання (опціонально)”, куди вставляється готовий рядок, наприклад:
+  `https://cashfactories.com/api/wm/push.json?id=XXX&offer=YYY&flow=ZZZ`
+- Під час застосування бекенд перезаписує весь блок `$urls = [ ... ];` одним рядком із цим посиланням.
+- Hidden inputs: `user_country`, `offer_name`, `category`, `_sub_id_2`, `_subid`.
+
 ### TrafficLight (нове)
 - У файлі API підміняється константа `TL_OID` на значення з UI/конфіга (токен `TL_TOKEN` залишається незмінним).
 - Hidden inputs: `user_country`, `offer_name`, `category`, `_sub_id_2`, `_subid`.

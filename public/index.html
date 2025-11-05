@@ -457,6 +457,40 @@
           </div>
           <div class="muted">Поля для nutraleads.php. Якщо вказано повний URL — весь масив $urls буде замінено одним рядком; також додадуться приховані інпути у формах.</div>
         </div>
+        <hr />
+        <div id="cashfactoriesSection">
+          <h4>CashFactories параметри</h4>
+          <div class="row">
+            <div style="flex:1">
+              <label>$urls</label>
+              <input id="cf_url" placeholder="https://cashfactories.com/api/wm/push.json?id=XXX&offer=YYY&flow=ZZZ" />
+            </div>
+          </div>
+          <div class="row">
+            <div style="flex:1">
+              <label>user_country</label>
+              <input id="cf_user_country" placeholder="HU" />
+            </div>
+          </div>
+          <div class="row">
+            <div style="flex:1">
+              <label>offer_name</label>
+              <input id="cf_offer_name" placeholder="Urosaf" />
+            </div>
+            <div style="flex:1">
+              <label>category</label>
+              <select id="cf_category">
+                <option value="potency">potency</option>
+                <option value="prostate">prostate</option>
+                <option value="weight_loss">weight_loss</option>
+                <option value="diabets">diabets</option>
+                <option value="blood_pressure">blood_pressure</option>
+                <option value="joints">joints</option>
+              </select>
+            </div>
+          </div>
+          <div class="muted">Поля для cashfactories.php. Якщо вказано повний URL — весь масив $urls буде замінено одним рядком; також додадуться приховані інпути у формах.</div>
+        </div>
         
       <div class="footer">
         <button id="saveConfig">Зберегти конфіг</button>
@@ -501,6 +535,12 @@
       if (!sec) return;
       sec.style.display = show ? '' : 'none';
       sec.querySelectorAll('input, select, textarea, button').forEach(el => el.disabled = !show);
+      // Також ховаємо/показуємо найближчий попередній <hr>, щоб не дублювались лінії
+      let prev = sec.previousElementSibling;
+      while (prev && prev.tagName === 'DIV' && prev.id === '') prev = prev.previousElementSibling; // пропускаємо безіменні div-и
+      if (prev && prev.tagName === 'HR') {
+        prev.style.display = show ? '' : 'none';
+      }
     }
 
     function updateParamSections() {
@@ -517,6 +557,7 @@
       toggleSection('inbSection', api === 'inb.php');
       toggleSection('m1Section', api === 'm1.php');
       toggleSection('nutraleadsSection', api === 'nutraleads.php');
+      toggleSection('cashfactoriesSection', api === 'cashfactories.php');
     }
 
     async function loadApis() {
@@ -628,6 +669,11 @@
       const nlUC = document.getElementById('nl_user_country'); if (nlUC) nlUC.value = nl.user_country || 'HU';
       const nlON = document.getElementById('nl_offer_name'); if (nlON) nlON.value = nl.offer_name || 'Urosaf';
       const nlCat = document.getElementById('nl_category'); if (nlCat) nlCat.value = nl.category || 'prostate';
+      const cf = (cfg.cashfactories || {});
+      const cfUrl = document.getElementById('cf_url'); if (cfUrl) cfUrl.value = cf.url || '';
+      const cfUC = document.getElementById('cf_user_country'); if (cfUC) cfUC.value = cf.user_country || 'HU';
+      const cfON = document.getElementById('cf_offer_name'); if (cfON) cfON.value = cf.offer_name || 'Urosaf';
+      const cfCat = document.getElementById('cf_category'); if (cfCat) cfCat.value = cf.category || 'prostate';
     }
 
     async function saveConfig() {
@@ -713,6 +759,12 @@
             user_country: (document.getElementById('nl_user_country')?.value) || 'HU',
             offer_name: (document.getElementById('nl_offer_name')?.value) || 'Urosaf',
             category: (document.getElementById('nl_category')?.value) || 'prostate'
+          },
+          cashfactories: {
+            url: (document.getElementById('cf_url')?.value) || '',
+            user_country: (document.getElementById('cf_user_country')?.value) || 'HU',
+            offer_name: (document.getElementById('cf_offer_name')?.value) || 'Urosaf',
+            category: (document.getElementById('cf_category')?.value) || 'prostate'
           }
         };
         const res = await fetch('/api/config', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
@@ -822,6 +874,13 @@
           user_country: (document.getElementById('nl_user_country')?.value) || 'HU',
           offer_name: (document.getElementById('nl_offer_name')?.value) || 'Urosaf',
           category: (document.getElementById('nl_category')?.value) || 'prostate'
+        };
+      } else if ((els.apiFile.value || '').toLowerCase() === 'cashfactories.php') {
+        body.cashfactories = {
+          url: (document.getElementById('cf_url')?.value) || '',
+          user_country: (document.getElementById('cf_user_country')?.value) || 'HU',
+          offer_name: (document.getElementById('cf_offer_name')?.value) || 'Urosaf',
+          category: (document.getElementById('cf_category')?.value) || 'prostate'
         };
       }
       if (!toAll) body.sites = selected;

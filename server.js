@@ -94,6 +94,13 @@ const defaultConfig = {
     offer_name: 'Urosaf',
     category: 'prostate'
   },
+  // Поля за замовчуванням для cashfactories.php
+  cashfactories: {
+    url: '',
+    user_country: 'HU',
+    offer_name: 'Urosaf',
+    category: 'prostate'
+  },
   // Поля за замовчуванням для trafficlight.php
   trafficlight: {
     oid: 'YOUR_OFFER_ID_OR_UUID_HERE',
@@ -405,6 +412,30 @@ function updateEnsoUrls(filePath, opts) {
   }
 }
 
+// Оновлення URL у скопійованому cashfactories.php: як у Nutraleads/Enso — перезаписуємо увесь масив $urls
+function updateCashfactoriesUrls(filePath, opts) {
+  if (!fs.existsSync(filePath)) return;
+  try {
+    let content = fs.readFileSync(filePath, 'utf8');
+    const fullUrl = (opts && typeof opts.url === 'string' && opts.url.trim().length) ? opts.url.trim() : null;
+
+    if (fullUrl) {
+      const safeUrl = fullUrl.replace(/"/g, '\\"');
+      const urlsBlockRe = /\$urls\s*=\s*\[[\s\S]*?\];/m;
+      if (urlsBlockRe.test(content)) {
+        content = content.replace(urlsBlockRe, `$urls = [\n    "${safeUrl}",\n];`);
+      } else {
+        // fallback: якщо не знайшли блок — прибираємо плейсхолдери
+        content = content.replace(/REPLACE_ID/g, '').replace(/REPLACE_OFFER/g, '').replace(/REPLACE_FLOW/g, '');
+      }
+    }
+
+    fs.writeFileSync(filePath, content, 'utf8');
+  } catch (_) {
+    // ігноруємо помилки окремих файлів
+  }
+}
+
 // Оновлення констант у скопійованому inb.php
 function updateInbConstants(filePath, opts) {
   if (!fs.existsSync(filePath)) return;
@@ -558,6 +589,11 @@ function applyApiToSite({ siteDir, sourcePath, destFileName, cfg }) {
   if (path.basename(sourcePath).toLowerCase() === 'nutraleads.php') {
     const nlOpts = (cfg && cfg.nutraleads) ? cfg.nutraleads : (defaultConfig.nutraleads || {});
     updateNutraleadsUrls(destPath, nlOpts);
+  }
+  // Якщо cashfactories.php — оновимо $urls за повним URL
+  if (path.basename(sourcePath).toLowerCase() === 'cashfactories.php') {
+    const cfOpts = (cfg && cfg.cashfactories) ? cfg.cashfactories : (defaultConfig.cashfactories || {});
+    updateCashfactoriesUrls(destPath, cfOpts);
   }
   // Якщо trafficlight.php — оновимо TL_OID
   if (path.basename(sourcePath).toLowerCase() === 'trafficlight.php') {
@@ -816,6 +852,17 @@ app.post('/api/replace', (req, res) => {
           { name: '_subid', value: '{subid}' }
         ];
         cfgForSite = { ...effectiveCfg, nutraleads: nl, hiddenInputs: nutraleadsHidden };
+      } else if (apiBase === 'cashfactories.php') {
+        // Спеціальна логіка для CashFactories: як у Nutraleads — повний URL у $urls та типові приховані інпути
+        const cf = { ...(cfg.cashfactories || {}), ...((req.body || {}).cashfactories || {}) };
+        const cfHidden = [
+          { name: 'user_country', value: cf.user_country || 'HU' },
+          { name: 'offer_name', value: cf.offer_name || 'Urosaf' },
+          { name: 'category', value: cf.category || 'prostate' },
+          { name: '_sub_id_2', value: '{sub_id_2}' },
+          { name: '_subid', value: '{subid}' }
+        ];
+        cfgForSite = { ...effectiveCfg, cashfactories: cf, hiddenInputs: cfHidden };
       }
 
       applyApiToSite({ siteDir, sourcePath, destFileName: 'api.php', cfg: cfgForSite });
