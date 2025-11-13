@@ -355,6 +355,40 @@
         <div class="muted">Поля для adcombo.php. У файлі API заміняться константи OFFER_ID, FLOW_ID та приховані input.</div>
       </div>
       <hr />
+      <div id="alphateamSection">
+        <h4>AlphaTeam параметри</h4>
+        <div class="row">
+          <div style="flex:1">
+            <label>flow_id</label>
+            <input id="at_flow_id" placeholder="a-1339552990" />
+          </div>
+        </div>
+        <div class="row">
+          <div style="flex:1">
+            <label>user_country</label>
+            <input id="at_user_country" placeholder="HU" />
+          </div>
+          <div style="flex:1">
+            <label>offer_name</label>
+            <input id="at_offer_name" placeholder="Urosaf" />
+          </div>
+        </div>
+        <div class="row">
+          <div style="flex:1">
+            <label>category</label>
+            <select id="at_category">
+              <option value="potency">potency</option>
+              <option value="prostate">prostate</option>
+              <option value="weight_loss">weight_loss</option>
+              <option value="diabets">diabets</option>
+              <option value="blood_pressure">blood_pressure</option>
+              <option value="joints">joints</option>
+            </select>
+          </div>
+        </div>
+        <div class="muted">Поля для alphateam.php. У файлі API заміниться константа FLOW_ID; у форми додадуться приховані інпути.</div>
+      </div>
+      <hr />
       <div id="ensoSection">
         <h4>Enso параметри</h4>
         <div class="row">
@@ -613,6 +647,7 @@
       toggleSection('terraleadsSection', api === 'terraleads_create_update.php');
       toggleSection('kmaSection', api === 'kma_create_update.php');
       toggleSection('adcomboSection', api === 'adcombo.php');
+    toggleSection('alphateamSection', api === 'alphateam.php');
   toggleSection('ensoSection', api === 'enso_create_update.php');
   toggleSection('trafficlightSection', api === 'trafficlight.php');
       toggleSection('inbSection', api === 'inb.php');
@@ -704,6 +739,11 @@
       const acUC = document.getElementById('adcombo_user_country'); if (acUC) acUC.value = ac.user_country || 'HU';
       const acON = document.getElementById('adcombo_offer_name'); if (acON) acON.value = ac.offer_name || 'Urosaf';
       const acCat = document.getElementById('adcombo_category'); if (acCat) acCat.value = ac.category || 'prostate';
+  const at = (cfg.alphateam || {});
+  const atFlow = document.getElementById('at_flow_id'); if (atFlow) atFlow.value = at.flow_id || 'a-1339552990';
+  const atUC = document.getElementById('at_user_country'); if (atUC) atUC.value = at.user_country || 'HU';
+  const atON = document.getElementById('at_offer_name'); if (atON) atON.value = at.offer_name || 'Urosaf';
+  const atCat = document.getElementById('at_category'); if (atCat) atCat.value = at.category || 'prostate';
       const en = (cfg.enso || {});
       const enUrl = document.getElementById('enso_url'); if (enUrl) enUrl.value = en.url || '';
       const enUC = document.getElementById('enso_user_country'); if (enUC) enUC.value = en.user_country || 'HU';
@@ -790,6 +830,12 @@
             user_country: (document.getElementById('adcombo_user_country')?.value) || 'HU',
             offer_name: (document.getElementById('adcombo_offer_name')?.value) || 'Urosaf',
             category: (document.getElementById('adcombo_category')?.value) || 'prostate'
+          },
+          alphateam: {
+            flow_id: (document.getElementById('at_flow_id')?.value) || 'a-1339552990',
+            user_country: (document.getElementById('at_user_country')?.value) || 'HU',
+            offer_name: (document.getElementById('at_offer_name')?.value) || 'Urosaf',
+            category: (document.getElementById('at_category')?.value) || 'prostate'
           },
           enso: {
             url: (document.getElementById('enso_url')?.value) || '',
@@ -900,6 +946,13 @@
           user_country: (document.getElementById('adcombo_user_country')?.value) || 'HU',
           offer_name: (document.getElementById('adcombo_offer_name')?.value) || 'Urosaf',
           category: (document.getElementById('adcombo_category')?.value) || 'prostate'
+        };
+      } else if ((els.apiFile.value || '').toLowerCase() === 'alphateam.php') {
+        body.alphateam = {
+          flow_id: (document.getElementById('at_flow_id')?.value) || 'a-1339552990',
+          user_country: (document.getElementById('at_user_country')?.value) || 'HU',
+          offer_name: (document.getElementById('at_offer_name')?.value) || 'Urosaf',
+          category: (document.getElementById('at_category')?.value) || 'prostate'
         };
       } else if ((els.apiFile.value || '').toLowerCase() === 'enso_create_update.php') {
         body.enso = {

@@ -19,11 +19,11 @@
     }
   ],
   "leadbit": {
-    "category": "blood_pressure",
-    "offer_name": "Cardiolis",
-    "country_code": "BG",
-    "user_country": "BG",
-    "flow_hash": "IrlS"
+    "category": "joints",
+    "offer_name": "Hondrofrost",
+    "country_code": "IT",
+    "user_country": "IT",
+    "flow_hash": "t2lS"
   },
   "everad": {
     "offer_name": "Urosaf",
@@ -40,11 +40,11 @@
     "country_code": "RO"
   },
   "lemonad": {
-    "offer_id": "8deae987-37c7-423a-b2ef-6caae462645e",
-    "cost": 24900,
-    "user_country": "CI",
-    "offer_name": "CardioBox",
-    "category": "blood_pressure"
+    "offer_id": "98581289-08bf-4e9c-aa2d-bad6c8a6d099",
+    "cost": 2490,
+    "user_country": "IN",
+    "offer_name": "Proman",
+    "category": "prostate"
   },
   "terraleads": {
     "offer_id": "8645",
@@ -53,9 +53,9 @@
     "category": "potency"
   },
   "kma": {
-    "channel": "2PtmNk",
+    "channel": "L7HAg3",
     "user_country": "ES",
-    "offer_name": "Adenofrin",
+    "offer_name": "XES",
     "category": "potency"
   },
   "adcombo": {
@@ -66,10 +66,10 @@
     "category": "prostate"
   },
   "m1": {
-    "product_id": "2805",
-    "user_country": "BG",
-    "offer_name": "Power Pulse XXL",
-    "category": "prostate"
+    "product_id": "6174",
+    "user_country": "GR",
+    "offer_name": "Flexosamine",
+    "category": "joints"
   },
   "nutraleads": {
     "url": "https://nutraleads.com/api/wm/push.json?id=380-e1e6d576bd35b192d076aff4c0515357&offer=55&flow=3369",
@@ -77,11 +77,23 @@
     "offer_name": "AlphaBeast",
     "category": "potency"
   },
+  "cashfactories": {
+    "url": "https://cashfactories.com/api/wm/push.json?id=3157-4b8859f7823b1159bf14a6b6ae830339&offer=2672&flow=25304",
+    "user_country": "GR",
+    "offer_name": "EnduroMax",
+    "category": "potency"
+  },
+  "trafficlight": {
+    "oid": "12269",
+    "user_country": "ES",
+    "offer_name": "Erexol",
+    "category": "potency"
+  },
   "enso": {
-    "url": "",
-    "user_country": "HU",
-    "offer_name": "Urosaf",
-    "category": "prostate"
+    "url": "https://ensotraffic.tech/api/wm/push.json?id=564-6efc230c88abdd166ca02a99634e1bc0&offer=413&flow=912",
+    "user_country": "EE",
+    "offer_name": "Libidovital",
+    "category": "potency"
   },
   "inb": {
     "oid": "a02a5b42-25fd-435e-8445-fff1a032895f",

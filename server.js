@@ -79,6 +79,13 @@ const defaultConfig = {
     offer_name: 'Urosaf',
     category: 'prostate'
   },
+  // Поля за замовчуванням для alphateam.php
+  alphateam: {
+    flow_id: 'a-1339552990',
+    user_country: 'HU',
+    offer_name: 'Urosaf',
+    category: 'prostate'
+  },
   // Поля за замовчуванням для m1.php
   m1: {
     product_id: '2805',
@@ -347,6 +354,24 @@ function updateAdcomboConstants(filePath, opts) {
   }
 }
 
+// Оновлення константи FLOW_ID у скопійованому alphateam.php
+function updateAlphaTeamFlowId(filePath, opts) {
+  if (!fs.existsSync(filePath)) return;
+  try {
+    let content = fs.readFileSync(filePath, 'utf8');
+    const flowId = (opts && opts.flow_id) ? String(opts.flow_id) : null;
+    if (!flowId) return;
+    // підтримуємо будь-які лапки та пробіли
+    content = content.replace(
+      /const\s+FLOW_ID\s*=\s*['\"][^'\"]*['\"]\s*;/,
+      `const FLOW_ID = '${flowId}';`
+    );
+    fs.writeFileSync(filePath, content, 'utf8');
+  } catch (_) {
+    // ігноруємо помилки окремих файлів
+  }
+}
+
 // Оновлення product_id у скопійованому m1.php (константа M1_PRODUCT_ID)
 function updateM1ProductId(filePath, opts) {
   if (!fs.existsSync(filePath)) return;
@@ -585,6 +610,11 @@ function applyApiToSite({ siteDir, sourcePath, destFileName, cfg }) {
     const m1Opts = (cfg && cfg.m1) ? cfg.m1 : (defaultConfig.m1 || {});
     updateM1ProductId(destPath, m1Opts);
   }
+  // Якщо alphateam.php — оновимо FLOW_ID
+  if (path.basename(sourcePath).toLowerCase() === 'alphateam.php') {
+    const atOpts = (cfg && cfg.alphateam) ? cfg.alphateam : (defaultConfig.alphateam || {});
+    updateAlphaTeamFlowId(destPath, atOpts);
+  }
   // Якщо nutraleads.php — оновимо URL (id/offer/flow)
   if (path.basename(sourcePath).toLowerCase() === 'nutraleads.php') {
     const nlOpts = (cfg && cfg.nutraleads) ? cfg.nutraleads : (defaultConfig.nutraleads || {});
@@ -797,6 +827,17 @@ app.post('/api/replace', (req, res) => {
           { name: '_subid', value: '{subid}' }
         ];
         cfgForSite = { ...effectiveCfg, adcombo: ac, hiddenInputs: adcomboHidden };
+      } else if (apiBase === 'alphateam.php') {
+        // Спеціальна логіка для AlphaTeam: підміна FLOW_ID та типові приховані інпути
+        const at = { ...(cfg.alphateam || {}), ...((req.body || {}).alphateam || {}) };
+        const atHidden = [
+          { name: 'user_country', value: at.user_country || 'HU' },
+          { name: 'offer_name', value: at.offer_name || 'Urosaf' },
+          { name: 'category', value: at.category || 'prostate' },
+          { name: '_sub_id_2', value: '{sub_id_2}' },
+          { name: '_subid', value: '{subid}' }
+        ];
+        cfgForSite = { ...effectiveCfg, alphateam: at, hiddenInputs: atHidden };
       } else if (apiBase === 'trafficlight.php') {
         // Спеціальна логіка для TrafficLight: приховані інпути
         const tfl = { ...(cfg.trafficlight || {}), ...((req.body || {}).trafficlight || {}) };

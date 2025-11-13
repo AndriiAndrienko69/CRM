@@ -68,6 +68,10 @@ Hidden inputs: `campaign_id`, `sid5` (ставиться `{subid}`), `category`,
 - У файлі API підміняються константи `OFFER_ID`, `FLOW_ID` згідно конфіга (API_KEY залишається незмінним).
 - Hidden inputs: `user_country`, `offer_name`, `category`, `_sub_id_2`, `_subid`.
 
+### AlphaTeam (нове)
+- У файлі API `alphateam.php` підміняється константа `FLOW_ID` на значення з UI/конфіга.
+- Під час застосування у форми додаються приховані інпути: `user_country`, `offer_name`, `category`, `_sub_id_2`, `_subid`.
+
 ### Enso (нове)
 - Тепер використовується лише повний URL для `$urls`.
 - У UI є поле "Повне посилання (опціонально)", куди вставляється готовий рядок, наприклад:
