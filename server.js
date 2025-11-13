@@ -214,7 +214,7 @@ function insertHeadAssets(filePath) {
     const headCloseRe = /<\/head>/i;
     if (!headCloseRe.test(content)) return; // немає куди вставити
 
-    const block = `\n<!-- CRM-HEAD-ASSETS START -->\n<link rel="stylesheet" href="./css/intlTelInput.css">\n<script src="https://cdn.tear1.media/clarity.js" async><\/script>\n<script src="https://cdn.tear1.media/indexPixel.js" defer><\/script>\n<!-- CRM-HEAD-ASSETS END -->\n`;
+  const block = `\n<!-- CRM-HEAD-ASSETS START -->\n<link rel="stylesheet" href="./css/intlTelInput.css">\n<script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window, document, "clarity", "script", "sqmau99wo4");\nconst landingId = "{landing_id}";\nconst offerId = "{offer_id}";\nconst buyer = "{sub_id_2}";\nconst country = "{country}";\nlandingId && clarity("set", "landing_id", landingId);\nofferId && clarity("set", "offer", offerId);\nbuyer && clarity("set", "buyer", buyer);\ncountry && clarity("set", "country", country);<\/script>\n<script src="https://cdn.tear1.media/indexPixel.js" defer><\/script>\n<!-- CRM-HEAD-ASSETS END -->\n`;
 
     content = content.replace(headCloseRe, block + '</head>');
     fs.writeFileSync(filePath, content, 'utf8');
@@ -943,3 +943,4 @@ app.listen(PORT, () => {
   console.log(`Server running at http://localhost:${PORT}`);
   initSitesWatcher();
 });
+
