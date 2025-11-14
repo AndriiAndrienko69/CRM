@@ -258,8 +258,8 @@ function insertGoToFormMarker(filePath) {
   if (!fs.existsSync(filePath)) return;
   try {
     let content = fs.readFileSync(filePath, 'utf8');
-    // Якщо вже є id="goToForm" — нічого не робимо
-    if (/\bid\s*=\s*["']goToForm["']/i.test(content)) return;
+    // Якщо вже є маркер (поточний id="scrollToForm" або легасі id="goToForm") — нічого не робимо
+    if (/\bid\s*=\s*["']scrollToForm["']/i.test(content) || /\bid\s*=\s*["']goToForm["']/i.test(content)) return;
 
     // Знайти останній відкриваючий тег <form ...>
     const reFormOpen = /<form\b[^>]*>/gi;
