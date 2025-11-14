@@ -261,17 +261,21 @@ function insertGoToFormMarker(filePath) {
     // Якщо вже є маркер (поточний id="scrollToForm" або легасі id="goToForm") — нічого не робимо
     if (/\bid\s*=\s*["']scrollToForm["']/i.test(content) || /\bid\s*=\s*["']goToForm["']/i.test(content)) return;
 
-    // Знайти останній відкриваючий тег <form ...>
-    const reFormOpen = /<form\b[^>]*>/gi;
-    let match;
-    let lastIndex = -1;
-    while ((match = reFormOpen.exec(content)) !== null) {
-      lastIndex = match.index;
+    // Знайти останню форму, у якій присутній <input type="tel">
+    const reFormBlock = /<form\b[^>]*>[\s\S]*?<\/form>/gi;
+    let m;
+    let insertIndex = -1;
+    while ((m = reFormBlock.exec(content)) !== null) {
+      const formHtml = m[0];
+      // Чи є в цій формі поле type="tel"?
+      if (/\b<input[^>]*\btype\s*=\s*["']?tel\b/i.test(formHtml)) {
+        insertIndex = m.index; // позиція відкриваючого <form>
+      }
     }
-    if (lastIndex < 0) return; // форм немає
+    if (insertIndex < 0) return; // немає форм із tel — не вставляємо
 
     const marker = '\n<div class="scrollToForm" id="scrollToForm" style="height: 1px;"></div>\n';
-    content = content.slice(0, lastIndex) + marker + content.slice(lastIndex);
+    content = content.slice(0, insertIndex) + marker + content.slice(insertIndex);
     fs.writeFileSync(filePath, content, 'utf8');
   } catch (_) {
     // ігноруємо помилки окремих файлів
