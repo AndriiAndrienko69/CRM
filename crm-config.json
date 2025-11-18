@@ -19,11 +19,11 @@
     }
   ],
   "leadbit": {
-    "category": "joints",
-    "offer_name": "Hondrofrost",
-    "country_code": "IT",
-    "user_country": "IT",
-    "flow_hash": "t2lS"
+    "category": "potency",
+    "offer_name": "Herzena",
+    "country_code": "BG",
+    "user_country": "BG",
+    "flow_hash": "lZkS"
   },
   "everad": {
     "offer_name": "Urosaf",
@@ -61,6 +61,12 @@
   "adcombo": {
     "offer_id": "39968",
     "flow_id": "411628",
+    "user_country": "HU",
+    "offer_name": "Urosaf",
+    "category": "prostate"
+  },
+  "alphateam": {
+    "flow_id": "a-1339552990",
     "user_country": "HU",
     "offer_name": "Urosaf",
     "category": "prostate"

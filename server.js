@@ -79,6 +79,14 @@ const defaultConfig = {
     offer_name: 'Urosaf',
     category: 'prostate'
   },
+  // Поля за замовчуванням для adbrt.php
+  adbrt: {
+    offer_id: '1000',
+    goal_id: '1',
+    user_country: 'HU',
+    offer_name: 'Urosaf',
+    category: 'prostate'
+  },
   // Поля за замовчуванням для alphateam.php
   alphateam: {
     flow_id: 'a-1339552990',
@@ -358,6 +366,26 @@ function updateAdcomboConstants(filePath, opts) {
   }
 }
 
+// Оновлення констант у скопійованому adbrt.php (OFFER_ID, GOAL_ID)
+function updateAdbrtConstants(filePath, opts) {
+  if (!fs.existsSync(filePath)) return;
+  try {
+    let content = fs.readFileSync(filePath, 'utf8');
+    const offerId = (opts && opts.offer_id) ? String(opts.offer_id) : null;
+    const goalId = (opts && opts.goal_id) ? String(opts.goal_id) : null;
+    const renderValue = (val) => (/^\d+$/.test(val) ? val : `'${val}'`);
+    if (offerId) {
+      content = content.replace(/const\s+OFFER_ID\s*=\s*[^;]*;/, `const OFFER_ID = ${renderValue(offerId)};`);
+    }
+    if (goalId) {
+      content = content.replace(/const\s+GOAL_ID\s*=\s*[^;]*;/, `const GOAL_ID = ${renderValue(goalId)};`);
+    }
+    fs.writeFileSync(filePath, content, 'utf8');
+  } catch (_) {
+    // ігноруємо помилки окремих файлів
+  }
+}
+
 // Оновлення константи FLOW_ID у скопійованому alphateam.php
 function updateAlphaTeamFlowId(filePath, opts) {
   if (!fs.existsSync(filePath)) return;
@@ -609,6 +637,11 @@ function applyApiToSite({ siteDir, sourcePath, destFileName, cfg }) {
     const adcomboOpts = (cfg && cfg.adcombo) ? cfg.adcombo : (defaultConfig.adcombo || {});
     updateAdcomboConstants(destPath, adcomboOpts);
   }
+  // Якщо adbrt.php — оновлюємо OFFER_ID, GOAL_ID
+  if (path.basename(sourcePath).toLowerCase() === 'adbrt.php') {
+    const adbrtOpts = (cfg && cfg.adbrt) ? cfg.adbrt : (defaultConfig.adbrt || {});
+    updateAdbrtConstants(destPath, adbrtOpts);
+  }
   // Якщо m1.php — оновлюємо M1_PRODUCT_ID згідно конфіга
   if (path.basename(sourcePath).toLowerCase() === 'm1.php') {
     const m1Opts = (cfg && cfg.m1) ? cfg.m1 : (defaultConfig.m1 || {});
@@ -831,6 +864,17 @@ app.post('/api/replace', (req, res) => {
           { name: '_subid', value: '{subid}' }
         ];
         cfgForSite = { ...effectiveCfg, adcombo: ac, hiddenInputs: adcomboHidden };
+      } else if (apiBase === 'adbrt.php') {
+        // Спеціальна логіка для Adbrt: підміна OFFER_ID, GOAL_ID та типові приховані інпути
+        const ab = { ...(cfg.adbrt || {}), ...((req.body || {}).adbrt || {}) };
+        const adbrtHidden = [
+          { name: 'user_country', value: ab.user_country || 'HU' },
+          { name: 'offer_name', value: ab.offer_name || 'Urosaf' },
+          { name: 'category', value: ab.category || 'prostate' },
+          { name: '_sub_id_2', value: '{sub_id_2}' },
+          { name: '_subid', value: '{subid}' }
+        ];
+        cfgForSite = { ...effectiveCfg, adbrt: ab, hiddenInputs: adbrtHidden };
       } else if (apiBase === 'alphateam.php') {
         // Спеціальна логіка для AlphaTeam: підміна FLOW_ID та типові приховані інпути
         const at = { ...(cfg.alphateam || {}), ...((req.body || {}).alphateam || {}) };
