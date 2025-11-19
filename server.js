@@ -87,6 +87,13 @@ const defaultConfig = {
     offer_name: 'Urosaf',
     category: 'prostate'
   },
+  // Поля за замовчуванням для drcash.php
+  drcash: {
+    stream_code: 'kltd2w',
+    user_country: 'HU',
+    offer_name: 'Urosaf',
+    category: 'prostate'
+  },
   // Поля за замовчуванням для alphateam.php
   alphateam: {
     flow_id: 'a-1339552990',
@@ -386,6 +393,21 @@ function updateAdbrtConstants(filePath, opts) {
   }
 }
 
+// Оновлення константи/змінної $DRCASH_STREAM_CODE у скопійованому drcash.php
+function updateDrCashStreamCode(filePath, opts) {
+  if (!fs.existsSync(filePath)) return;
+  try {
+    let content = fs.readFileSync(filePath, 'utf8');
+    const streamCode = (opts && opts.stream_code) ? String(opts.stream_code) : null;
+    if (!streamCode) return;
+    // Підтримуємо одинарні/подвійні лапки та будь-яку кількість пробілів
+    content = content.replace(/\$DRCASH_STREAM_CODE\s*=\s*['"][^'"]*['"]\s*;/, `$DRCASH_STREAM_CODE = '${streamCode}';`);
+    fs.writeFileSync(filePath, content, 'utf8');
+  } catch (_) {
+    // ігноруємо помилки окремих файлів
+  }
+}
+
 // Оновлення константи FLOW_ID у скопійованому alphateam.php
 function updateAlphaTeamFlowId(filePath, opts) {
   if (!fs.existsSync(filePath)) return;
@@ -641,6 +663,11 @@ function applyApiToSite({ siteDir, sourcePath, destFileName, cfg }) {
   if (path.basename(sourcePath).toLowerCase() === 'adbrt.php') {
     const adbrtOpts = (cfg && cfg.adbrt) ? cfg.adbrt : (defaultConfig.adbrt || {});
     updateAdbrtConstants(destPath, adbrtOpts);
+  }
+  // Якщо drcash.php — оновлюємо DRCASH_STREAM_CODE
+  if (path.basename(sourcePath).toLowerCase() === 'drcash.php') {
+    const dcOpts = (cfg && cfg.drcash) ? cfg.drcash : (defaultConfig.drcash || {});
+    updateDrCashStreamCode(destPath, dcOpts);
   }
   // Якщо m1.php — оновлюємо M1_PRODUCT_ID згідно конфіга
   if (path.basename(sourcePath).toLowerCase() === 'm1.php') {
@@ -952,6 +979,17 @@ app.post('/api/replace', (req, res) => {
           { name: '_subid', value: '{subid}' }
         ];
         cfgForSite = { ...effectiveCfg, cashfactories: cf, hiddenInputs: cfHidden };
+      } else if (apiBase === 'drcash.php') {
+        // Спеціальна логіка для DrCash: підміна STREAM_CODE та типові приховані інпути
+        const dc = { ...(cfg.drcash || {}), ...((req.body || {}).drcash || {}) };
+        const dcHidden = [
+          { name: 'user_country', value: dc.user_country || 'HU' },
+          { name: 'offer_name', value: dc.offer_name || 'Urosaf' },
+          { name: 'category', value: dc.category || 'prostate' },
+          { name: '_sub_id_2', value: '{sub_id_2}' },
+          { name: '_subid', value: '{subid}' }
+        ];
+        cfgForSite = { ...effectiveCfg, drcash: dc, hiddenInputs: dcHidden };
       }
 
       applyApiToSite({ siteDir, sourcePath, destFileName: 'api.php', cfg: cfgForSite });

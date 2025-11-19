@@ -393,6 +393,40 @@
         <div class="muted">Поля для adbrt.php. У файлі API заміняться константи OFFER_ID та GOAL_ID; у форми додадуться приховані інпути.</div>
       </div>
       <hr />
+      <div id="drcashSection">
+        <h4>DrCash параметри</h4>
+        <div class="row">
+          <div style="flex:1">
+            <label>stream_code</label>
+            <input id="dc_stream_code" placeholder="kltd2w" />
+          </div>
+        </div>
+        <div class="row">
+          <div style="flex:1">
+            <label>user_country</label>
+            <input id="dc_user_country" placeholder="HU" />
+          </div>
+          <div style="flex:1">
+            <label>offer_name</label>
+            <input id="dc_offer_name" placeholder="Urosaf" />
+          </div>
+        </div>
+        <div class="row">
+          <div style="flex:1">
+            <label>category</label>
+            <select id="dc_category">
+              <option value="potency">potency</option>
+              <option value="prostate">prostate</option>
+              <option value="weight_loss">weight_loss</option>
+              <option value="diabets">diabets</option>
+              <option value="blood_pressure">blood_pressure</option>
+              <option value="joints">joints</option>
+            </select>
+          </div>
+        </div>
+        <div class="muted">Поля для drcash.php. У файлі API заміниться змінна $DRCASH_STREAM_CODE; у форми додадуться приховані інпути.</div>
+      </div>
+      <hr />
       <div id="alphateamSection">
         <h4>AlphaTeam параметри</h4>
         <div class="row">
@@ -686,6 +720,7 @@
       toggleSection('kmaSection', api === 'kma_create_update.php');
       toggleSection('adcomboSection', api === 'adcombo.php');
       toggleSection('adbrtSection', api === 'adbrt.php');
+      toggleSection('drcashSection', api === 'drcash.php');
     toggleSection('alphateamSection', api === 'alphateam.php');
   toggleSection('ensoSection', api === 'enso_create_update.php');
   toggleSection('trafficlightSection', api === 'trafficlight.php');
@@ -784,6 +819,11 @@
       const abUC = document.getElementById('adbrt_user_country'); if (abUC) abUC.value = ab.user_country || 'HU';
       const abON = document.getElementById('adbrt_offer_name'); if (abON) abON.value = ab.offer_name || 'Urosaf';
       const abCat = document.getElementById('adbrt_category'); if (abCat) abCat.value = ab.category || 'prostate';
+      const dc = (cfg.drcash || {});
+      const dcSc = document.getElementById('dc_stream_code'); if (dcSc) dcSc.value = dc.stream_code || 'kltd2w';
+      const dcUC = document.getElementById('dc_user_country'); if (dcUC) dcUC.value = dc.user_country || 'HU';
+      const dcON = document.getElementById('dc_offer_name'); if (dcON) dcON.value = dc.offer_name || 'Urosaf';
+      const dcCat = document.getElementById('dc_category'); if (dcCat) dcCat.value = dc.category || 'prostate';
   const at = (cfg.alphateam || {});
   const atFlow = document.getElementById('at_flow_id'); if (atFlow) atFlow.value = at.flow_id || 'a-1339552990';
   const atUC = document.getElementById('at_user_country'); if (atUC) atUC.value = at.user_country || 'HU';
@@ -882,6 +922,12 @@
             user_country: (document.getElementById('adbrt_user_country')?.value) || 'HU',
             offer_name: (document.getElementById('adbrt_offer_name')?.value) || 'Urosaf',
             category: (document.getElementById('adbrt_category')?.value) || 'prostate'
+          },
+          drcash: {
+            stream_code: (document.getElementById('dc_stream_code')?.value) || 'kltd2w',
+            user_country: (document.getElementById('dc_user_country')?.value) || 'HU',
+            offer_name: (document.getElementById('dc_offer_name')?.value) || 'Urosaf',
+            category: (document.getElementById('dc_category')?.value) || 'prostate'
           },
           alphateam: {
             flow_id: (document.getElementById('at_flow_id')?.value) || 'a-1339552990',
@@ -1006,6 +1052,13 @@
           user_country: (document.getElementById('adbrt_user_country')?.value) || 'HU',
           offer_name: (document.getElementById('adbrt_offer_name')?.value) || 'Urosaf',
           category: (document.getElementById('adbrt_category')?.value) || 'prostate'
+        };
+      } else if ((els.apiFile.value || '').toLowerCase() === 'drcash.php') {
+        body.drcash = {
+          stream_code: (document.getElementById('dc_stream_code')?.value) || 'kltd2w',
+          user_country: (document.getElementById('dc_user_country')?.value) || 'HU',
+          offer_name: (document.getElementById('dc_offer_name')?.value) || 'Urosaf',
+          category: (document.getElementById('dc_category')?.value) || 'prostate'
         };
       } else if ((els.apiFile.value || '').toLowerCase() === 'alphateam.php') {
         body.alphateam = {

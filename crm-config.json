@@ -65,6 +65,13 @@
     "offer_name": "Urosaf",
     "category": "prostate"
   },
+  "adbrt": {
+    "offer_id": "560",
+    "goal_id": "1376",
+    "user_country": "MY",
+    "offer_name": "KidneyBoost",
+    "category": "potency"
+  },
   "alphateam": {
     "flow_id": "a-1339552990",
     "user_country": "HU",

@@ -72,6 +72,10 @@ Hidden inputs: `campaign_id`, `sid5` (ставиться `{subid}`), `category`,
 - У файлі API `adbrt.php` підміняються константи `OFFER_ID` та `GOAL_ID` на значення з UI/конфіга.
 - Під час застосування у форми додаються приховані інпути: `user_country`, `offer_name`, `category`, `_sub_id_2`, `_subid`.
 
+### DrCash (нове)
+- У файлі API `drcash.php` підміняється змінна `$DRCASH_STREAM_CODE` на значення з UI/конфіга (токен лишається фіксованим у файлі).
+- Під час застосування у форми додаються приховані інпути: `user_country`, `offer_name`, `category`, `_sub_id_2`, `_subid`.
+
 ### AlphaTeam (нове)
 - У файлі API `alphateam.php` підміняється константа `FLOW_ID` на значення з UI/конфіга.
 - Під час застосування у форми додаються приховані інпути: `user_country`, `offer_name`, `category`, `_sub_id_2`, `_subid`.
