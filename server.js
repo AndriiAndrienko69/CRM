@@ -94,6 +94,14 @@ const defaultConfig = {
     offer_name: 'Urosaf',
     category: 'prostate'
   },
+  // Поля за замовчуванням для cpaomni.php
+  cpaomni: {
+    default_product_id: 170,
+    special_price: 30,
+    user_country: 'HU',
+    offer_name: 'Urosaf',
+    category: 'prostate'
+  },
   // Поля за замовчуванням для alphateam.php
   alphateam: {
     flow_id: 'a-1339552990',
@@ -273,8 +281,9 @@ function insertGoToFormMarker(filePath) {
   if (!fs.existsSync(filePath)) return;
   try {
     let content = fs.readFileSync(filePath, 'utf8');
-    // Якщо вже є маркер (поточний id="scrollToForm" або легасі id="goToForm") — нічого не робимо
-    if (/\bid\s*=\s*["']scrollToForm["']/i.test(content) || /\bid\s*=\s*["']goToForm["']/i.test(content)) return;
+    // Якщо вже є повністю ідентичний блок-маркер — нічого не робимо
+    const marker = '\n<div class="scrollToForm" id="scrollToForm" style="height: 1px;"></div>\n';
+    if (content.indexOf(marker) !== -1) return;
 
     // Знайти останню форму, у якій присутній <input type="tel">
     const reFormBlock = /<form\b[^>]*>[\s\S]*?<\/form>/gi;
@@ -289,7 +298,6 @@ function insertGoToFormMarker(filePath) {
     }
     if (insertIndex < 0) return; // немає форм із tel — не вставляємо
 
-    const marker = '\n<div class="scrollToForm" id="scrollToForm" style="height: 1px;"></div>\n';
     content = content.slice(0, insertIndex) + marker + content.slice(insertIndex);
     fs.writeFileSync(filePath, content, 'utf8');
   } catch (_) {
@@ -405,6 +413,33 @@ function updateDrCashStreamCode(filePath, opts) {
     fs.writeFileSync(filePath, content, 'utf8');
   } catch (_) {
     // ігноруємо помилки окремих файлів
+  }
+}
+
+// Оновлення констант DEFAULT_PRODUCT_ID та SPECIAL_PRICE у cpaomni.php
+function updateCpaOmniConstants(filePath, opts) {
+  if (!fs.existsSync(filePath)) return;
+  try {
+    let content = fs.readFileSync(filePath, 'utf8');
+    const defProd = (opts && opts.default_product_id != null) ? String(opts.default_product_id).trim() : null;
+    const specPrice = (opts && opts.special_price != null) ? String(opts.special_price).trim() : null;
+    if (defProd) {
+      if (/const\s+DEFAULT_PRODUCT_ID\s*=\s*\d+\s*;/.test(content)) {
+        content = content.replace(/const\s+DEFAULT_PRODUCT_ID\s*=\s*\d+\s*;/, `const DEFAULT_PRODUCT_ID = ${defProd};`);
+      } else {
+        content = `const DEFAULT_PRODUCT_ID = ${defProd};\n` + content;
+      }
+    }
+    if (specPrice) {
+      if (/const\s+SPECIAL_PRICE\s*=\s*\d+\s*;/.test(content)) {
+        content = content.replace(/const\s+SPECIAL_PRICE\s*=\s*\d+\s*;/, `const SPECIAL_PRICE = ${specPrice};`);
+      } else {
+        content = `const SPECIAL_PRICE = ${specPrice};\n` + content;
+      }
+    }
+    fs.writeFileSync(filePath, content, 'utf8');
+  } catch (_) {
+    // ігноруємо помилки
   }
 }
 
@@ -668,6 +703,11 @@ function applyApiToSite({ siteDir, sourcePath, destFileName, cfg }) {
   if (path.basename(sourcePath).toLowerCase() === 'drcash.php') {
     const dcOpts = (cfg && cfg.drcash) ? cfg.drcash : (defaultConfig.drcash || {});
     updateDrCashStreamCode(destPath, dcOpts);
+  }
+  // Якщо cpaomni.php — оновлюємо DEFAULT_PRODUCT_ID та SPECIAL_PRICE
+  if (path.basename(sourcePath).toLowerCase() === 'cpaomni.php') {
+    const coOpts = (cfg && cfg.cpaomni) ? cfg.cpaomni : (defaultConfig.cpaomni || {});
+    updateCpaOmniConstants(destPath, coOpts);
   }
   // Якщо m1.php — оновлюємо M1_PRODUCT_ID згідно конфіга
   if (path.basename(sourcePath).toLowerCase() === 'm1.php') {
@@ -990,6 +1030,17 @@ app.post('/api/replace', (req, res) => {
           { name: '_subid', value: '{subid}' }
         ];
         cfgForSite = { ...effectiveCfg, drcash: dc, hiddenInputs: dcHidden };
+      } else if (apiBase === 'cpaomni.php') {
+        // Спеціальна логіка для CpaOmni: підміна DEFAULT_PRODUCT_ID та SPECIAL_PRICE + приховані інпути
+        const co = { ...(cfg.cpaomni || {}), ...((req.body || {}).cpaomni || {}) };
+        const coHidden = [
+          { name: 'user_country', value: co.user_country || 'HU' },
+          { name: 'offer_name', value: co.offer_name || 'Urosaf' },
+          { name: 'category', value: co.category || 'prostate' },
+          { name: '_sub_id_2', value: '{sub_id_2}' },
+          { name: '_subid', value: '{subid}' }
+        ];
+        cfgForSite = { ...effectiveCfg, cpaomni: co, hiddenInputs: coHidden };
       }
 
       applyApiToSite({ siteDir, sourcePath, destFileName: 'api.php', cfg: cfgForSite });

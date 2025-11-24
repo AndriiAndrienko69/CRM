@@ -53,9 +53,9 @@
     "category": "potency"
   },
   "kma": {
-    "channel": "L7HAg3",
-    "user_country": "ES",
-    "offer_name": "XES",
+    "channel": "HjSS0A",
+    "user_country": "GR",
+    "offer_name": "Enduro Max",
     "category": "potency"
   },
   "adcombo": {
@@ -70,6 +70,12 @@
     "goal_id": "1376",
     "user_country": "MY",
     "offer_name": "KidneyBoost",
+    "category": "potency"
+  },
+  "drcash": {
+    "stream_code": "1i42i",
+    "user_country": "IT",
+    "offer_name": "Adenofrin",
     "category": "potency"
   },
   "alphateam": {

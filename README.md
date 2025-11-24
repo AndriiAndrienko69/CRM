@@ -76,6 +76,10 @@ Hidden inputs: `campaign_id`, `sid5` (ставиться `{subid}`), `category`,
 - У файлі API `drcash.php` підміняється змінна `$DRCASH_STREAM_CODE` на значення з UI/конфіга (токен лишається фіксованим у файлі).
 - Під час застосування у форми додаються приховані інпути: `user_country`, `offer_name`, `category`, `_sub_id_2`, `_subid`.
 
+### CpaOmni (нове)
+- У файлі API `cpaomni.php` підміняються константи `DEFAULT_PRODUCT_ID` та `SPECIAL_PRICE` на значення з UI/конфіга. Якщо констант немає — вони додаються на початок файлу.
+- Hidden inputs додаються: `user_country`, `offer_name`, `category`, `_sub_id_2`, `_subid`.
+
 ### AlphaTeam (нове)
 - У файлі API `alphateam.php` підміняється константа `FLOW_ID` на значення з UI/конфіга.
 - Під час застосування у форми додаються приховані інпути: `user_country`, `offer_name`, `category`, `_sub_id_2`, `_subid`.
