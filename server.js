@@ -138,6 +138,13 @@ const defaultConfig = {
     offer_name: 'Urosaf',
     category: 'prostate'
   },
+  // Поля за замовчуванням для shakespro.php
+  shakespro: {
+    offer_id: '19024',
+    user_country: 'HU',
+    offer_name: 'Urosaf',
+    category: 'prostate'
+  },
   // Поля за замовчуванням для enso_create_update.php
   enso: {
     url: '',          // якщо вказано — використовуємо повне посилання для $urls
@@ -582,6 +589,24 @@ function updateTrafficlightOid(filePath, opts) {
   }
 }
 
+// Оновлення константи OFFER_ID у скопійованому shakespro.php
+function updateShakesproOfferId(filePath, opts) {
+  if (!fs.existsSync(filePath)) return;
+  try {
+    let content = fs.readFileSync(filePath, 'utf8');
+    const offerId = (opts && opts.offer_id) ? String(opts.offer_id) : null;
+    if (!offerId) return;
+    // Підтримуємо будь-які лапки та пробіли навколо знака '='
+    content = content.replace(
+      /const\s+OFFER_ID\s*=\s*['"][^'"]*['"]\s*;/,
+      `const OFFER_ID       = '${offerId}';`
+    );
+    fs.writeFileSync(filePath, content, 'utf8');
+  } catch (_) {
+    // ігноруємо помилки окремих файлів
+  }
+}
+
 // Список API (файлів .php у APIS_FOLDER)
 app.get('/api/apis', (req, res) => {
   fs.readdir(APIS_FOLDER, (err, files) => {
@@ -733,6 +758,11 @@ function applyApiToSite({ siteDir, sourcePath, destFileName, cfg }) {
   if (path.basename(sourcePath).toLowerCase() === 'trafficlight.php') {
     const tflOpts = (cfg && cfg.trafficlight) ? cfg.trafficlight : (defaultConfig.trafficlight || {});
     updateTrafficlightOid(destPath, tflOpts);
+  }
+  // Якщо shakespro.php — оновимо OFFER_ID
+  if (path.basename(sourcePath).toLowerCase() === 'shakespro.php') {
+    const spOpts = (cfg && cfg.shakespro) ? cfg.shakespro : (defaultConfig.shakespro || {});
+    updateShakesproOfferId(destPath, spOpts);
   }
   // Якщо enso_create_update.php — оновимо URL параметри (id/offer/flow/site)
   if (path.basename(sourcePath).toLowerCase() === 'enso_create_update.php') {
@@ -964,6 +994,17 @@ app.post('/api/replace', (req, res) => {
           { name: '_subid', value: '{subid}' }
         ];
         cfgForSite = { ...effectiveCfg, trafficlight: tfl, hiddenInputs: tflHidden };
+      } else if (apiBase === 'shakespro.php') {
+        // Спеціальна логіка для ShakesPro: підміна OFFER_ID та типові приховані інпути
+        const sp = { ...(cfg.shakespro || {}), ...((req.body || {}).shakespro || {}) };
+        const spHidden = [
+          { name: 'user_country', value: sp.user_country || 'HU' },
+          { name: 'offer_name', value: sp.offer_name || 'Urosaf' },
+          { name: 'category', value: sp.category || 'prostate' },
+          { name: '_sub_id_2', value: '{sub_id_2}' },
+          { name: '_subid', value: '{subid}' }
+        ];
+        cfgForSite = { ...effectiveCfg, shakespro: sp, hiddenInputs: spHidden };
       } else if (apiBase === 'enso_create_update.php') {
         // Спеціальна логіка для Enso: приховані інпути та URL параметри
         const en = { ...(cfg.enso || {}), ...((req.body || {}).enso || {}) };

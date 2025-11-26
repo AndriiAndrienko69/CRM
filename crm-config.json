@@ -78,6 +78,13 @@
     "offer_name": "Adenofrin",
     "category": "potency"
   },
+  "cpaomni": {
+    "default_product_id": 170,
+    "special_price": 30,
+    "user_country": "HU",
+    "offer_name": "Urosaf",
+    "category": "prostate"
+  },
   "alphateam": {
     "flow_id": "a-1339552990",
     "user_country": "HU",
@@ -85,7 +92,7 @@
     "category": "prostate"
   },
   "m1": {
-    "product_id": "6174",
+    "product_id": "17081",
     "user_country": "GR",
     "offer_name": "Flexosamine",
     "category": "joints"
@@ -97,15 +104,15 @@
     "category": "potency"
   },
   "cashfactories": {
-    "url": "https://cashfactories.com/api/wm/push.json?id=3157-4b8859f7823b1159bf14a6b6ae830339&offer=2672&flow=25304",
-    "user_country": "GR",
-    "offer_name": "EnduroMax",
+    "url": "https://cashfactories.com/api/wm/push.json?id=3157-4b8859f7823b1159bf14a6b6ae830339&offer=1963&flow=25839",
+    "user_country": "RS",
+    "offer_name": "Prostalis",
     "category": "potency"
   },
   "trafficlight": {
-    "oid": "12269",
-    "user_country": "ES",
-    "offer_name": "Erexol",
+    "oid": "19925",
+    "user_country": "DZ",
+    "offer_name": "TheTouroCPL",
     "category": "potency"
   },
   "enso": {

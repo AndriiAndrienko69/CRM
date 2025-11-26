@@ -597,6 +597,38 @@
         <div class="muted">Поля для trafficlight.php. У файлі API заміниться константа TL_OID (токен лишається незмінним) та підставляться приховані input.</div>
       </div>
       <hr />
+      <div id="shakesproSection">
+        <h4>ShakesPro параметри</h4>
+        <div class="row">
+          <div style="flex:1">
+            <label>OFFER_ID</label>
+            <input id="sp_offer_id" placeholder="19024" />
+          </div>
+          <div style="flex:1">
+            <label>user_country</label>
+            <input id="sp_user_country" placeholder="HU" />
+          </div>
+        </div>
+        <div class="row">
+          <div style="flex:1">
+            <label>offer_name</label>
+            <input id="sp_offer_name" placeholder="Urosaf" />
+          </div>
+          <div style="flex:1">
+            <label>category</label>
+            <select id="sp_category">
+              <option value="potency">potency</option>
+              <option value="prostate">prostate</option>
+              <option value="weight_loss">weight_loss</option>
+              <option value="diabets">diabets</option>
+              <option value="blood_pressure">blood_pressure</option>
+              <option value="joints">joints</option>
+            </select>
+          </div>
+        </div>
+        <div class="muted">Поля для shakespro.php. У файлі API заміниться константа OFFER_ID; у форми додадуться приховані інпути.</div>
+      </div>
+      <hr />
       <div id="m1Section">
           <h4>M1 параметри</h4>
           <div class="row">
@@ -763,6 +795,7 @@
     toggleSection('alphateamSection', api === 'alphateam.php');
   toggleSection('ensoSection', api === 'enso_create_update.php');
   toggleSection('trafficlightSection', api === 'trafficlight.php');
+      toggleSection('shakesproSection', api === 'shakespro.php');
       toggleSection('inbSection', api === 'inb.php');
       toggleSection('m1Section', api === 'm1.php');
       toggleSection('nutraleadsSection', api === 'nutraleads.php');
@@ -905,6 +938,11 @@
       const cfUC = document.getElementById('cf_user_country'); if (cfUC) cfUC.value = cf.user_country || 'HU';
       const cfON = document.getElementById('cf_offer_name'); if (cfON) cfON.value = cf.offer_name || 'Urosaf';
       const cfCat = document.getElementById('cf_category'); if (cfCat) cfCat.value = cf.category || 'prostate';
+      const sp = (cfg.shakespro || {});
+      const spOffer = document.getElementById('sp_offer_id'); if (spOffer) spOffer.value = sp.offer_id || '19024';
+      const spUC = document.getElementById('sp_user_country'); if (spUC) spUC.value = sp.user_country || 'HU';
+      const spON = document.getElementById('sp_offer_name'); if (spON) spON.value = sp.offer_name || 'Urosaf';
+      const spCat = document.getElementById('sp_category'); if (spCat) spCat.value = sp.category || 'prostate';
     }
 
     async function saveConfig() {
@@ -1022,6 +1060,12 @@
             user_country: (document.getElementById('cf_user_country')?.value) || 'HU',
             offer_name: (document.getElementById('cf_offer_name')?.value) || 'Urosaf',
             category: (document.getElementById('cf_category')?.value) || 'prostate'
+          },
+          shakespro: {
+            offer_id: (document.getElementById('sp_offer_id')?.value) || '19024',
+            user_country: (document.getElementById('sp_user_country')?.value) || 'HU',
+            offer_name: (document.getElementById('sp_offer_name')?.value) || 'Urosaf',
+            category: (document.getElementById('sp_category')?.value) || 'prostate'
           }
         };
         const res = await fetch('/api/config', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
@@ -1168,6 +1212,13 @@
           user_country: (document.getElementById('cf_user_country')?.value) || 'HU',
           offer_name: (document.getElementById('cf_offer_name')?.value) || 'Urosaf',
           category: (document.getElementById('cf_category')?.value) || 'prostate'
+        };
+      } else if ((els.apiFile.value || '').toLowerCase() === 'shakespro.php') {
+        body.shakespro = {
+          offer_id: (document.getElementById('sp_offer_id')?.value) || '19024',
+          user_country: (document.getElementById('sp_user_country')?.value) || 'HU',
+          offer_name: (document.getElementById('sp_offer_name')?.value) || 'Urosaf',
+          category: (document.getElementById('sp_category')?.value) || 'prostate'
         };
       }
       if (!toAll) body.sites = selected;

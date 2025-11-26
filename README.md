@@ -118,6 +118,10 @@ Hidden inputs: `campaign_id`, `sid5` (ставиться `{subid}`), `category`,
 - У файлі API підміняється константа `TL_OID` на значення з UI/конфіга (токен `TL_TOKEN` залишається незмінним).
 - Hidden inputs: `user_country`, `offer_name`, `category`, `_sub_id_2`, `_subid`.
 
+### ShakesPro (нове)
+- У файлі API `shakespro.php` підміняється константа `OFFER_ID` на значення з UI/конфіга (інші константи, такі як `SHAKES_API_KEY` та `SHAKES_DOMAIN`, залишаються фіксованими в шаблоні).
+- Під час застосування у форми додаються приховані інпути: `user_country`, `offer_name`, `category`, `_sub_id_2`, `_subid`.
+
 ## REST API бекенду
 - GET `/api/apis` — список файлів у `apis/`.
 - GET `/api/sites` — список сайтів у `sites/`.
