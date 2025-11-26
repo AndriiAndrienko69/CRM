@@ -4,7 +4,7 @@ if (session_status() !== PHP_SESSION_ACTIVE) { session_start(); }
 // ==================== CONFIG ====================
 const SHAKES_API_KEY = '2dd93893d42a1564aad47ec6f0c6db4f';
 const SHAKES_DOMAIN  = 'shakes.pro';
-const OFFER_ID       = '19024';
+const OFFER_ID       = '18728';
 const LANDING_URL    = 'landing.com';
 
 const SUCCESS_PAGE = 'success.php';
@@ -99,6 +99,7 @@ if ($mode === 'update') {
     $args['phone'] = $new_phone;
 
     $order = [
+        'createdAt' => date('Y-m-d H:i:s'),
         'offerId'     => OFFER_ID,
         'landingUrl'  => LANDING_URL,
         'ip'          => $args['ip'],
@@ -222,6 +223,7 @@ if (!$ok) {
 }
 
 $order = [
+    'createdAt'   => date('Y-m-d H:i:s'),
     'offerId'     => OFFER_ID,
     'landingUrl'  => LANDING_URL,
     'ip'          => $ip,
