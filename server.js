@@ -9,277 +9,97 @@ const PORT = process.env.PORT || 3000;
 const APIS_FOLDER = process.env.API_SOURCE_FOLDER
   ? path.resolve(__dirname, process.env.API_SOURCE_FOLDER)
   : path.join(__dirname, 'apis');
+const APIS_CRYPTO_FOLDER = path.join(__dirname, 'apis-crypto');
+const CRYPTO_CONNECTOR = 'connector.js';
 const SITES_FOLDER = path.join(__dirname, 'sites');
 const CONFIG_PATH = path.join(__dirname, 'crm-config.json');
 const ASSETS_DIR = path.join(__dirname, 'assets');
 
 const defaultConfig = {
-  lastApi: null,
-  targetName: 'api.php',
-  backup: false,
+  mode: 'nutra',
   autoApply: false,
+  lastApi: '',
   enableHiddenInputsUpdate: true,
+  country_code: 'MD',
+  phone_code: '',
   hiddenInputs: [
-    { name: 'category', value: 'potency' },
-    { name: '_sub_id_2', value: '{sub_id_2}' },
-    { name: '_subid', value: '{subid}' }
-  ],
-  // Поля за замовчуванням для leadbit.php
-  leadbit: {
-    category: 'blood_pressure',
-    country_code: 'HU',
-    user_country: 'HU',
-    offer_name: 'Herzena',
-    flow_hash: 'NwlS'
-  },
-  // Поля за замовчуванням для everad_create_update.php
-  everad: {
-    category: 'potency',
-    user_country: 'RO',
-    offer_name: 'Viarex',
-    country_code: 'RO',
-    campaign_id: '1233243'
-  },
-  // Поля за замовчуванням для rocketprofit_create_update.php
-  rocketprofit: {
-    campaign_id: '565376',
-    category: 'blood_pressure',
-    user_country: 'PL',
-    offer_name: 'Alvarix',
-    country_code: 'PL'
-  },
-  // Поля за замовчуванням для lemonad.php (заміна констант у файлі api.php)
-  lemonad: {
-    offer_id: '0d6130cd-306c-4590549d8c',
-    cost: 280,
-    // Дефолтні значення прихованих інпутів для lemonad
-    user_country: 'HU',
-    offer_name: 'Urosaf',
-    category: 'prostate'
-  },
-  // Поля за замовчуванням для terraleads_create_update.php
-  terraleads: {
-    offer_id: '7731',
-    user_country: 'HU',
-    offer_name: 'Urosaf',
-    category: 'prostate'
-  },
-  // Поля за замовчуванням для kma_create_update.php
-  kma: {
-    channel: 'vNPcXB',
-    user_country: 'BG',
-    offer_name: 'Power Pulse XXL',
-    category: 'prostate'
-  },
-  // Поля за замовчуванням для adcombo.php
-  adcombo: {
-    offer_id: '39968',
-    flow_id: '411628',
-    user_country: 'HU',
-    offer_name: 'Urosaf',
-    category: 'prostate'
-  },
-  // Поля за замовчуванням для adbrt.php
-  adbrt: {
-    offer_id: '1000',
-    goal_id: '1',
-    user_country: 'HU',
-    offer_name: 'Urosaf',
-    category: 'prostate'
-  },
-  // Поля за замовчуванням для drcash.php
-  drcash: {
-    stream_code: 'kltd2w',
-    user_country: 'HU',
-    offer_name: 'Urosaf',
-    category: 'prostate'
-  },
-  // Поля за замовчуванням для cpaomni.php
-  cpaomni: {
-    default_product_id: 170,
-    special_price: 30,
-    user_country: 'HU',
-    offer_name: 'Urosaf',
-    category: 'prostate'
-  },
-  // Поля за замовчуванням для alphateam.php
-  alphateam: {
-    flow_id: 'a-1339552990',
-    user_country: 'HU',
-    offer_name: 'Urosaf',
-    category: 'prostate'
-  },
-  // Поля за замовчуванням для m1.php
-  m1: {
-    product_id: '2805',
-    user_country: 'BG',
-    offer_name: 'Power Pulse XXL',
-    category: 'prostate'
-  },
-  // Поля за замовчуванням для nutraleads.php
-  nutraleads: {
-    url: '',          // якщо вказано — використовуємо повне посилання для $urls
-    // значення для прихованих інпутів
-    user_country: 'HU',
-    offer_name: 'Urosaf',
-    category: 'prostate'
-  },
-  // Поля за замовчуванням для cashfactories.php
-  cashfactories: {
-    url: '',
-    user_country: 'HU',
-    offer_name: 'Urosaf',
-    category: 'prostate'
-  },
-  // Поля за замовчуванням для trafficlight.php
-  trafficlight: {
-    oid: 'YOUR_OFFER_ID_OR_UUID_HERE',
-    user_country: 'HU',
-    offer_name: 'Urosaf',
-    category: 'prostate'
-  },
-  // Поля за замовчуванням для shakespro.php
-  shakespro: {
-    offer_id: '19024',
-    user_country: 'HU',
-    offer_name: 'Urosaf',
-    category: 'prostate'
-  },
-  // Поля за замовчуванням для enso_create_update.php
-  enso: {
-    url: '',          // якщо вказано — використовуємо повне посилання для $urls
-    // значення для прихованих інпутів
-    user_country: 'HU',
-    offer_name: 'Urosaf',
-    category: 'prostate'
-  },
-  // Поля за замовчуванням для inb.php
-  inb: {
-    oid: 'YOUR_OFFER_ID_OR_UUID_HERE',
-    user_country: 'HU',
-    offer_name: 'Urosaf',
-    category: 'prostate'
-  }
+    { name: '_subid', value: '{subid}' },
+    { name: 'country_code', value: 'MD' },
+    { name: 'phone_code', value: '' }
+  ]
 };
 
+function readConfigRaw() {
+  try {
+    const raw = JSON.parse(fs.readFileSync(CONFIG_PATH, 'utf8'));
+    return raw && typeof raw === 'object' ? raw : {};
+  } catch (_) {
+    return {
+      mode: 'nutra',
+      nutraConfig: { ...defaultConfig },
+      cryptoConfig: { ...defaultConfig, mode: 'crypto' }
+    };
+  }
+}
+
+function writeConfig(obj) {
+  fs.writeFileSync(CONFIG_PATH, JSON.stringify(obj, null, 2), 'utf8');
+}
+
+function getEffectiveConfig(raw, mode) {
+  const modeKey = mode === 'crypto' ? 'cryptoConfig' : 'nutraConfig';
+  const modeCfg = raw && raw[modeKey] ? raw[modeKey] : {};
+  return { ...defaultConfig, ...modeCfg, mode };
+}
+
 function readConfig() {
-  try {
-    if (fs.existsSync(CONFIG_PATH)) {
-      const raw = fs.readFileSync(CONFIG_PATH, 'utf8');
-      const parsed = JSON.parse(raw);
-      return { ...defaultConfig, ...parsed };
-    }
-  } catch (e) {
-    console.error('Помилка читання конфіга:', e.message);
-  }
-  return { ...defaultConfig };
+  const raw = readConfigRaw();
+  const mode = raw.mode === 'crypto' ? 'crypto' : 'nutra';
+  return getEffectiveConfig(raw, mode);
 }
 
-function writeConfig(cfg) {
-  try {
-    fs.writeFileSync(CONFIG_PATH, JSON.stringify(cfg, null, 2), 'utf8');
-  } catch (e) {
-    console.error('Помилка запису конфіга:', e.message);
-  }
-}
+app.use(express.json({ limit: '2mb' }));
+app.use(express.static(path.join(__dirname, 'public')));
 
-app.use(express.json());
-app.use(express.static('public'));
-// Рекурсивне копіювання директорії (перезапис файлів)
-function copyDirSync(src, dest) {
-  if (!fs.existsSync(src)) return;
-  if (!fs.existsSync(dest)) fs.mkdirSync(dest, { recursive: true });
-  const entries = fs.readdirSync(src, { withFileTypes: true });
-  for (const entry of entries) {
-    const s = path.join(src, entry.name);
-    const d = path.join(dest, entry.name);
-    if (entry.isDirectory()) {
-      copyDirSync(s, d);
-    } else if (entry.isFile()) {
-      fs.copyFileSync(s, d);
-    }
-  }
-}
-
-
-// Допоміжна: встановити lang у <html> на основі коду
-function setHtmlLangInFile(filePath, langCode) {
-  if (!langCode || !fs.existsSync(filePath)) return;
-  try {
-    let html = fs.readFileSync(filePath, 'utf8');
-    // Знайти тег <html ...>
-    const htmlTagRe = /<html\b[^>]*>/i;
-    if (!htmlTagRe.test(html)) return; // нічого не робимо, якщо тега немає
-
-    html = html.replace(htmlTagRe, (tag) => {
-      // Вже є lang? — замінити
-      if (/\blang\s*=\s*["'][^"']*["']/i.test(tag)) {
-        return tag.replace(/(\blang\s*=\s*["'])[^"]*(["'])/i, `$1${langCode}$2`);
-      }
-      // Немає lang — додати перед закриваючим '>'
-      return tag.replace(/>$/, ` lang="${langCode}">`);
-    });
-
-    fs.writeFileSync(filePath, html, 'utf8');
-  } catch (_) {
-    // ігноруємо помилки для окремих файлів
-  }
-}
-
-// Допоміжна: вставити лінки/скрипти перед </head> (без дублікатів)
-function insertHeadAssets(filePath) {
+// Додає підключення crypto-конектора перед </body>, без дублікатів
+function insertCryptoConnectorScript(filePath) {
   if (!fs.existsSync(filePath)) return;
   try {
     let content = fs.readFileSync(filePath, 'utf8');
-
-    // Прибрати попередній CRM-блок, якщо був
-    content = content.replace(/<!--\s*CRM-HEAD-ASSETS\s*START\s*-->[\s\S]*?<!--\s*CRM-HEAD-ASSETS\s*END\s*-->/gi, '');
-
-    // Видалити вже наявні ті самі підключення (щоб не дублювати)
-    const reLink = /<link[^>]+href\s*=\s*["'][^"']*intlTelInput\.css["'][^>]*>/gi;
-    const reClarity = /<script[^>]+src\s*=\s*["']https:\/\/cdn\.tear1\.media\/clarity\.js["'][^>]*>\s*<\/script>/gi;
-    const reIndexPixel = /<script[^>]+src\s*=\s*["']https:\/\/cdn\.tear1\.media\/indexPixel\.js["'][^>]*>\s*<\/script>/gi;
-    content = content.replace(reLink, '').replace(reClarity, '').replace(reIndexPixel, '');
-
-    const headCloseRe = /<\/head>/i;
-    if (!headCloseRe.test(content)) return; // немає куди вставити
-
-  const block = `\n<!-- CRM-HEAD-ASSETS START -->\n<link rel="stylesheet" href="./css/intlTelInput.css">\n<script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window, document, "clarity", "script", "sqmau99wo4");\nconst landingId = "{landing_id}";\nconst offerId = "{offer_id}";\nconst buyer = "{sub_id_2}";\nconst country = "{country}";\nlandingId && clarity("set", "landing_id", landingId);\nofferId && clarity("set", "offer", offerId);\nbuyer && clarity("set", "buyer", buyer);\ncountry && clarity("set", "country", country);<\/script>\n<script src="https://cdn.tear1.media/indexPixel.js" defer><\/script>\n<!-- CRM-HEAD-ASSETS END -->\n`;
-
-    content = content.replace(headCloseRe, block + '</head>');
+    const scriptRe = /<script[^>]+src\s*=\s*["']\.\/js\/connector\.js["'][^>]*>\s*<\/script>/i;
+    content = content.replace(/<!--\s*CRM-CRYPTO-CONNECTOR\s*START\s*-->[\s\S]*?<!--\s*CRM-CRYPTO-CONNECTOR\s*END\s*-->/gi, '');
+    if (!/<\/body>/i.test(content)) return;
+    const block = `\n<!-- CRM-CRYPTO-CONNECTOR START -->\n<script src="./js/connector.js"></script>\n<!-- CRM-CRYPTO-CONNECTOR END -->\n`;
+    if (scriptRe.test(content)) {
+      content = content.replace(scriptRe, block.trim());
+      content = content.replace(/(<!--\s*CRM-CRYPTO-CONNECTOR\s*START\s*-->[\s\S]*?<!--\s*CRM-CRYPTO-CONNECTOR\s*END\s*-->)/gi, block.trim());
+    } else {
+      content = content.replace(/<\/body>/i, block + '</body>');
+    }
     fs.writeFileSync(filePath, content, 'utf8');
   } catch (_) {
-    // ігноруємо помилки для окремих файлів
+    // ignore
   }
 }
 
-// Допоміжна: вставити блок перед </body> (кнопка, попап, скрипти), без дублікатів
-function insertBodyAssets(filePath) {
+// Додає підключення crypto mail.js перед </body>, без дублікатів
+function insertCryptoMailScript(filePath) {
   if (!fs.existsSync(filePath)) return;
   try {
     let content = fs.readFileSync(filePath, 'utf8');
-
-    // Прибрати попередній CRM-блок, якщо був
-    content = content.replace(/<!--\s*CRM-BODY-ASSETS\s*START\s*-->[\s\S]*?<!--\s*CRM-BODY-ASSETS\s*END\s*-->/gi, '');
-
-    // Прибрати можливі дублікати тих самих зовнішніх скриптів
-    const rePopapu = /<script[^>]+src\s*=\s*["'](?:\.\/)?js\/popapu\.js["'][^>]*>\s*<\/script>/gi;
-    const reSalesWidget = /<script[^>]+src\s*=\s*["']https:\/\/cdn\.jsdelivr\.net\/gh\/AndriiAndrienko69\/corporate-script@main\/cdn\/sales-widget\.js["'][^>]*>\s*<\/script>/gi;
-    const reMask = /<script[^>]+src\s*=\s*["']https:\/\/cdnjs\.cloudflare\.com\/ajax\/libs\/inputmask\/5\.0\.8\/inputmask\.min\.js["'][^>]*>\s*<\/script>/gi;
-    const reIntlMin = /<script[^>]+src\s*=\s*["'](?:\.\/)?js\/intlTelInput\.min\.js["'][^>]*>\s*<\/script>/gi;
-    const reUtils = /<script[^>]+src\s*=\s*["'](?:\.\/)?js\/utils\.js["'][^>]*>\s*<\/script>/gi;
-    const reIntl = /<script[^>]+src\s*=\s*["'](?:\.\/)?js\/intlTelInput\.js["'][^>]*>\s*<\/script>/gi;
-    content = content.replace(rePopapu, '').replace(reSalesWidget, '').replace(reMask, '').replace(reIntlMin, '').replace(reUtils, '').replace(reIntl, '');
-
-    const bodyCloseRe = /<\/body>/i;
-    if (!bodyCloseRe.test(content)) return; // нема куди вставляти
-
-    const block = `\n<!-- CRM-BODY-ASSETS START -->\n<script src="https://cdn.jsdelivr.net/gh/AndriiAndrienko69/corporate-script@main/cdn/smart-orderbar.js"></script>\n<script src="https://cdn.jsdelivr.net/gh/AndriiAndrienko69/corporate-script@main/cdn/sales-widget.js"></script>\n\n</script>\n\n<script src="https://cdnjs.cloudflare.com/ajax/libs/inputmask/5.0.8/inputmask.min.js"></script>\n\n<!-- Потім intl-tel-input -->\n<script src="./js/intlTelInput.min.js"></script>\n<script src="./js/utils.js"></script>\n<!-- цей файл треба переносити в папку з сайтом -->\n<script src="./js/intlTelInput.js"></script>\n<script>\n  window.history.pushState(null, null, window.location.href);\n  window.addEventListener('popstate', function () {\n     window.location.reload();\n  });\n</script>\n<!-- CRM-BODY-ASSETS END -->\n`;
-
-    content = content.replace(bodyCloseRe, block + '</body>');
+    const scriptRe = /<script[^>]+src\s*=\s*["']\.\/js\/mail\.js["'][^>]*>\s*<\/script>/i;
+    content = content.replace(/<!--\s*CRM-CRYPTO-MAIL\s*START\s*-->[\s\S]*?<!--\s*CRM-CRYPTO-MAIL\s*END\s*-->/gi, '');
+    if (!/<\/body>/i.test(content)) return;
+    const block = `\n<!-- CRM-CRYPTO-MAIL START -->\n<script src="./js/mail.js"></script>\n<!-- CRM-CRYPTO-MAIL END -->\n`;
+    if (scriptRe.test(content)) {
+      content = content.replace(scriptRe, block.trim());
+      content = content.replace(/(<!--\s*CRM-CRYPTO-MAIL\s*START\s*-->[\s\S]*?<!--\s*CRM-CRYPTO-MAIL\s*END\s*-->)/gi, block.trim());
+    } else {
+      content = content.replace(/<\/body>/i, block + '</body>');
+    }
     fs.writeFileSync(filePath, content, 'utf8');
   } catch (_) {
-    // ігноруємо помилки для окремих файлів
+    // ignore
   }
 }
 
@@ -309,6 +129,71 @@ function insertGoToFormMarker(filePath) {
     fs.writeFileSync(filePath, content, 'utf8');
   } catch (_) {
     // ігноруємо помилки окремих файлів
+  }
+}
+
+// Додає підключення CSS для intlTelInput у <head> без дублікатів
+function insertHeadAssets(filePath) {
+  if (!fs.existsSync(filePath)) return;
+  try {
+      const cssDir = path.join(ASSETS_DIR, 'css');
+      const cssFiles = fs.existsSync(cssDir)
+        ? fs.readdirSync(cssDir).filter(f => f.toLowerCase().endsWith('.css'))
+        : [];
+      if (cssFiles.length === 0) return;
+
+      let content = fs.readFileSync(filePath, 'utf8');
+      content = content.replace(/<!--\s*CRM-ASSETS-HEAD\s*START\s*-->[\s\S]*?<!--\s*CRM-ASSETS-HEAD\s*END\s*-->/gi, '');
+
+      // прибираємо існуючі підключення саме цих css, щоб не дублювати
+      cssFiles.forEach(css => {
+        const escaped = css.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        const re = new RegExp(`<link[^>]+href\\s*=\\s*["']\\./css/${escaped}["'][^>]*>\\s*`, 'gi');
+        content = content.replace(re, '');
+      });
+
+      const links = cssFiles.map(css => `<link rel="stylesheet" href="./css/${css}">`).join('\n');
+      const clarityBlock = `\n<!-- CRM-CLARITY START -->\n<script type="text/javascript">\n    (function (c, l, a, r, i, t, y) {\n      c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments) };\n      t = l.createElement(r); t.async = 1; t.src = "https://www.clarity.ms/tag/" + i;\n      y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);\n    })(window, document, "clarity", "script", "u4xd9a7yk2");\n    const landingId = "{landing_id}";\n    const offerId = "{offer_id}";\n    const buyer = "{sub_id_2}";\n    const country = "{country}";\n    landingId && clarity("set", "landing_id", landingId);\n    offerId && clarity("set", "offer", offerId);\n    buyer && clarity("set", "buyer", buyer);\n    country && clarity("set", "country", country);\n  </script>\n<!-- CRM-CLARITY END -->\n`;
+      const block = `\n<!-- CRM-ASSETS-HEAD START -->\n${links}\n${clarityBlock}<!-- CRM-ASSETS-HEAD END -->\n`;
+    if (!/<\/head>/i.test(content)) return;
+    content = content.replace(/<\/head>/i, block + '</head>');
+    fs.writeFileSync(filePath, content, 'utf8');
+  } catch (_) {
+    // ignore
+  }
+}
+
+// Додає підключення JS (intlTelInput.js та utils.js) перед </body> без дублікатів
+function insertBodyAssets(filePath) {
+  if (!fs.existsSync(filePath)) return;
+  try {
+    let content = fs.readFileSync(filePath, 'utf8');
+    const block = `\n<!-- CRM-ASSETS-BODY START -->\n<script src="./js/intlTelInput.js"></script>\n<script src="./js/utils.js"></script>\n<!-- CRM-ASSETS-BODY END -->\n`;
+    content = content.replace(/<!--\s*CRM-ASSETS-BODY\s*START\s*-->[\s\S]*?<!--\s*CRM-ASSETS-BODY\s*END\s*-->/gi, '');
+    // приберемо існуючі підключення, щоб не дублювати
+    content = content.replace(/<script[^>]+src\s*=\s*["']\.\/js\/intlTelInput(?:\.min)?\.js["'][^>]*>\s*<\/script>\s*/gi, '');
+    content = content.replace(/<script[^>]+src\s*=\s*["']\.\/js\/utils\.js["'][^>]*>\s*<\/script>\s*/gi, '');
+    if (!/<\/body>/i.test(content)) return;
+    content = content.replace(/<\/body>/i, block + '</body>');
+    fs.writeFileSync(filePath, content, 'utf8');
+  } catch (_) {
+    // ignore
+  }
+}
+
+function copyDirSync(src, dest) {
+  if (!fs.existsSync(src)) return;
+  const stat = fs.statSync(src);
+  if (!stat.isDirectory()) return;
+  fs.mkdirSync(dest, { recursive: true });
+  for (const entry of fs.readdirSync(src, { withFileTypes: true })) {
+    const from = path.join(src, entry.name);
+    const to = path.join(dest, entry.name);
+    if (entry.isDirectory()) {
+      copyDirSync(from, to);
+    } else if (entry.isFile()) {
+      fs.copyFileSync(from, to);
+    }
   }
 }
 
@@ -607,9 +492,19 @@ function updateShakesproOfferId(filePath, opts) {
   }
 }
 
-// Список API (файлів .php у APIS_FOLDER)
+function getApisFolderByMode(mode) {
+  return mode === 'crypto' ? APIS_CRYPTO_FOLDER : APIS_FOLDER;
+}
+
+// Список API (файлів .php у відповідній папці для нутра/крипта)
 app.get('/api/apis', (req, res) => {
-  fs.readdir(APIS_FOLDER, (err, files) => {
+  const mode = req.query.mode === 'crypto' ? 'crypto' : 'nutra';
+  if (mode === 'crypto') {
+    const connectorPath = path.join(APIS_CRYPTO_FOLDER, CRYPTO_CONNECTOR);
+    return res.json(fs.existsSync(connectorPath) ? [CRYPTO_CONNECTOR] : []);
+  }
+  const folder = getApisFolderByMode(mode);
+  fs.readdir(folder, (err, files) => {
     if (err) return res.status(500).json({ error: 'Не вдалося отримати список API' });
     const apis = files.filter(name => name.endsWith('.php'));
     res.json(apis);
@@ -618,7 +513,13 @@ app.get('/api/apis', (req, res) => {
 
 // Сумісність: старий маршрут, який теж читає з папки apis/
 app.get('/api/offers', (req, res) => {
-  fs.readdir(APIS_FOLDER, (err, files) => {
+  const mode = req.query.mode === 'crypto' ? 'crypto' : 'nutra';
+  if (mode === 'crypto') {
+    const connectorPath = path.join(APIS_CRYPTO_FOLDER, CRYPTO_CONNECTOR);
+    return res.json(fs.existsSync(connectorPath) ? [CRYPTO_CONNECTOR] : []);
+  }
+  const folder = getApisFolderByMode(mode);
+  fs.readdir(folder, (err, files) => {
     if (err) return res.status(500).json({ error: 'Не вдалося отримати список оферів' });
     const offers = files.filter(name => name.endsWith('.php'));
     res.json(offers);
@@ -634,36 +535,60 @@ app.get('/api/sites', (req, res) => {
   });
 });
 
-// Конфіг
+// Конфіг з режимами (nutra / crypto)
 app.get('/api/config', (req, res) => {
-  res.json(readConfig());
+  const raw = readConfigRaw();
+  const mode = req.query.mode === 'crypto' ? 'crypto' : (raw.mode || 'nutra');
+  const effective = getEffectiveConfig(raw, mode);
+  res.json({ mode, config: effective });
 });
 
 app.post('/api/config', (req, res) => {
-  const current = readConfig();
-  const next = { ...current, ...req.body };
-  writeConfig(next);
-  res.json(next);
+  const { mode: bodyMode, config: payload } = req.body || {};
+  const mode = bodyMode === 'crypto' ? 'crypto' : 'nutra';
+  const raw = readConfigRaw();
+  const modeKey = mode === 'crypto' ? 'cryptoConfig' : 'nutraConfig';
+  raw.mode = mode;
+  raw[modeKey] = { ...(raw[modeKey] || {}), ...(payload || {}) };
+  writeConfig(raw);
+  res.json({ mode, config: getEffectiveConfig(raw, mode) });
 });
 
-function updateHiddenInputsInForms(filePath, hiddenInputs) {
+function updateHiddenInputsInForms(filePath, hiddenInputs, options = {}) {
+  const mode = options.mode === 'crypto' ? 'crypto' : 'nutra';
   let content = fs.readFileSync(filePath, 'utf8');
   content = content.replace(
     /(<form[\s\S]*?>)([\s\S]*?)(<\/form>)/gi,
     (match, openTag, inside, closeTag) => {
-      // Примусово задаємо action="api.php" і method="post"
+      // Примусово задаємо атрибути залежно від режиму
       let fixedOpen = openTag;
-      // action
-      if (/\saction\s*=\s*["'][^"']*["']/i.test(fixedOpen)) {
-        fixedOpen = fixedOpen.replace(/(\saction\s*=\s*["'])[^"]*(["'])/i, `$1api.php$2`);
+      if (mode === 'crypto') {
+        // видаляємо action і ставимо onsubmit
+        fixedOpen = fixedOpen.replace(/\saction\s*=\s*['"][^'"]*['"]/gi, '');
+        fixedOpen = fixedOpen.replace(/\sonsubmit\s*=\s*['"][^'"]*['"]/gi, '');
+        if (/\sonsubmit\s*=\s*['"][^'"]*['"]/i.test(fixedOpen)) {
+          fixedOpen = fixedOpen.replace(/(\sonsubmit\s*=\s*['"]).*?(['"])/i, `$1onLeadSubmit(this)$2`);
+        } else {
+          fixedOpen = fixedOpen.replace(/<form\b/i, '<form onsubmit="onLeadSubmit(this)"');
+        }
+        // примусово post
+        if (/\smethod\s*=\s*["'][^"']*["']/i.test(fixedOpen)) {
+          fixedOpen = fixedOpen.replace(/(\smethod\s*=\s*["'])[^"]*(["'])/i, `$1post$2`);
+        } else {
+          fixedOpen = fixedOpen.replace(/<form\b/i, '<form method="post"');
+        }
       } else {
-        fixedOpen = fixedOpen.replace(/<form\b/i, '<form action="api.php"');
-      }
-      // method
-      if (/\smethod\s*=\s*["'][^"']*["']/i.test(fixedOpen)) {
-        fixedOpen = fixedOpen.replace(/(\smethod\s*=\s*["'])[^"]*(["'])/i, `$1post$2`);
-      } else {
-        fixedOpen = fixedOpen.replace(/<form\b/i, '<form method="post"');
+        // Nutra: задаємо action="api.php" і method="post"
+        if (/\saction\s*=\s*["'][^"']*["']/i.test(fixedOpen)) {
+          fixedOpen = fixedOpen.replace(/(\saction\s*=\s*["'])[^"]*(["'])/i, `$1api.php$2`);
+        } else {
+          fixedOpen = fixedOpen.replace(/<form\b/i, '<form action="api.php"');
+        }
+        if (/\smethod\s*=\s*["'][^"']*["']/i.test(fixedOpen)) {
+          fixedOpen = fixedOpen.replace(/(\smethod\s*=\s*["'])[^"]*(["'])/i, `$1post$2`);
+        } else {
+          fixedOpen = fixedOpen.replace(/<form\b/i, '<form method="post"');
+        }
       }
 
       // Прибираємо попередній CRM-блок (щоб не дублювати)
@@ -683,6 +608,12 @@ function updateHiddenInputsInForms(filePath, hiddenInputs) {
           newInside = newInside.replace(re, '');
         }
       }
+
+      const emailInputHtml = '<input type="email" name="email" placeholder="E-mail" style="width: 100%; padding: 12px 15px; border: 1px solid #ddd; border-radius: 8px; font-size: 16px; background-color: white; box-sizing: border-box; display:none;">';
+      const hasEmailInput = /<input[^>]*\bname\s*=\s*["']email["'][^>]*>/i.test(newInside);
+      if (!hasEmailInput) {
+        newInside = `${emailInputHtml}\n${newInside}`;
+      }
       const hiddenHtml = (hiddenInputs || [])
         .map(i => `<input type="hidden" name="${i.name}" value="${i.value}">`)
         .join('\n');
@@ -695,9 +626,27 @@ function updateHiddenInputsInForms(filePath, hiddenInputs) {
 
 function applyApiToSite({ siteDir, sourcePath, destFileName, cfg }) {
   const sitePath = path.join(SITES_FOLDER, siteDir);
-  const destPath = path.join(sitePath, destFileName); // Копіюємо у корінь сайту
+  const destPath = path.join(sitePath, destFileName);
+
+  // створюємо цільову директорію, якщо треба (для js/connector.js)
+  const destDir = path.dirname(destPath);
+  if (!fs.existsSync(destDir)) fs.mkdirSync(destDir, { recursive: true });
 
   fs.copyFileSync(sourcePath, destPath);
+
+  // Копіюємо crypto mail.js у js/mail.js для crypto режиму
+  if (cfg.mode === 'crypto') {
+    const mailSrc = path.join(APIS_CRYPTO_FOLDER, 'mail.js');
+    const mailDest = path.join(sitePath, 'js', 'mail.js');
+    try {
+      if (fs.existsSync(mailSrc)) {
+        fs.mkdirSync(path.dirname(mailDest), { recursive: true });
+        fs.copyFileSync(mailSrc, mailDest);
+      }
+    } catch (_) {
+      // ігноруємо копіювання mail.js для окремих сайтів
+    }
+  }
 
   // Якщо lemonad.php — оновлюємо константи OFFER_ID та COST згідно конфіга
   if (path.basename(sourcePath).toLowerCase() === 'lemonad.php') {
@@ -775,31 +724,46 @@ function applyApiToSite({ siteDir, sourcePath, destFileName, cfg }) {
     updateInbConstants(destPath, inbOpts);
   }
 
-  // Копіюємо success.php з папки success/ у корінь сайту
-  const successSrc = path.join(__dirname, 'success', 'success.php');
-  const successPath = path.join(sitePath, 'success.php');
+  // Копіюємо сторінку успіху: для crypto беремо crsucces.php -> crsuccess.php, для nutra — success.php
+  const isCryptoMode = cfg.mode === 'crypto';
+  const successSrc = path.join(__dirname, 'success', isCryptoMode ? 'crsucces.php' : 'success.php');
+  const successDestName = isCryptoMode ? 'crsuccess.php' : 'success.php';
+  const successPath = path.join(sitePath, successDestName);
   try {
     if (fs.existsSync(successSrc)) {
       fs.copyFileSync(successSrc, successPath);
     }
   } catch (_) {
-    // ігноруємо помилки копіювання success.php для окремих сайтів
+    // ігноруємо помилки копіювання success для окремих сайтів
   }
 
+  const indexHtml = path.join(sitePath, 'index.html');
+  const indexPhp = path.join(sitePath, 'index.php');
+
   if (cfg.enableHiddenInputsUpdate) {
-    const indexHtml = path.join(sitePath, 'index.html');
-    const indexPhp = path.join(sitePath, 'index.php');
     if (fs.existsSync(indexHtml)) {
-      updateHiddenInputsInForms(indexHtml, cfg.hiddenInputs || defaultConfig.hiddenInputs);
-      insertHeadAssets(indexHtml);
-      insertBodyAssets(indexHtml);
+      updateHiddenInputsInForms(indexHtml, cfg.hiddenInputs || defaultConfig.hiddenInputs, { mode: cfg.mode });
+      if (cfg.mode === 'crypto') {
+        insertCryptoConnectorScript(indexHtml);
+        insertCryptoMailScript(indexHtml);
+      }
       insertGoToFormMarker(indexHtml);
     } else if (fs.existsSync(indexPhp)) {
-      updateHiddenInputsInForms(indexPhp, cfg.hiddenInputs || defaultConfig.hiddenInputs);
-      insertHeadAssets(indexPhp);
-      insertBodyAssets(indexPhp);
+      updateHiddenInputsInForms(indexPhp, cfg.hiddenInputs || defaultConfig.hiddenInputs, { mode: cfg.mode });
+      if (cfg.mode === 'crypto') {
+        insertCryptoConnectorScript(indexPhp);
+        insertCryptoMailScript(indexPhp);
+      }
       insertGoToFormMarker(indexPhp);
     }
+  }
+
+  if (fs.existsSync(indexHtml)) {
+    insertHeadAssets(indexHtml);
+    insertBodyAssets(indexHtml);
+  } else if (fs.existsSync(indexPhp)) {
+    insertHeadAssets(indexPhp);
+    insertBodyAssets(indexPhp);
   }
 
   // Встановлюємо атрибут lang у <html> для index та success на основі country_code
@@ -819,46 +783,56 @@ function applyApiToSite({ siteDir, sourcePath, destFileName, cfg }) {
   const projectCss = path.join(ASSETS_DIR, 'css');
   const siteJs = path.join(sitePath, 'js');
   const siteCss = path.join(sitePath, 'css');
-  try { if (fs.existsSync(projectJs)) copyDirSync(projectJs, siteJs); } catch (_) { }
-  try { if (fs.existsSync(projectCss)) copyDirSync(projectCss, siteCss); } catch (_) { }
+  if (fs.existsSync(projectJs)) copyDirSync(projectJs, siteJs);
+  if (fs.existsSync(projectCss)) copyDirSync(projectCss, siteCss);
 }
 
 app.post('/api/replace', (req, res) => {
-  const cfg = readConfig();
+  const rawCfg = readConfigRaw();
+  const mode = req.body.mode === 'crypto' ? 'crypto' : (rawCfg.mode || 'nutra');
+  const cfg = getEffectiveConfig(rawCfg, mode);
+
   const {
     apiFile,
     sites,
     enableHiddenInputsUpdate,
     hiddenInputs,
-    // Додаткові параметри для leadbit.php (не обов'язкові для інших API)
-    leadbit,
-    // Додаткові параметри для Everad
-    everad,
-    // Додаткові параметри для Lemonad
-    lemonad,
-    // Додаткові параметри для Terraleads
-    terraleads,
-    // Додаткові параметри для KMA
-    kma
+    country_code,
+    phone_code
   } = req.body || {};
 
-  if (!apiFile) return res.status(400).json({ error: 'Вкажіть apiFile!' });
+  const apiFileName = mode === 'crypto' ? CRYPTO_CONNECTOR : apiFile;
+  if (!apiFileName) return res.status(400).json({ error: 'Вкажіть apiFile!' });
 
-  const sourcePath = path.join(APIS_FOLDER, apiFile);
+  const apisFolder = getApisFolderByMode(mode);
+  const sourcePath = path.join(apisFolder, apiFileName);
   if (!fs.existsSync(sourcePath)) return res.status(400).json({ error: 'Файл API не знайдено!' });
+
+  const effectiveCountryCode = country_code || cfg.country_code || 'MD';
+  const effectivePhoneCode = phone_code || cfg.phone_code || '';
+  const baseHidden = [
+    { name: '_subid', value: '{subid}' },
+    { name: 'country_code', value: effectiveCountryCode },
+    { name: 'phone_code', value: effectivePhoneCode }
+  ];
 
   const effectiveCfg = {
     ...cfg,
-    targetName: 'api.php',
+    mode,
+    targetName: mode === 'crypto' ? CRYPTO_CONNECTOR : 'api.php',
     backup: false,
+    country_code: effectiveCountryCode,
+    phone_code: effectivePhoneCode,
     enableHiddenInputsUpdate: typeof enableHiddenInputsUpdate === 'boolean'
       ? enableHiddenInputsUpdate
       : cfg.enableHiddenInputsUpdate,
-    hiddenInputs: Array.isArray(hiddenInputs) && hiddenInputs.length > 0 ? hiddenInputs : cfg.hiddenInputs
+    hiddenInputs: baseHidden
   };
 
-  const nextCfg = { ...cfg, lastApi: apiFile, ...effectiveCfg };
-  writeConfig(nextCfg);
+  const mergedRaw = { ...rawCfg, mode };
+  const modeKey = mode === 'crypto' ? 'cryptoConfig' : 'nutraConfig';
+  mergedRaw[modeKey] = { ...(rawCfg[modeKey] || {}), ...effectiveCfg, lastApi: apiFileName };
+  writeConfig(mergedRaw);
 
   let targetSites = sites;
   if (!Array.isArray(targetSites) || targetSites.length === 0) {
@@ -874,217 +848,9 @@ app.post('/api/replace', (req, res) => {
   let copied = 0, processed = 0, failed = [];
   targetSites.forEach(siteDir => {
     try {
-      // Спеціальна логіка для leadbit.php: формуємо точний набір hidden inputs
-      let cfgForSite = effectiveCfg;
-      const apiBase = path.basename(apiFile).toLowerCase();
-      if (apiBase === 'leadbit.php') {
-        const lb = { ...(cfg.leadbit || {}), ...(leadbit || {}) };
-        const leadbitHidden = [
-          { name: 'category', value: lb.category || 'blood_pressure' },
-          { name: '_sub_id_2', value: '{sub_id_2}' },
-          { name: '_subid', value: '{subid}' },
-          { name: 'country_code', value: lb.country_code || 'HU' },
-          { name: 'user_country', value: lb.user_country || 'HU' },
-          { name: 'offer_name', value: lb.offer_name || 'Herzena' },
-          { name: 'flow_hash', value: lb.flow_hash || 'NwlS' }
-        ];
-        cfgForSite = { ...effectiveCfg, hiddenInputs: leadbitHidden };
-      } else if (apiBase === 'everad_create_update.php') {
-        // Спеціальна логіка для everad: точний набір hidden inputs з конфіга/тіла
-        const ev = { ...(cfg.everad || {}), ...(everad || {}) };
-        const everadHidden = [
-          { name: 'category', value: ev.category || 'potency' },
-          { name: '_sub_id_2', value: '{sub_id_2}' },
-          { name: '_subid', value: '{subid}' },
-          { name: 'user_country', value: ev.user_country || 'RO' },
-          { name: 'offer_name', value: ev.offer_name || 'Viarex' },
-          { name: 'campaign_id', value: ev.campaign_id || '1233243' },
-          { name: 'country_code', value: ev.country_code || ev.user_country || 'RO' }
-        ];
-        cfgForSite = { ...effectiveCfg, hiddenInputs: everadHidden };
-      } else if (apiBase === 'rocketprofit_create_update.php' || apiBase === 'rocketprofit.php') {
-        // Спеціальна логіка для rocketprofit: точний набір hidden inputs з конфіга/тіла
-        const rp = { ...(cfg.rocketprofit || {}), ...((req.body || {}).rocketprofit || {}) };
-        const rocketHidden = [
-          { name: 'campaign_id', value: rp.campaign_id || '565376' },
-          { name: 'sid5', value: '{subid}' },
-          { name: 'category', value: rp.category || 'blood_pressure' },
-          { name: '_sub_id_2', value: '{sub_id_2}' },
-          { name: '_subid', value: '{subid}' },
-          { name: 'user_country', value: rp.user_country || 'PL' },
-          { name: 'offer_name', value: rp.offer_name || 'Alvarix' },
-          { name: 'country_code', value: rp.country_code || 'PL' }
-        ];
-        cfgForSite = { ...effectiveCfg, hiddenInputs: rocketHidden };
-      } else if (apiBase === 'lemonad.php') {
-        // Перед копіюванням lemonad.php передамо оновлені параметри OFFER_ID та COST
-        const lm = { ...(cfg.lemonad || {}), ...(lemonad || {}) };
-        // Сформуємо також приховані інпути, як просили
-        const lemonHidden = [
-          { name: 'user_country', value: lm.user_country || 'HU' },
-          { name: 'offer_name', value: lm.offer_name || 'Urosaf' },
-          { name: 'category', value: lm.category || 'prostate' },
-          { name: '_sub_id_2', value: '{sub_id_2}' },
-          { name: '_subid', value: '{subid}' }
-        ];
-        cfgForSite = { ...effectiveCfg, lemonad: lm, hiddenInputs: lemonHidden };
-      } else if (apiBase === 'terraleads_create_update.php') {
-        // Спеціальна логіка для Terraleads: приховані інпути та offer_id
-        const tl = { ...(cfg.terraleads || {}), ...(terraleads || {}) };
-        const tlHidden = [
-          { name: 'category', value: tl.category || 'prostate' },
-          { name: '_sub_id_2', value: '{sub_id_2}' },
-          { name: '_subid', value: '{subid}' },
-          { name: 'user_country', value: tl.user_country || 'HU' },
-          { name: 'offer_name', value: tl.offer_name || 'Urosaf' }
-        ];
-        cfgForSite = { ...effectiveCfg, terraleads: tl, hiddenInputs: tlHidden };
-      } else if (apiBase === 'kma_create_update.php') {
-        // Спеціальна логіка для KMA: ті самі приховані інпути що і в Terraleads
-        const km = { ...(cfg.kma || {}), ...(kma || {}) };
-        const kmaHidden = [
-          { name: 'category', value: km.category || 'prostate' },
-          { name: '_sub_id_2', value: '{sub_id_2}' },
-          { name: '_subid', value: '{subid}' },
-          { name: 'user_country', value: km.user_country || 'BG' },
-          { name: 'offer_name', value: km.offer_name || 'Power Pulse XXL' }
-        ];
-        cfgForSite = { ...effectiveCfg, kma: km, hiddenInputs: kmaHidden };
-      } else if (apiBase === 'adcombo.php') {
-        // Спеціальна логіка для Adcombo: приховані інпути та конфіг
-        const ac = { ...(cfg.adcombo || {}), ...((req.body || {}).adcombo || {}) };
-        const adcomboHidden = [
-          { name: 'user_country', value: ac.user_country || 'HU' },
-          { name: 'offer_name', value: ac.offer_name || 'Urosaf' },
-          { name: 'category', value: ac.category || 'prostate' },
-          { name: '_sub_id_2', value: '{sub_id_2}' },
-          { name: '_subid', value: '{subid}' }
-        ];
-        cfgForSite = { ...effectiveCfg, adcombo: ac, hiddenInputs: adcomboHidden };
-      } else if (apiBase === 'adbrt.php') {
-        // Спеціальна логіка для Adbrt: підміна OFFER_ID, GOAL_ID та типові приховані інпути
-        const ab = { ...(cfg.adbrt || {}), ...((req.body || {}).adbrt || {}) };
-        const adbrtHidden = [
-          { name: 'user_country', value: ab.user_country || 'HU' },
-          { name: 'offer_name', value: ab.offer_name || 'Urosaf' },
-          { name: 'category', value: ab.category || 'prostate' },
-          { name: '_sub_id_2', value: '{sub_id_2}' },
-          { name: '_subid', value: '{subid}' }
-        ];
-        cfgForSite = { ...effectiveCfg, adbrt: ab, hiddenInputs: adbrtHidden };
-      } else if (apiBase === 'alphateam.php') {
-        // Спеціальна логіка для AlphaTeam: підміна FLOW_ID та типові приховані інпути
-        const at = { ...(cfg.alphateam || {}), ...((req.body || {}).alphateam || {}) };
-        const atHidden = [
-          { name: 'user_country', value: at.user_country || 'HU' },
-          { name: 'offer_name', value: at.offer_name || 'Urosaf' },
-          { name: 'category', value: at.category || 'prostate' },
-          { name: '_sub_id_2', value: '{sub_id_2}' },
-          { name: '_subid', value: '{subid}' }
-        ];
-        cfgForSite = { ...effectiveCfg, alphateam: at, hiddenInputs: atHidden };
-      } else if (apiBase === 'trafficlight.php') {
-        // Спеціальна логіка для TrafficLight: приховані інпути
-        const tfl = { ...(cfg.trafficlight || {}), ...((req.body || {}).trafficlight || {}) };
-        const tflHidden = [
-          { name: 'user_country', value: tfl.user_country || 'HU' },
-          { name: 'offer_name', value: tfl.offer_name || 'Urosaf' },
-          { name: 'category', value: tfl.category || 'prostate' },
-          { name: '_sub_id_2', value: '{sub_id_2}' },
-          { name: '_subid', value: '{subid}' }
-        ];
-        cfgForSite = { ...effectiveCfg, trafficlight: tfl, hiddenInputs: tflHidden };
-      } else if (apiBase === 'shakespro.php') {
-        // Спеціальна логіка для ShakesPro: підміна OFFER_ID та типові приховані інпути
-        const sp = { ...(cfg.shakespro || {}), ...((req.body || {}).shakespro || {}) };
-        const spHidden = [
-          { name: 'user_country', value: sp.user_country || 'HU' },
-          { name: 'offer_name', value: sp.offer_name || 'Urosaf' },
-          { name: 'category', value: sp.category || 'prostate' },
-          { name: '_sub_id_2', value: '{sub_id_2}' },
-          { name: '_subid', value: '{subid}' }
-        ];
-        cfgForSite = { ...effectiveCfg, shakespro: sp, hiddenInputs: spHidden };
-      } else if (apiBase === 'enso_create_update.php') {
-        // Спеціальна логіка для Enso: приховані інпути та URL параметри
-        const en = { ...(cfg.enso || {}), ...((req.body || {}).enso || {}) };
-        const ensoHidden = [
-          { name: 'user_country', value: en.user_country || 'HU' },
-          { name: 'offer_name', value: en.offer_name || 'Urosaf' },
-          { name: 'category', value: en.category || 'prostate' },
-          { name: '_sub_id_2', value: '{sub_id_2}' },
-          { name: '_subid', value: '{subid}' }
-        ];
-        cfgForSite = { ...effectiveCfg, enso: en, hiddenInputs: ensoHidden };
-      } else if (apiBase === 'inb.php') {
-        // Спеціальна логіка для INB: приховані інпути та конфіг
-        const inb = { ...(cfg.inb || {}), ...((req.body || {}).inb || {}) };
-        const inbHidden = [
-          { name: 'user_country', value: inb.user_country || 'HU' },
-          { name: 'offer_name', value: inb.offer_name || 'Urosaf' },
-          { name: 'category', value: inb.category || 'prostate' },
-          { name: '_sub_id_2', value: '{sub_id_2}' },
-          { name: '_subid', value: '{subid}' }
-        ];
-        cfgForSite = { ...effectiveCfg, inb: inb, hiddenInputs: inbHidden };
-      } else if (apiBase === 'm1.php') {
-        // Спеціальна логіка для M1: підміна M1_PRODUCT_ID та приховані інпути як у Terraleads
-        const m1 = { ...(cfg.m1 || {}), ...((req.body || {}).m1 || {}) };
-        const m1Hidden = [
-          { name: 'user_country', value: m1.user_country || 'BG' },
-          { name: 'offer_name', value: m1.offer_name || 'Power Pulse XXL' },
-          { name: 'category', value: m1.category || 'prostate' },
-          { name: '_sub_id_2', value: '{sub_id_2}' },
-          { name: '_subid', value: '{subid}' }
-        ];
-        cfgForSite = { ...effectiveCfg, m1, hiddenInputs: m1Hidden };
-      } else if (apiBase === 'nutraleads.php') {
-        // Спеціальна логіка для Nutraleads: заміни в $urls та приховані інпути як і в інших
-        const nl = { ...(cfg.nutraleads || {}), ...((req.body || {}).nutraleads || {}) };
-        const nutraleadsHidden = [
-          { name: 'user_country', value: nl.user_country || 'HU' },
-          { name: 'offer_name', value: nl.offer_name || 'Urosaf' },
-          { name: 'category', value: nl.category || 'prostate' },
-          { name: '_sub_id_2', value: '{sub_id_2}' },
-          { name: '_subid', value: '{subid}' }
-        ];
-        cfgForSite = { ...effectiveCfg, nutraleads: nl, hiddenInputs: nutraleadsHidden };
-      } else if (apiBase === 'cashfactories.php') {
-        // Спеціальна логіка для CashFactories: як у Nutraleads — повний URL у $urls та типові приховані інпути
-        const cf = { ...(cfg.cashfactories || {}), ...((req.body || {}).cashfactories || {}) };
-        const cfHidden = [
-          { name: 'user_country', value: cf.user_country || 'HU' },
-          { name: 'offer_name', value: cf.offer_name || 'Urosaf' },
-          { name: 'category', value: cf.category || 'prostate' },
-          { name: '_sub_id_2', value: '{sub_id_2}' },
-          { name: '_subid', value: '{subid}' }
-        ];
-        cfgForSite = { ...effectiveCfg, cashfactories: cf, hiddenInputs: cfHidden };
-      } else if (apiBase === 'drcash.php') {
-        // Спеціальна логіка для DrCash: підміна STREAM_CODE та типові приховані інпути
-        const dc = { ...(cfg.drcash || {}), ...((req.body || {}).drcash || {}) };
-        const dcHidden = [
-          { name: 'user_country', value: dc.user_country || 'HU' },
-          { name: 'offer_name', value: dc.offer_name || 'Urosaf' },
-          { name: 'category', value: dc.category || 'prostate' },
-          { name: '_sub_id_2', value: '{sub_id_2}' },
-          { name: '_subid', value: '{subid}' }
-        ];
-        cfgForSite = { ...effectiveCfg, drcash: dc, hiddenInputs: dcHidden };
-      } else if (apiBase === 'cpaomni.php') {
-        // Спеціальна логіка для CpaOmni: підміна DEFAULT_PRODUCT_ID та SPECIAL_PRICE + приховані інпути
-        const co = { ...(cfg.cpaomni || {}), ...((req.body || {}).cpaomni || {}) };
-        const coHidden = [
-          { name: 'user_country', value: co.user_country || 'HU' },
-          { name: 'offer_name', value: co.offer_name || 'Urosaf' },
-          { name: 'category', value: co.category || 'prostate' },
-          { name: '_sub_id_2', value: '{sub_id_2}' },
-          { name: '_subid', value: '{subid}' }
-        ];
-        cfgForSite = { ...effectiveCfg, cpaomni: co, hiddenInputs: coHidden };
-      }
-
-      applyApiToSite({ siteDir, sourcePath, destFileName: 'api.php', cfg: cfgForSite });
+      const cfgForSite = { ...effectiveCfg, hiddenInputs: baseHidden };
+      const destName = mode === 'crypto' ? path.join('js', CRYPTO_CONNECTOR) : 'api.php';
+      applyApiToSite({ siteDir, sourcePath, destFileName: destName, cfg: cfgForSite });
       copied++;
       if (effectiveCfg.enableHiddenInputsUpdate) processed++;
     } catch (e) {
@@ -1092,7 +858,12 @@ app.post('/api/replace', (req, res) => {
     }
   });
 
-  let msg = `Файл успішно скопійовано у ${copied} сайт(ів) у корінь як api.php!`;
+  let msg = `Файл успішно скопійовано у ${copied} сайт(ів)`;
+  if (mode === 'crypto') {
+    msg += ` як js/${CRYPTO_CONNECTOR}!`;
+  } else {
+    msg += ' у корінь як api.php!';
+  }
   if (effectiveCfg.enableHiddenInputsUpdate) msg += `\nФорми у index.html/index.php оброблено у ${processed} сайт(ів).`;
   if (failed.length > 0) msg += `\nПомилка у: ${failed.join(', ')}`;
 

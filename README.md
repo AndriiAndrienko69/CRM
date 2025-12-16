@@ -78,7 +78,7 @@ Hidden inputs: `campaign_id`, `sid5` (ставиться `{subid}`), `category`,
 
 ### CpaOmni (нове)
 - У файлі API `cpaomni.php` підміняються константи `DEFAULT_PRODUCT_ID` та `SPECIAL_PRICE` на значення з UI/конфіга. Якщо констант немає — вони додаються на початок файлу.
-- Hidden inputs додаються: `user_country`, `offer_name`, `category`, `_sub_id_2`, `_subid`.
+- Hidden inputs тепер уніфіковані: `_subid`, `country_code`, `phone_code` (значення `country_code` задається глобально в UI; `phone_code` може лишатись порожнім). Попередні приховані поля прибрані.
 
 ### AlphaTeam (нове)
 - У файлі API `alphateam.php` підміняється константа `FLOW_ID` на значення з UI/конфіга.

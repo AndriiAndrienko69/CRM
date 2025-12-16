@@ -1,10 +1,20 @@
 <!DOCTYPE html>
 <html lang="uk">
+
 <head>
   <meta charset="UTF-8" />
-  <title>Nutra CRM</title>
+  <title>CRM</title>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <style>
+    @font-face {
+      font-family: 'Ayixol';
+      src: url('./fonts/AYIXOL Trial.otf') format('opentype'),
+        url('./fonts/AYIXOL Trial.ttf') format('truetype');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+
     :root {
       --bg: #f6f7fb;
       --card-bg: #ffffff;
@@ -16,10 +26,14 @@
       --primary-700: #1e40af;
       --success: #0a7f36;
       --danger: #b00020;
-      --shadow: 0 4px 14px rgba(0,0,0,0.06);
+      --shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
       --radius: 10px;
     }
-    * { box-sizing: border-box; }
+
+    * {
+      box-sizing: border-box;
+    }
+
     body {
       font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial;
       color: var(--text);
@@ -28,11 +42,38 @@
       margin: 28px auto;
       padding: 0 18px 32px;
     }
-    h1 { text-align:center; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 18px; }
-    h3 { margin: 0 0 12px; }
-    h4 { margin: 8px 0 8px; padding-left: 8px; border-left: 3px solid var(--primary); font-size: 16px; }
-    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: start; }
-    @media (max-width: 980px) { .grid { grid-template-columns: 1fr; } }
+
+    h1 {
+      text-align: center;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin: 0 0 18px;
+    }
+
+    h3 {
+      margin: 0 0 12px;
+    }
+
+    h4 {
+      margin: 8px 0 8px;
+      padding-left: 8px;
+      border-left: 3px solid var(--primary);
+      font-size: 16px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    @media (max-width: 980px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
     .card {
       background: var(--card-bg);
       border: 1px solid var(--border);
@@ -40,8 +81,22 @@
       padding: 18px;
       box-shadow: var(--shadow);
     }
-    label { font-weight: 600; margin-top: 10px; display:block; }
-    input, select, textarea {
+
+    .crm-name {
+      font-family: 'Ayixol', sans-serif;
+      color: rgb(152, 152, 39);
+      letter-spacing: 0.10em;
+    }
+
+    label {
+      font-weight: 600;
+      margin-top: 10px;
+      display: block;
+    }
+
+    input,
+    select,
+    textarea {
       width: 100%;
       padding: 10px 12px;
       margin-top: 6px;
@@ -51,10 +106,14 @@
       outline: none;
       transition: border-color .15s ease, box-shadow .15s ease;
     }
-    input:focus, select:focus, textarea:focus {
+
+    input:focus,
+    select:focus,
+    textarea:focus {
       border-color: var(--primary);
       box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
     }
+
     button {
       padding: 10px 14px;
       cursor: pointer;
@@ -65,30 +124,146 @@
       font-weight: 600;
       transition: background .15s ease, box-shadow .15s ease, transform .02s ease;
     }
-    button:hover { background: var(--primary-600); }
-    button:active { transform: translateY(1px); }
-    button:disabled { opacity: .6; cursor: not-allowed; }
-    .row { display:flex; gap:12px; align-items:center; }
-    .sites {
-      max-height: 300px; overflow:auto; border:1px solid var(--border); padding:10px; border-radius:8px; background: #fff;
+
+    button:hover {
+      background: var(--primary-600);
     }
-    .muted { color: var(--muted); font-size:12px; }
-    .success { color: var(--success); }
-    .error { color: var(--danger); }
-    .footer { margin-top: 16px; display:flex; gap: 10px; flex-wrap: wrap; }
-    .badge { padding:4px 10px; background:#eef2ff; color:#312e81; border-radius:999px; border:1px solid #e0e7ff; font-size: 12px; }
-    hr { border: none; height: 1px; background: linear-gradient(to right, transparent, var(--border) 20%, var(--border) 80%, transparent); margin: 16px 0; }
-    select { appearance: none; background-image: url('data:image/svg+xml;utf8,<svg fill="%23666" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>'); background-repeat: no-repeat; background-position: right 10px center; background-size: 16px; padding-right: 34px; }
-    .sites .row { justify-content: space-between; }
+
+    button:active {
+      transform: translateY(1px);
+    }
+
+    button:disabled {
+      opacity: .6;
+      cursor: not-allowed;
+    }
+
+    .row {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .sites {
+      max-height: 300px;
+      overflow: auto;
+      border: 1px solid var(--border);
+      padding: 10px;
+      border-radius: 8px;
+      background: #fff;
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .success {
+      color: var(--success);
+    }
+
+    .error {
+      color: var(--danger);
+    }
+
+    .footer {
+      margin-top: 16px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      padding: 4px 10px;
+      background: #eef2ff;
+      color: #312e81;
+      border-radius: 999px;
+      border: 1px solid #e0e7ff;
+      font-size: 12px;
+    }
+
+    hr {
+      border: none;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--border) 20%, var(--border) 80%, transparent);
+      margin: 16px 0;
+    }
+
+    select {
+      appearance: none;
+      background-image: url('data:image/svg+xml;utf8,<svg fill="%23666" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>');
+      background-repeat: no-repeat;
+      background-position: right 10px center;
+      background-size: 16px;
+      padding-right: 34px;
+    }
+
+    .sites .row {
+      justify-content: space-between;
+    }
+
+    .mode-switch {
+      display: inline-flex;
+      gap: 10px;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: #f9fafb;
+      margin-bottom: 12px;
+    }
+
+    .mode-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .mode-pill input {
+      width: auto;
+      margin: 0;
+    }
+
+    .mode-pill.active {
+      background: #e0ecff;
+      border-color: #d0defc;
+      color: var(--primary-700);
+    }
   </style>
+  <script type="text/javascript">
+    (function (c, l, a, r, i, t, y) {
+      c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments) };
+      t = l.createElement(r); t.async = 1; t.src = "https://www.clarity.ms/tag/" + i;
+      y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+    })(window, document, "clarity", "script", "u4xd9a7yk2");
+    const landingId = "{landing_id}";
+    const offerId = "{offer_id}";
+    const buyer = "{sub_id_2}";
+    const country = "{country}";
+    landingId && clarity("set", "landing_id", landingId);
+    offerId && clarity("set", "offer", offerId);
+    buyer && clarity("set", "buyer", buyer);
+    country && clarity("set", "country", country);
+  </script>
 </head>
+
 <body>
-  <h1>Nutra CRM</h1>
+  <h1><span class="crm-name">POSIPAKA</span> 2.0</h1>
 
   <div class="grid">
     <div class="card">
       <h3>Налаштування</h3>
-      <div>
+      <div id="modeBadge" class="badge" style="margin-bottom:8px; display:inline-block;">Режим: Nutra</div>
+      <div class="mode-switch" id="modeSwitch">
+        <label class="mode-pill active"><input type="radio" name="mode" value="nutra" checked /> Nutra</label>
+        <label class="mode-pill"><input type="radio" name="mode" value="crypto" /> Crypto</label>
+      </div>
+      <div id="apiFileRow">
         <label>API файл</label>
         <select id="apiFile"></select>
       </div>
@@ -100,6 +275,16 @@
         </div>
         <div>
           <label><input type="checkbox" id="enableHiddenInputsUpdate" checked /> Оновлювати приховані інпути</label>
+        </div>
+      </div>
+      <div class="row" id="globalCodesRow">
+        <div style="flex:1">
+          <label>country_code</label>
+          <input id="global_country_code" placeholder="MD" />
+        </div>
+        <div style="flex:1">
+          <label>phone_code</label>
+          <input id="global_phone_code" placeholder="" />
         </div>
       </div>
       <hr />
@@ -132,7 +317,8 @@
             </select>
           </div>
         </div>
-        <div class="muted">Поля для terraleads_create_update.php. Замінимо offer_id у файлі та приховані інпути у формах.</div>
+        <div class="muted">Поля для terraleads_create_update.php. Замінимо offer_id у файлі та приховані інпути у
+          формах.</div>
       </div>
       <hr />
       <div id="leadbitSection">
@@ -169,7 +355,7 @@
           <input id="lb_flow_hash" placeholder="NwlS" />
           <div class="muted">Поля для leadbit.php. _sub_id_2 та _subid залишаються незмінними.</div>
         </div>
-  </div>
+      </div>
       <hr />
       <div id="everadSection">
         <h4>Everad параметри</h4>
@@ -207,7 +393,7 @@
           </div>
         </div>
         <div class="muted">Поля для everad_create_update.php. _sub_id_2 та _subid залишаються незмінними.</div>
-  </div>
+      </div>
       <hr />
       <div id="rocketprofitSection">
         <h4>Rocketprofit параметри</h4>
@@ -244,7 +430,8 @@
             <input id="rp_country_code" placeholder="PL" />
           </div>
         </div>
-        <div class="muted">Поля для rocketprofit_create_update.php. sid5 = {subid}, _sub_id_2 та _subid залишаються незмінними.</div>
+        <div class="muted">Поля для rocketprofit_create_update.php. sid5 = {subid}, _sub_id_2 та _subid залишаються
+          незмінними.</div>
       </div>
       <hr />
       <div id="lemonadSection">
@@ -314,7 +501,8 @@
             </select>
           </div>
         </div>
-        <div class="muted">Поля для kma_create_update.php. У файлі API заміниться константа KMA_CHANNEL а також приховані input.</div>
+        <div class="muted">Поля для kma_create_update.php. У файлі API заміниться константа KMA_CHANNEL а також
+          приховані input.</div>
       </div>
       <hr />
       <div id="adcomboSection">
@@ -352,7 +540,8 @@
             </select>
           </div>
         </div>
-        <div class="muted">Поля для adcombo.php. У файлі API заміняться константи OFFER_ID, FLOW_ID та приховані input.</div>
+        <div class="muted">Поля для adcombo.php. У файлі API заміняться константи OFFER_ID, FLOW_ID та приховані input.
+        </div>
       </div>
       <hr />
       <div id="adbrtSection">
@@ -390,7 +579,8 @@
             </select>
           </div>
         </div>
-        <div class="muted">Поля для adbrt.php. У файлі API заміняться константи OFFER_ID та GOAL_ID; у форми додадуться приховані інпути.</div>
+        <div class="muted">Поля для adbrt.php. У файлі API заміняться константи OFFER_ID та GOAL_ID; у форми додадуться
+          приховані інпути.</div>
       </div>
       <hr />
       <div id="drcashSection">
@@ -424,7 +614,8 @@
             </select>
           </div>
         </div>
-        <div class="muted">Поля для drcash.php. У файлі API заміниться змінна $DRCASH_STREAM_CODE; у форми додадуться приховані інпути.</div>
+        <div class="muted">Поля для drcash.php. У файлі API заміниться змінна $DRCASH_STREAM_CODE; у форми додадуться
+          приховані інпути.</div>
       </div>
       <hr />
       <div id="cpaomniSection">
@@ -462,7 +653,8 @@
             </select>
           </div>
         </div>
-        <div class="muted">Поля для cpaomni.php. У файлі API буде замінено константи DEFAULT_PRODUCT_ID та SPECIAL_PRICE; у форми додадуться приховані інпути.</div>
+        <div class="muted">Поля для cpaomni.php. У файлі API буде замінено константи DEFAULT_PRODUCT_ID та
+          SPECIAL_PRICE; у форми додадуться приховані інпути.</div>
       </div>
       <hr />
       <div id="alphateamSection">
@@ -496,7 +688,8 @@
             </select>
           </div>
         </div>
-        <div class="muted">Поля для alphateam.php. У файлі API заміниться константа FLOW_ID; у форми додадуться приховані інпути.</div>
+        <div class="muted">Поля для alphateam.php. У файлі API заміниться константа FLOW_ID; у форми додадуться
+          приховані інпути.</div>
       </div>
       <hr />
       <div id="ensoSection">
@@ -504,7 +697,8 @@
         <div class="row">
           <div style="flex:1">
             <label>Повне посилання (опціонально)</label>
-            <input id="enso_url" placeholder="https://ensotraffic.tech/api/wm/push.json?id=XXX&offer=YYY&flow=ZZZ&site=SSS" />
+            <input id="enso_url"
+              placeholder="https://ensotraffic.tech/api/wm/push.json?id=XXX&offer=YYY&flow=ZZZ&site=SSS" />
           </div>
         </div>
         <div class="row">
@@ -530,7 +724,8 @@
             </select>
           </div>
         </div>
-        <div class="muted">Поля для enso_create_update.php. Якщо вказано повне посилання — заміниться весь блок $urls, інакше використовуються дефолтні URL з файлу.</div>
+        <div class="muted">Поля для enso_create_update.php. Якщо вказано повне посилання — заміниться весь блок $urls,
+          інакше використовуються дефолтні URL з файлу.</div>
       </div>
       <hr />
       <div id="inbSection">
@@ -562,7 +757,8 @@
             </select>
           </div>
         </div>
-        <div class="muted">Поля для inb.php. У файлі API заміниться константа INB_OID (токен залишається незмінним) та приховані input.</div>
+        <div class="muted">Поля для inb.php. У файлі API заміниться константа INB_OID (токен залишається незмінним) та
+          приховані input.</div>
       </div>
       <hr />
       <div id="trafficlightSection">
@@ -594,7 +790,8 @@
             </select>
           </div>
         </div>
-        <div class="muted">Поля для trafficlight.php. У файлі API заміниться константа TL_OID (токен лишається незмінним) та підставляться приховані input.</div>
+        <div class="muted">Поля для trafficlight.php. У файлі API заміниться константа TL_OID (токен лишається
+          незмінним) та підставляться приховані input.</div>
       </div>
       <hr />
       <div id="shakesproSection">
@@ -626,109 +823,113 @@
             </select>
           </div>
         </div>
-        <div class="muted">Поля для shakespro.php. У файлі API заміниться константа OFFER_ID; у форми додадуться приховані інпути.</div>
+        <div class="muted">Поля для shakespro.php. У файлі API заміниться константа OFFER_ID; у форми додадуться
+          приховані інпути.</div>
       </div>
       <hr />
       <div id="m1Section">
-          <h4>M1 параметри</h4>
-          <div class="row">
-            <div style="flex:1">
-              <label>product_id</label>
-              <input id="m1_product_id" placeholder="2805" />
-            </div>
-            <div style="flex:1">
-              <label>user_country</label>
-              <input id="m1_user_country" placeholder="BG" />
-            </div>
+        <h4>M1 параметри</h4>
+        <div class="row">
+          <div style="flex:1">
+            <label>product_id</label>
+            <input id="m1_product_id" placeholder="2805" />
           </div>
-          <div class="row">
-            <div style="flex:1">
-              <label>offer_name</label>
-              <input id="m1_offer_name" placeholder="Power Pulse XXL" />
-            </div>
-            <div style="flex:1">
-              <label>category</label>
-              <select id="m1_category">
-                <option value="potency">potency</option>
-                <option value="prostate">prostate</option>
-                <option value="weight_loss">weight_loss</option>
-                <option value="diabets">diabets</option>
-                <option value="blood_pressure">blood_pressure</option>
-                <option value="joints">joints</option>
-              </select>
-            </div>
+          <div style="flex:1">
+            <label>user_country</label>
+            <input id="m1_user_country" placeholder="BG" />
           </div>
-          <div class="muted">Поля для m1.php. Буде замінено константу M1_PRODUCT_ID та додані приховані інпути у формах (_sub_id_2 і _subid не змінюються).</div>
         </div>
-        <hr />
-        <div id="nutraleadsSection">
-          <h4>Nutraleads параметри</h4>
-          <div class="row">
-            <div style="flex:1">
-              <label>$urls</label>
-              <input id="nl_url" placeholder="https://nutraleads.com/api/wm/push.json?id=XXX&offer=14&flow=2650" />
-            </div>
+        <div class="row">
+          <div style="flex:1">
+            <label>offer_name</label>
+            <input id="m1_offer_name" placeholder="Power Pulse XXL" />
           </div>
-          <div class="row">
-            <div style="flex:1">
-              <label>user_country</label>
-              <input id="nl_user_country" placeholder="HU" />
-            </div>
+          <div style="flex:1">
+            <label>category</label>
+            <select id="m1_category">
+              <option value="potency">potency</option>
+              <option value="prostate">prostate</option>
+              <option value="weight_loss">weight_loss</option>
+              <option value="diabets">diabets</option>
+              <option value="blood_pressure">blood_pressure</option>
+              <option value="joints">joints</option>
+            </select>
           </div>
-          <div class="row">
-            <div style="flex:1">
-              <label>offer_name</label>
-              <input id="nl_offer_name" placeholder="Urosaf" />
-            </div>
-            <div style="flex:1">
-              <label>category</label>
-              <select id="nl_category">
-                <option value="potency">potency</option>
-                <option value="prostate">prostate</option>
-                <option value="weight_loss">weight_loss</option>
-                <option value="diabets">diabets</option>
-                <option value="blood_pressure">blood_pressure</option>
-                <option value="joints">joints</option>
-              </select>
-            </div>
-          </div>
-          <div class="muted">Поля для nutraleads.php. Якщо вказано повний URL — весь масив $urls буде замінено одним рядком; також додадуться приховані інпути у формах.</div>
         </div>
-        <hr />
-        <div id="cashfactoriesSection">
-          <h4>CashFactories параметри</h4>
-          <div class="row">
-            <div style="flex:1">
-              <label>$urls</label>
-              <input id="cf_url" placeholder="https://cashfactories.com/api/wm/push.json?id=XXX&offer=YYY&flow=ZZZ" />
-            </div>
+        <div class="muted">Поля для m1.php. Буде замінено константу M1_PRODUCT_ID та додані приховані інпути у формах
+          (_sub_id_2 і _subid не змінюються).</div>
+      </div>
+      <hr />
+      <div id="nutraleadsSection">
+        <h4>Nutraleads параметри</h4>
+        <div class="row">
+          <div style="flex:1">
+            <label>$urls</label>
+            <input id="nl_url" placeholder="https://nutraleads.com/api/wm/push.json?id=XXX&offer=14&flow=2650" />
           </div>
-          <div class="row">
-            <div style="flex:1">
-              <label>user_country</label>
-              <input id="cf_user_country" placeholder="HU" />
-            </div>
-          </div>
-          <div class="row">
-            <div style="flex:1">
-              <label>offer_name</label>
-              <input id="cf_offer_name" placeholder="Urosaf" />
-            </div>
-            <div style="flex:1">
-              <label>category</label>
-              <select id="cf_category">
-                <option value="potency">potency</option>
-                <option value="prostate">prostate</option>
-                <option value="weight_loss">weight_loss</option>
-                <option value="diabets">diabets</option>
-                <option value="blood_pressure">blood_pressure</option>
-                <option value="joints">joints</option>
-              </select>
-            </div>
-          </div>
-          <div class="muted">Поля для cashfactories.php. Якщо вказано повний URL — весь масив $urls буде замінено одним рядком; також додадуться приховані інпути у формах.</div>
         </div>
-        
+        <div class="row">
+          <div style="flex:1">
+            <label>user_country</label>
+            <input id="nl_user_country" placeholder="HU" />
+          </div>
+        </div>
+        <div class="row">
+          <div style="flex:1">
+            <label>offer_name</label>
+            <input id="nl_offer_name" placeholder="Urosaf" />
+          </div>
+          <div style="flex:1">
+            <label>category</label>
+            <select id="nl_category">
+              <option value="potency">potency</option>
+              <option value="prostate">prostate</option>
+              <option value="weight_loss">weight_loss</option>
+              <option value="diabets">diabets</option>
+              <option value="blood_pressure">blood_pressure</option>
+              <option value="joints">joints</option>
+            </select>
+          </div>
+        </div>
+        <div class="muted">Поля для nutraleads.php. Якщо вказано повний URL — весь масив $urls буде замінено одним
+          рядком; також додадуться приховані інпути у формах.</div>
+      </div>
+      <hr />
+      <div id="cashfactoriesSection">
+        <h4>CashFactories параметри</h4>
+        <div class="row">
+          <div style="flex:1">
+            <label>$urls</label>
+            <input id="cf_url" placeholder="https://cashfactories.com/api/wm/push.json?id=XXX&offer=YYY&flow=ZZZ" />
+          </div>
+        </div>
+        <div class="row">
+          <div style="flex:1">
+            <label>user_country</label>
+            <input id="cf_user_country" placeholder="HU" />
+          </div>
+        </div>
+        <div class="row">
+          <div style="flex:1">
+            <label>offer_name</label>
+            <input id="cf_offer_name" placeholder="Urosaf" />
+          </div>
+          <div style="flex:1">
+            <label>category</label>
+            <select id="cf_category">
+              <option value="potency">potency</option>
+              <option value="prostate">prostate</option>
+              <option value="weight_loss">weight_loss</option>
+              <option value="diabets">diabets</option>
+              <option value="blood_pressure">blood_pressure</option>
+              <option value="joints">joints</option>
+            </select>
+          </div>
+        </div>
+        <div class="muted">Поля для cashfactories.php. Якщо вказано повний URL — весь масив $urls буде замінено одним
+          рядком; також додадуться приховані інпути у формах.</div>
+      </div>
+
       <div class="footer">
         <button id="saveConfig">Зберегти конфіг</button>
         <span id="saveInfo" class="muted"></span>
@@ -738,7 +939,7 @@
     <div class="card">
       <h3>Сайти</h3>
       <div class="row">
-        <button id="reloadSites">Оновити</button>
+        <button id="reloadSites" style="margin-bottom: 20px;">Оновити</button>
         <span class="muted">Теки в /sites</span>
       </div>
       <div id="sites" class="sites"></div>
@@ -753,19 +954,23 @@
   <script>
     const els = {
       apiFile: document.getElementById('apiFile'),
-  // targetName removed (always api.php),
-  // backup control removed
+      // targetName removed (always api.php),
+      // backup control removed
       autoApply: document.getElementById('autoApply'),
       enableHiddenInputsUpdate: document.getElementById('enableHiddenInputsUpdate'),
-  // cost input removed
+      // cost input removed
       sites: document.getElementById('sites'),
       reloadSites: document.getElementById('reloadSites'),
       apply: document.getElementById('apply'),
       applyAll: document.getElementById('applyAll'),
       saveConfig: document.getElementById('saveConfig'),
       saveInfo: document.getElementById('saveInfo'),
-      result: document.getElementById('result')
+      result: document.getElementById('result'),
+      modeSwitch: document.getElementById('modeSwitch'),
+      modeBadge: document.getElementById('modeBadge')
     };
+
+    let currentMode = 'nutra';
 
     function toggleSection(sectionId, show) {
       const sec = document.getElementById(sectionId);
@@ -782,19 +987,29 @@
 
     function updateParamSections() {
       const api = (els.apiFile.value || '').toLowerCase();
+      const allSections = [
+        'leadbitSection', 'everadSection', 'rocketprofitSection', 'lemonadSection',
+        'terraleadsSection', 'kmaSection', 'adcomboSection', 'adbrtSection', 'drcashSection',
+        'cpaomniSection', 'alphateamSection', 'ensoSection', 'trafficlightSection', 'shakesproSection',
+        'inbSection', 'm1Section', 'nutraleadsSection', 'cashfactoriesSection'
+      ];
+      if (currentMode === 'crypto') {
+        allSections.forEach(id => toggleSection(id, false));
+        return;
+      }
       toggleSection('leadbitSection', api === 'leadbit.php');
       toggleSection('everadSection', api === 'everad_create_update.php');
-  toggleSection('rocketprofitSection', api === 'rocketprofit_create_update.php' || api === 'rocketprofit.php');
-  toggleSection('lemonadSection', api === 'lemonad.php');
+      toggleSection('rocketprofitSection', api === 'rocketprofit_create_update.php' || api === 'rocketprofit.php');
+      toggleSection('lemonadSection', api === 'lemonad.php');
       toggleSection('terraleadsSection', api === 'terraleads_create_update.php');
       toggleSection('kmaSection', api === 'kma_create_update.php');
       toggleSection('adcomboSection', api === 'adcombo.php');
       toggleSection('adbrtSection', api === 'adbrt.php');
       toggleSection('drcashSection', api === 'drcash.php');
       toggleSection('cpaomniSection', api === 'cpaomni.php');
-    toggleSection('alphateamSection', api === 'alphateam.php');
-  toggleSection('ensoSection', api === 'enso_create_update.php');
-  toggleSection('trafficlightSection', api === 'trafficlight.php');
+      toggleSection('alphateamSection', api === 'alphateam.php');
+      toggleSection('ensoSection', api === 'enso_create_update.php');
+      toggleSection('trafficlightSection', api === 'trafficlight.php');
       toggleSection('shakesproSection', api === 'shakespro.php');
       toggleSection('inbSection', api === 'inb.php');
       toggleSection('m1Section', api === 'm1.php');
@@ -802,8 +1017,34 @@
       toggleSection('cashfactoriesSection', api === 'cashfactories.php');
     }
 
-    async function loadApis() {
-      const res = await fetch('/api/apis');
+    function syncModeUI(mode) {
+      currentMode = mode === 'crypto' ? 'crypto' : 'nutra';
+      const pills = els.modeSwitch?.querySelectorAll('.mode-pill') || [];
+      pills.forEach(pill => {
+        const input = pill.querySelector('input');
+        const isActive = input && input.value === currentMode;
+        pill.classList.toggle('active', isActive);
+        if (input) input.checked = isActive;
+      });
+      if (els.modeBadge) {
+        els.modeBadge.textContent = `Режим: ${currentMode === 'crypto' ? 'Crypto' : 'Nutra'}`;
+      }
+      const isCrypto = currentMode === 'crypto';
+      const globalCodesRow = document.getElementById('globalCodesRow');
+      if (globalCodesRow) {
+        globalCodesRow.style.display = isCrypto ? 'flex' : 'none';
+        globalCodesRow.querySelectorAll('input').forEach(inp => inp.disabled = !isCrypto);
+      }
+      const apiFileRow = document.getElementById('apiFileRow');
+      if (apiFileRow) {
+        apiFileRow.style.display = isCrypto ? 'none' : '';
+        apiFileRow.querySelectorAll('select, input').forEach(el => el.disabled = isCrypto);
+      }
+    }
+
+    async function loadApis(modeParam) {
+      const mode = modeParam || currentMode;
+      const res = await fetch(`/api/apis?mode=${mode}`);
       const apis = await res.json();
       els.apiFile.innerHTML = '';
       apis.forEach(a => {
@@ -811,10 +1052,12 @@
         opt.value = a; opt.textContent = a;
         els.apiFile.appendChild(opt);
       });
-  const cfg = await (await fetch('/api/config')).json();
-      if (cfg.lastApi) els.apiFile.value = cfg.lastApi;
-  // update sections after API list/config applied
-  updateParamSections();
+      // lastApi з поточного конфігу
+      if (window.__currentCfg && window.__currentCfg.lastApi) {
+        els.apiFile.value = window.__currentCfg.lastApi;
+      }
+      // update sections after API list/config applied
+      updateParamSections();
     }
 
     async function loadSites() {
@@ -830,37 +1073,44 @@
       });
     }
 
-    async function loadConfig() {
-      const cfg = await (await fetch('/api/config')).json();
+    async function loadConfig(modeParam) {
+      const mode = modeParam || currentMode;
+      const resp = await fetch(`/api/config?mode=${mode}`);
+      const data = await resp.json();
+      syncModeUI(data.mode || mode);
+      const cfg = data.config || {};
+      window.__currentCfg = cfg;
       els.autoApply.checked = !!cfg.autoApply;
       els.enableHiddenInputsUpdate.checked = !!cfg.enableHiddenInputsUpdate;
-  // приховані інпути JSON прибрано з UI
-  const lb = (cfg.leadbit || {});
-  document.getElementById('lb_category').value = lb.category || 'blood_pressure';
-  document.getElementById('lb_offer_name').value = lb.offer_name || 'Herzena';
-  document.getElementById('lb_country_code').value = lb.country_code || 'HU';
-  document.getElementById('lb_user_country').value = lb.user_country || 'HU';
-  document.getElementById('lb_flow_hash').value = lb.flow_hash || 'NwlS';
-  const ev = (cfg.everad || {});
-  document.getElementById('ev_offer_name').value = ev.offer_name || 'Viarex';
-  document.getElementById('ev_category').value = ev.category || 'potency';
-  const evCampEl = document.getElementById('ev_campaign_id');
-  if (evCampEl) evCampEl.value = ev.campaign_id || '1233243';
-  document.getElementById('ev_user_country').value = ev.user_country || 'RO';
-  const evCountryEl = document.getElementById('ev_country_code');
-  if (evCountryEl) evCountryEl.value = ev.country_code || ev.user_country || 'RO';
-  const rp = (cfg.rocketprofit || {});
-  document.getElementById('rp_offer_name').value = rp.offer_name || 'Alvarix';
-  document.getElementById('rp_category').value = rp.category || 'blood_pressure';
-  document.getElementById('rp_campaign_id').value = rp.campaign_id || '565376';
-  document.getElementById('rp_user_country').value = rp.user_country || 'PL';
-  document.getElementById('rp_country_code').value = rp.country_code || 'PL';
-  const lm = (cfg.lemonad || {});
-  document.getElementById('lm_offer_id').value = lm.offer_id || '0d6130cd-306c-4590549d8c';
-  document.getElementById('lm_cost').value = lm.cost != null ? lm.cost : 280;
-  document.getElementById('lm_user_country').value = lm.user_country || 'HU';
-  document.getElementById('lm_offer_name').value = lm.offer_name || 'Urosaf';
-  document.getElementById('lm_category').value = lm.category || 'prostate';
+      document.getElementById('global_country_code').value = cfg.country_code || 'MD';
+      document.getElementById('global_phone_code').value = cfg.phone_code || '';
+      // приховані інпути JSON прибрано з UI
+      const lb = (cfg.leadbit || {});
+      document.getElementById('lb_category').value = lb.category || 'blood_pressure';
+      document.getElementById('lb_offer_name').value = lb.offer_name || 'Herzena';
+      document.getElementById('lb_country_code').value = lb.country_code || 'HU';
+      document.getElementById('lb_user_country').value = lb.user_country || 'HU';
+      document.getElementById('lb_flow_hash').value = lb.flow_hash || 'NwlS';
+      const ev = (cfg.everad || {});
+      document.getElementById('ev_offer_name').value = ev.offer_name || 'Viarex';
+      document.getElementById('ev_category').value = ev.category || 'potency';
+      const evCampEl = document.getElementById('ev_campaign_id');
+      if (evCampEl) evCampEl.value = ev.campaign_id || '1233243';
+      document.getElementById('ev_user_country').value = ev.user_country || 'RO';
+      const evCountryEl = document.getElementById('ev_country_code');
+      if (evCountryEl) evCountryEl.value = ev.country_code || ev.user_country || 'RO';
+      const rp = (cfg.rocketprofit || {});
+      document.getElementById('rp_offer_name').value = rp.offer_name || 'Alvarix';
+      document.getElementById('rp_category').value = rp.category || 'blood_pressure';
+      document.getElementById('rp_campaign_id').value = rp.campaign_id || '565376';
+      document.getElementById('rp_user_country').value = rp.user_country || 'PL';
+      document.getElementById('rp_country_code').value = rp.country_code || 'PL';
+      const lm = (cfg.lemonad || {});
+      document.getElementById('lm_offer_id').value = lm.offer_id || '0d6130cd-306c-4590549d8c';
+      document.getElementById('lm_cost').value = lm.cost != null ? lm.cost : 280;
+      document.getElementById('lm_user_country').value = lm.user_country || 'HU';
+      document.getElementById('lm_offer_name').value = lm.offer_name || 'Urosaf';
+      document.getElementById('lm_category').value = lm.category || 'prostate';
       const tl = (cfg.terraleads || {});
       const tlOfferEl = document.getElementById('tl_offer_id');
       if (tlOfferEl) tlOfferEl.value = tl.offer_id || '7731';
@@ -902,11 +1152,11 @@
       const coUC = document.getElementById('co_user_country'); if (coUC) coUC.value = co.user_country || 'HU';
       const coON = document.getElementById('co_offer_name'); if (coON) coON.value = co.offer_name || 'Urosaf';
       const coCat = document.getElementById('co_category'); if (coCat) coCat.value = co.category || 'prostate';
-  const at = (cfg.alphateam || {});
-  const atFlow = document.getElementById('at_flow_id'); if (atFlow) atFlow.value = at.flow_id || 'a-1339552990';
-  const atUC = document.getElementById('at_user_country'); if (atUC) atUC.value = at.user_country || 'HU';
-  const atON = document.getElementById('at_offer_name'); if (atON) atON.value = at.offer_name || 'Urosaf';
-  const atCat = document.getElementById('at_category'); if (atCat) atCat.value = at.category || 'prostate';
+      const at = (cfg.alphateam || {});
+      const atFlow = document.getElementById('at_flow_id'); if (atFlow) atFlow.value = at.flow_id || 'a-1339552990';
+      const atUC = document.getElementById('at_user_country'); if (atUC) atUC.value = at.user_country || 'HU';
+      const atON = document.getElementById('at_offer_name'); if (atON) atON.value = at.offer_name || 'Urosaf';
+      const atCat = document.getElementById('at_category'); if (atCat) atCat.value = at.category || 'prostate';
       const en = (cfg.enso || {});
       const enUrl = document.getElementById('enso_url'); if (enUrl) enUrl.value = en.url || '';
       const enUC = document.getElementById('enso_user_country'); if (enUC) enUC.value = en.user_country || 'HU';
@@ -917,19 +1167,19 @@
       const inbUC = document.getElementById('inb_user_country'); if (inbUC) inbUC.value = inb.user_country || 'HU';
       const inbON = document.getElementById('inb_offer_name'); if (inbON) inbON.value = inb.offer_name || 'Urosaf';
       const inbCat = document.getElementById('inb_category'); if (inbCat) inbCat.value = inb.category || 'prostate';
-  const tfl = (cfg.trafficlight || {});
-  const tflOid = document.getElementById('tfl_oid'); if (tflOid) tflOid.value = tfl.oid || 'YOUR_OFFER_ID_OR_UUID_HERE';
-  const tflUC = document.getElementById('tfl_user_country'); if (tflUC) tflUC.value = tfl.user_country || 'HU';
-  const tflON = document.getElementById('tfl_offer_name'); if (tflON) tflON.value = tfl.offer_name || 'Urosaf';
-  const tflCat = document.getElementById('tfl_category'); if (tflCat) tflCat.value = tfl.category || 'prostate';
+      const tfl = (cfg.trafficlight || {});
+      const tflOid = document.getElementById('tfl_oid'); if (tflOid) tflOid.value = tfl.oid || 'YOUR_OFFER_ID_OR_UUID_HERE';
+      const tflUC = document.getElementById('tfl_user_country'); if (tflUC) tflUC.value = tfl.user_country || 'HU';
+      const tflON = document.getElementById('tfl_offer_name'); if (tflON) tflON.value = tfl.offer_name || 'Urosaf';
+      const tflCat = document.getElementById('tfl_category'); if (tflCat) tflCat.value = tfl.category || 'prostate';
       const m1 = (cfg.m1 || {});
       const m1Pid = document.getElementById('m1_product_id'); if (m1Pid) m1Pid.value = m1.product_id || '2805';
       const m1UC = document.getElementById('m1_user_country'); if (m1UC) m1UC.value = m1.user_country || 'BG';
       const m1ON = document.getElementById('m1_offer_name'); if (m1ON) m1ON.value = m1.offer_name || 'Power Pulse XXL';
       const m1Cat = document.getElementById('m1_category'); if (m1Cat) m1Cat.value = m1.category || 'prostate';
-  const nl = (cfg.nutraleads || {});
-  const nlUrl = document.getElementById('nl_url'); if (nlUrl) nlUrl.value = nl.url || '';
-  // id/offer/flow прибрано — працюємо лише з повним URL
+      const nl = (cfg.nutraleads || {});
+      const nlUrl = document.getElementById('nl_url'); if (nlUrl) nlUrl.value = nl.url || '';
+      // id/offer/flow прибрано — працюємо лише з повним URL
       const nlUC = document.getElementById('nl_user_country'); if (nlUC) nlUC.value = nl.user_country || 'HU';
       const nlON = document.getElementById('nl_offer_name'); if (nlON) nlON.value = nl.offer_name || 'Urosaf';
       const nlCat = document.getElementById('nl_category'); if (nlCat) nlCat.value = nl.category || 'prostate';
@@ -948,10 +1198,19 @@
     async function saveConfig() {
       try {
         const body = {
-          // targetName fixed as api.php on backend,
-          // backup always disabled in backend
-          autoApply: els.autoApply.checked,
-          enableHiddenInputsUpdate: els.enableHiddenInputsUpdate.checked,
+          mode: currentMode,
+          config: {
+            // targetName fixed as api.php on backend,
+            // backup always disabled in backend
+            autoApply: els.autoApply.checked,
+            enableHiddenInputsUpdate: els.enableHiddenInputsUpdate.checked,
+            country_code: document.getElementById('global_country_code').value || 'MD',
+            phone_code: document.getElementById('global_phone_code').value || '',
+            lastApi: window.__currentCfg?.lastApi || null,
+          }
+        };
+
+        Object.assign(body.config, {
           leadbit: {
             category: document.getElementById('lb_category').value || 'blood_pressure',
             offer_name: document.getElementById('lb_offer_name').value || 'Herzena',
@@ -1067,9 +1326,11 @@
             offer_name: (document.getElementById('sp_offer_name')?.value) || 'Urosaf',
             category: (document.getElementById('sp_category')?.value) || 'prostate'
           }
-        };
+        });
+
         const res = await fetch('/api/config', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
         const data = await res.json();
+        window.__currentCfg = data.config;
         els.saveInfo.textContent = 'Збережено';
         setTimeout(() => els.saveInfo.textContent = '', 1500);
       } catch (e) {
@@ -1080,11 +1341,14 @@
     async function apply(toAll) {
       const selected = Array.from(els.sites.querySelectorAll('input[type="checkbox"]:checked')).map(i => i.dataset.name);
       const body = {
+        mode: currentMode,
         apiFile: els.apiFile.value,
-  // targetName fixed as api.php on backend,
-  // backup flag removed; backend always disables backups
+        // targetName fixed as api.php on backend,
+        // backup flag removed; backend always disables backups
         enableHiddenInputsUpdate: els.enableHiddenInputsUpdate.checked,
-  // no cost field
+        country_code: document.getElementById('global_country_code').value || 'MD',
+        phone_code: document.getElementById('global_phone_code').value || '',
+        // no cost field
       };
       // Якщо leadbit.php — додаємо спеціальні параметри
       if ((els.apiFile.value || '').toLowerCase() === 'leadbit.php') {
@@ -1225,6 +1489,7 @@
       try {
         const res = await fetch('/api/replace', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
         const data = await res.json();
+        window.__currentCfg = { ...(window.__currentCfg || {}), lastApi: els.apiFile.value };
         els.result.textContent = data.message || JSON.stringify(data, null, 2);
       } catch (e) {
         els.result.textContent = 'Помилка запиту';
@@ -1235,12 +1500,24 @@
     els.saveConfig.onclick = saveConfig;
     els.apply.onclick = () => apply(false);
     els.applyAll.onclick = () => apply(true);
-  els.apiFile.onchange = updateParamSections;
+    els.apiFile.onchange = updateParamSections;
+    els.modeSwitch?.querySelectorAll('input[name="mode"]').forEach(input => {
+      input.addEventListener('change', (e) => {
+        if (e.target.checked) {
+          const nextMode = e.target.value === 'crypto' ? 'crypto' : 'nutra';
+          syncModeUI(nextMode);
+          els.result.textContent = '';
+          loadConfig(nextMode).then(() => loadApis(nextMode));
+        }
+      });
+    });
 
-    (async function init(){
-      await Promise.all([loadApis(), loadSites(), loadConfig()]);
+    (async function init() {
+      await loadConfig();
+      await Promise.all([loadApis(), loadSites()]);
       updateParamSections();
     })();
   </script>
 </body>
+
 </html>

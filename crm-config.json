@@ -20,10 +20,10 @@
   ],
   "leadbit": {
     "category": "potency",
-    "offer_name": "Herzena",
-    "country_code": "BG",
-    "user_country": "BG",
-    "flow_hash": "lZkS"
+    "offer_name": "Erasmin",
+    "country_code": "HN",
+    "user_country": "HN",
+    "flow_hash": "TymS"
   },
   "everad": {
     "offer_name": "Urosaf",
@@ -104,15 +104,21 @@
     "category": "potency"
   },
   "cashfactories": {
-    "url": "https://cashfactories.com/api/wm/push.json?id=3157-4b8859f7823b1159bf14a6b6ae830339&offer=1963&flow=25839",
-    "user_country": "RS",
-    "offer_name": "Prostalis",
+    "url": "https://cashfactories.com/api/wm/push.json?id=3157-4b8859f7823b1159bf14a6b6ae830339&offer=2672&flow=25304",
+    "user_country": "GR",
+    "offer_name": "EnduroMax",
     "category": "potency"
   },
   "trafficlight": {
     "oid": "19925",
     "user_country": "DZ",
     "offer_name": "TheTouroCPL",
+    "category": "potency"
+  },
+  "shakespro": {
+    "offer_id": "18878",
+    "user_country": "ES",
+    "offer_name": "Blutforde",
     "category": "potency"
   },
   "enso": {
@@ -126,5 +132,54 @@
     "user_country": "CI",
     "offer_name": "Osteoflex",
     "category": "joints"
+  },
+  "mode": "crypto",
+  "nutraConfig": {
+    "mode": "nutra",
+    "autoApply": false,
+    "lastApi": "Leadbit.php",
+    "enableHiddenInputsUpdate": true,
+    "country_code": "MD",
+    "phone_code": "",
+    "hiddenInputs": [
+      {
+        "name": "_subid",
+        "value": "{subid}"
+      },
+      {
+        "name": "country_code",
+        "value": "MD"
+      },
+      {
+        "name": "phone_code",
+        "value": ""
+      }
+    ],
+    "targetName": "api.php",
+    "backup": false
+  },
+  "cryptoConfig": {
+    "mode": "crypto",
+    "autoApply": false,
+    "lastApi": "connector.js",
+    "enableHiddenInputsUpdate": true,
+    "country_code": "UA",
+    "phone_code": "",
+    "hiddenInputs": [
+      {
+        "name": "_subid",
+        "value": "{subid}"
+      },
+      {
+        "name": "country_code",
+        "value": "UA"
+      },
+      {
+        "name": "phone_code",
+        "value": ""
+      }
+    ],
+    "targetName": "connector.js",
+    "backup": false
   }
 }
