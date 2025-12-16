@@ -167,7 +167,7 @@ function getConfig() {
     const {searchParams} = url;
     return {
         vtc: "VT-HP8XSRMKVS6E7",
-        affc: searchParams.get('affc') ?? "AFF-77VNZJF7R7", // you can set static or pass value via query string
+        affc: searchParams.get('affc') ?? "AFF-A3J7VKFTI8", // you can set static or pass value via query string
         domain: 'crmt1.space' // set your company domain
     };
 }
