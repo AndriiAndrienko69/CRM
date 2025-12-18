@@ -163,7 +163,7 @@
     "autoApply": false,
     "lastApi": "connector.js",
     "enableHiddenInputsUpdate": true,
-    "country_code": "UA",
+    "country_code": "DE",
     "phone_code": "",
     "hiddenInputs": [
       {
@@ -172,7 +172,7 @@
       },
       {
         "name": "country_code",
-        "value": "UA"
+        "value": "DE"
       },
       {
         "name": "phone_code",
@@ -180,6 +180,126 @@
       }
     ],
     "targetName": "connector.js",
-    "backup": false
+    "backup": false,
+    "funnel": "цуацкпуцкруке",
+    "lang": "EN",
+    "landingLang": "FR",
+    "leadbit": {
+      "category": "blood_pressure",
+      "offer_name": "Herzena",
+      "country_code": "HU",
+      "user_country": "HU",
+      "flow_hash": "NwlS"
+    },
+    "everad": {
+      "offer_name": "Viarex",
+      "category": "potency",
+      "campaign_id": "1233243",
+      "country_code": "RO",
+      "user_country": "RO"
+    },
+    "rocketprofit": {
+      "offer_name": "Alvarix",
+      "category": "blood_pressure",
+      "campaign_id": "565376",
+      "user_country": "PL",
+      "country_code": "PL"
+    },
+    "lemonad": {
+      "offer_id": "0d6130cd-306c-4590549d8c",
+      "cost": 280,
+      "user_country": "HU",
+      "offer_name": "Urosaf",
+      "category": "prostate"
+    },
+    "terraleads": {
+      "offer_id": "7731",
+      "user_country": "HU",
+      "offer_name": "Urosaf",
+      "category": "prostate"
+    },
+    "kma": {
+      "channel": "vNPcXB",
+      "user_country": "BG",
+      "offer_name": "Power Pulse XXL",
+      "category": "prostate"
+    },
+    "adcombo": {
+      "offer_id": "39968",
+      "flow_id": "411628",
+      "user_country": "HU",
+      "offer_name": "Urosaf",
+      "category": "prostate"
+    },
+    "adbrt": {
+      "offer_id": "1000",
+      "goal_id": "1",
+      "user_country": "HU",
+      "offer_name": "Urosaf",
+      "category": "prostate"
+    },
+    "drcash": {
+      "stream_code": "kltd2w",
+      "user_country": "HU",
+      "offer_name": "Urosaf",
+      "category": "prostate"
+    },
+    "cpaomni": {
+      "default_product_id": 170,
+      "special_price": 30,
+      "user_country": "HU",
+      "offer_name": "Urosaf",
+      "category": "prostate"
+    },
+    "alphateam": {
+      "flow_id": "a-1339552990",
+      "user_country": "HU",
+      "offer_name": "Urosaf",
+      "category": "prostate"
+    },
+    "enso": {
+      "url": "",
+      "user_country": "HU",
+      "offer_name": "Urosaf",
+      "category": "prostate"
+    },
+    "inb": {
+      "oid": "YOUR_OFFER_ID_OR_UUID_HERE",
+      "user_country": "HU",
+      "offer_name": "Urosaf",
+      "category": "prostate"
+    },
+    "trafficlight": {
+      "oid": "YOUR_OFFER_ID_OR_UUID_HERE",
+      "user_country": "HU",
+      "offer_name": "Urosaf",
+      "category": "prostate"
+    },
+    "m1": {
+      "product_id": "2805",
+      "user_country": "BG",
+      "offer_name": "Power Pulse XXL",
+      "category": "prostate"
+    },
+    "nutraleads": {
+      "url": "",
+      "user_country": "HU",
+      "offer_name": "Urosaf",
+      "category": "prostate"
+    },
+    "cashfactories": {
+      "url": "",
+      "user_country": "HU",
+      "offer_name": "Urosaf",
+      "category": "prostate"
+    },
+    "shakespro": {
+      "offer_id": "19024",
+      "user_country": "HU",
+      "offer_name": "Urosaf",
+      "category": "prostate"
+    },
+    "offerName": "цуацкпцу",
+    "offerLang": "ua"
   }
 }

@@ -286,7 +286,29 @@
           <label>phone_code</label>
           <input id="global_phone_code" placeholder="" />
         </div>
+        <div style="flex:1">
+          <label>funnel</label>
+          <input id="global_funnel" placeholder="MaibInvest" />
+        </div>
+        <div style="flex:1">
+          <label>lang</label>
+          <input id="global_lang" placeholder="RU" />
+        </div>
+        <div style="flex:1">
+          <label>landingLang</label>
+          <input id="global_landing_lang" placeholder="RU" />
+        </div>
       </div>
+        <div class="row" id="globalOfferRow" style="display:none">
+          <div style="flex:1">
+            <label>offer name (crypto)</label>
+            <input id="global_offer_name" placeholder="MaibInvest" />
+          </div>
+          <div style="flex:1">
+            <label>offer lang (crypto)</label>
+            <input id="global_offer_lang" placeholder="md" />
+          </div>
+        </div>
       <hr />
       <div id="terraleadsSection">
         <h4>Terraleads параметри</h4>
@@ -1035,6 +1057,11 @@
         globalCodesRow.style.display = isCrypto ? 'flex' : 'none';
         globalCodesRow.querySelectorAll('input').forEach(inp => inp.disabled = !isCrypto);
       }
+      const globalOfferRow = document.getElementById('globalOfferRow');
+      if (globalOfferRow) {
+        globalOfferRow.style.display = isCrypto ? 'flex' : 'none';
+        globalOfferRow.querySelectorAll('input').forEach(inp => inp.disabled = !isCrypto);
+      }
       const apiFileRow = document.getElementById('apiFileRow');
       if (apiFileRow) {
         apiFileRow.style.display = isCrypto ? 'none' : '';
@@ -1084,6 +1111,11 @@
       els.enableHiddenInputsUpdate.checked = !!cfg.enableHiddenInputsUpdate;
       document.getElementById('global_country_code').value = cfg.country_code || 'MD';
       document.getElementById('global_phone_code').value = cfg.phone_code || '';
+      document.getElementById('global_funnel').value = cfg.funnel || 'MaibInvest';
+      document.getElementById('global_lang').value = cfg.lang || 'RU';
+      document.getElementById('global_landing_lang').value = cfg.landingLang || 'RU';
+      document.getElementById('global_offer_name').value = cfg.offerName || 'MaibInvest';
+      document.getElementById('global_offer_lang').value = cfg.offerLang || 'md';
       // приховані інпути JSON прибрано з UI
       const lb = (cfg.leadbit || {});
       document.getElementById('lb_category').value = lb.category || 'blood_pressure';
@@ -1206,6 +1238,11 @@
             enableHiddenInputsUpdate: els.enableHiddenInputsUpdate.checked,
             country_code: document.getElementById('global_country_code').value || 'MD',
             phone_code: document.getElementById('global_phone_code').value || '',
+            funnel: document.getElementById('global_funnel').value || 'MaibInvest',
+            lang: document.getElementById('global_lang').value || 'RU',
+            landingLang: document.getElementById('global_landing_lang').value || 'RU',
+            offerName: document.getElementById('global_offer_name').value || 'MaibInvest',
+            offerLang: document.getElementById('global_offer_lang').value || 'md',
             lastApi: window.__currentCfg?.lastApi || null,
           }
         };
@@ -1348,6 +1385,11 @@
         enableHiddenInputsUpdate: els.enableHiddenInputsUpdate.checked,
         country_code: document.getElementById('global_country_code').value || 'MD',
         phone_code: document.getElementById('global_phone_code').value || '',
+        funnel: document.getElementById('global_funnel').value || 'MaibInvest',
+        lang: document.getElementById('global_lang').value || 'RU',
+        landingLang: document.getElementById('global_landing_lang').value || 'RU',
+        offerName: document.getElementById('global_offer_name').value || 'MaibInvest',
+        offerLang: document.getElementById('global_offer_lang').value || 'md',
         // no cost field
       };
       // Якщо leadbit.php — додаємо спеціальні параметри

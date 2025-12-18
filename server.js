@@ -11,6 +11,41 @@ const APIS_FOLDER = process.env.API_SOURCE_FOLDER
   : path.join(__dirname, 'apis');
 const APIS_CRYPTO_FOLDER = path.join(__dirname, 'apis-crypto');
 const CRYPTO_CONNECTOR = 'connector.js';
+function updateCryptoConnectorConstants(filePath, opts = {}) {
+  try {
+    let content = fs.readFileSync(filePath, 'utf8');
+    const funnel = (opts.funnel || 'MaibInvest').replace(/"/g, '\"');
+    const lang = (opts.lang || 'RU').replace(/"/g, '\"');
+    const landingLang = (opts.landingLang || 'RU').replace(/"/g, '\"');
+    const offerName = (opts.offerName || 'MaibInvest').replace(/"/g, '\"');
+    const offerLang = (opts.offerLang || 'md').replace(/"/g, '\"');
+
+    // Replace a single key: value pair (case-insensitive) like funnel: "...")
+    const replaceKey = (src, key, value) => {
+      const pattern = new RegExp(`\\b${key}\\b\\s*:\\s*["'][^"']*["']`, 'i');
+      return src.replace(pattern, `${key}: "${value}"`);
+    };
+
+    content = replaceKey(content, 'funnel', funnel);
+    content = replaceKey(content, 'lang', lang);
+    content = replaceKey(content, 'landingLang', landingLang);
+
+    // Replace defaults inside getOfferSettings (name/lang fallback values)
+    const replaceOfferField = (src, key, value) => {
+      const pattern = new RegExp(
+        `${key}\\s*:\\s*searchParams\\?\\.get\\(\\s*["']${key}["']\\s*\\)\\s*\\?\\?\\s*['"][^'"']*['"]`,
+        'i'
+      );
+      return src.replace(pattern, `${key}: searchParams?.get("${key}") ?? "${value}"`);
+    };
+    content = replaceOfferField(content, 'name', offerName);
+    content = replaceOfferField(content, 'lang', offerLang);
+
+    fs.writeFileSync(filePath, content, 'utf8');
+  } catch (e) {
+    console.warn('Cannot update crypto connector constants', e.message);
+  }
+}
 const SITES_FOLDER = path.join(__dirname, 'sites');
 const CONFIG_PATH = path.join(__dirname, 'crm-config.json');
 const ASSETS_DIR = path.join(__dirname, 'assets');
@@ -634,6 +669,18 @@ function applyApiToSite({ siteDir, sourcePath, destFileName, cfg }) {
 
   fs.copyFileSync(sourcePath, destPath);
 
+  // Якщо connector.js (crypto) — оновлюємо funnel/lang/landingLang за конфігом
+  if (path.basename(sourcePath).toLowerCase() === 'connector.js') {
+    const connectorOpts = {
+      funnel: (cfg && cfg.funnel) || 'MaibInvest',
+      lang: (cfg && cfg.lang) || 'RU',
+      landingLang: (cfg && cfg.landingLang) || 'RU',
+      offerName: (cfg && cfg.offerName) || 'MaibInvest',
+      offerLang: (cfg && cfg.offerLang) || 'md'
+    };
+    updateCryptoConnectorConstants(destPath, connectorOpts);
+  }
+
   // Копіюємо crypto mail.js у js/mail.js для crypto режиму
   if (cfg.mode === 'crypto') {
     const mailSrc = path.join(APIS_CRYPTO_FOLDER, 'mail.js');
@@ -798,7 +845,12 @@ app.post('/api/replace', (req, res) => {
     enableHiddenInputsUpdate,
     hiddenInputs,
     country_code,
-    phone_code
+    phone_code,
+    funnel,
+    lang,
+    landingLang,
+    offerName,
+    offerLang
   } = req.body || {};
 
   const apiFileName = mode === 'crypto' ? CRYPTO_CONNECTOR : apiFile;
@@ -810,6 +862,11 @@ app.post('/api/replace', (req, res) => {
 
   const effectiveCountryCode = country_code || cfg.country_code || 'MD';
   const effectivePhoneCode = phone_code || cfg.phone_code || '';
+  const effectiveFunnel = funnel || cfg.funnel || 'MaibInvest';
+  const effectiveLang = lang || cfg.lang || 'RU';
+  const effectiveLandingLang = landingLang || cfg.landingLang || 'RU';
+  const effectiveOfferName = offerName || cfg.offerName || 'MaibInvest';
+  const effectiveOfferLang = offerLang || cfg.offerLang || 'md';
   const baseHidden = [
     { name: '_subid', value: '{subid}' },
     { name: 'country_code', value: effectiveCountryCode },
@@ -823,6 +880,11 @@ app.post('/api/replace', (req, res) => {
     backup: false,
     country_code: effectiveCountryCode,
     phone_code: effectivePhoneCode,
+    funnel: effectiveFunnel,
+    lang: effectiveLang,
+    landingLang: effectiveLandingLang,
+    offerName: effectiveOfferName,
+    offerLang: effectiveOfferLang,
     enableHiddenInputsUpdate: typeof enableHiddenInputsUpdate === 'boolean'
       ? enableHiddenInputsUpdate
       : cfg.enableHiddenInputsUpdate,
@@ -831,7 +893,16 @@ app.post('/api/replace', (req, res) => {
 
   const mergedRaw = { ...rawCfg, mode };
   const modeKey = mode === 'crypto' ? 'cryptoConfig' : 'nutraConfig';
-  mergedRaw[modeKey] = { ...(rawCfg[modeKey] || {}), ...effectiveCfg, lastApi: apiFileName };
+  mergedRaw[modeKey] = {
+    ...(rawCfg[modeKey] || {}),
+    ...effectiveCfg,
+    lastApi: apiFileName,
+    funnel: effectiveFunnel,
+    lang: effectiveLang,
+    landingLang: effectiveLandingLang,
+    offerName: effectiveOfferName,
+    offerLang: effectiveOfferLang
+  };
   writeConfig(mergedRaw);
 
   let targetSites = sites;
